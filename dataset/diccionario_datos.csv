@@ -1,0 +1,65 @@
+archivo,columna,tipo,descripcion
+viajes_simulados.csv,fecha,date,Día de operación (hora de Colima).
+viajes_simulados.csv,ruta,string,"Ruta suburbana: villa_de_alvarez, comala, coquimatlan, cuauhtemoc, ixtlahuacan, tecoman, minatitlan, manzanillo."
+viajes_simulados.csv,tipo,string,metropolitana (zona conurbada) o foranea (otro municipio).
+viajes_simulados.csv,unidad,string,Identificador ficticio de la unidad (SIM-XXX-NN). No identifica a ningún vehículo ni chofer real.
+viajes_simulados.csv,salida_programada,datetime,"Hora programada de salida, ISO 8601 con zona (UTC−06:00)."
+viajes_simulados.csv,salida_real,datetime,"Hora simulada de salida real, ISO 8601 con zona."
+viajes_simulados.csv,llegada_real,datetime,"Hora simulada de llegada al destino, ISO 8601 con zona."
+viajes_simulados.csv,minutos,number,"Duración simulada del recorrido, en minutos."
+viajes_simulados.csv,minutos_base,number,"Duración base sin tráfico (OSRM × 1.35 + paradas), en minutos."
+viajes_simulados.csv,retraso_min,number,"Llegada real menos llegada programada, en minutos (negativo = adelantado)."
+viajes_simulados.csv,incidente,integer,1 si el simulador agregó un incidente de 10–40 min (2 % de los viajes).
+viajes_simulados.csv,simulado,integer,Siempre 1: marca explícita de dato simulado.
+viajes_simulados.csv,archivo_bronce,string,Archivo de origen en data/bronce/gps_simulado/viajes/.
+viajes_simulados.csv,sha256_bronce,string,SHA-256 del archivo de origen en Bronce (linaje verificable).
+paradas_colima.csv,id_parada_plata,string,Identificador estable: osm_node_<id>.
+paradas_colima.csv,osm_id,integer,Id del nodo en OpenStreetMap.
+paradas_colima.csv,nombre,string,"Nombre en OSM, o 'Parada s/n'."
+paradas_colima.csv,operador,string,"Etiqueta operator de OSM, o 'Sin operador asignado'."
+paradas_colima.csv,red,string,"Etiqueta network de OSM, o 'Transporte Colima'."
+paradas_colima.csv,tiene_refugio,integer,1 si OSM marca shelter=yes.
+paradas_colima.csv,tiene_banca,integer,1 si OSM marca bench=yes.
+paradas_colima.csv,latitud,number,WGS84 (EPSG:4326).
+paradas_colima.csv,longitud,number,WGS84 (EPSG:4326).
+paradas_colima.csv,origen_bronce_archivo,string,Captura de Bronce de la que sale el registro.
+paradas_colima.csv,origen_bronce_id,string,node/<id> en la respuesta cruda de Overpass.
+paradas_colima.csv,fecha_ingesta_utc,datetime,Momento de la captura en Overpass (UTC).
+paradas_colima.csv,sha256_bronce,string,SHA-256 de la captura de Bronce.
+cobertura_rutas_paradas.csv,id_oro,string,ORO_COB_<RUTA>.
+cobertura_rutas_paradas.csv,ruta,string,Ruta suburbana.
+cobertura_rutas_paradas.csv,tipo,string,metropolitana o foranea.
+cobertura_rutas_paradas.csv,municipio_destino,string,Municipio al que llega la ruta.
+cobertura_rutas_paradas.csv,distancia_km,number,Longitud del trazo OSRM.
+cobertura_rutas_paradas.csv,duracion_base_min,number,Duración OSRM sin tráfico.
+cobertura_rutas_paradas.csv,paradas_en_corredor_300m,integer,Paradas OSM a ≤ 300 m del trazo (EPSG:6369).
+cobertura_rutas_paradas.csv,densidad_paradas_por_km,number,paradas_en_corredor_300m / distancia_km.
+cobertura_rutas_paradas.csv,paradas_con_refugio,integer,"De esas, cuántas tienen refugio en OSM."
+cobertura_rutas_paradas.csv,paradas_con_banca,integer,"De esas, cuántas tienen banca en OSM."
+cobertura_rutas_paradas.csv,lineage_origen_bronce_fuente,string,Fuentes de Bronce.
+cobertura_rutas_paradas.csv,lineage_archivo_bronce_paradas,string,Captura de paradas usada.
+cobertura_rutas_paradas.csv,lineage_fecha_ingesta_bronce_utc,datetime,Fecha de esa captura.
+cobertura_rutas_paradas.csv,lineage_muestra_nodos_bronce,string,Hasta 5 nodos de origen (node/<id>).
+cobertura_rutas_paradas.csv,lineage_total_nodos_asociados,integer,Total de nodos asociados.
+cobertura_rutas_paradas.csv,lineage_sha256_bronce_paradas,string,SHA-256 de la captura de paradas.
+cobertura_rutas_paradas.csv,lineage_sha256_referencia_trazos,string,SHA-256 de data/referencia/trazos_osrm.json.
+cobertura_rutas_paradas.csv,lineage_hash_sha256,string,SHA-256 de ruta|total|sha_paradas|sha_trazos|versión (recalculable).
+cobertura_rutas_paradas.csv,pipeline_version,string,Versión del pipeline que generó el registro.
+factores_retraso.csv,ruta,string,Ruta suburbana.
+factores_retraso.csv,tipo,string,metropolitana o foranea.
+factores_retraso.csv,es_pico,integer,"1 si la salida real cae en 7–10, 13–16 o 18–20 h (hora de Colima)."
+factores_retraso.csv,es_fin_semana,integer,1 si es sábado o domingo.
+factores_retraso.csv,total_viajes,integer,Viajes en la combinación.
+factores_retraso.csv,retraso_medio_min,number,"Media del retraso, minutos (2 decimales)."
+factores_retraso.csv,retraso_std_min,number,Desviación estándar muestral del retraso.
+factores_retraso.csv,retraso_max_min,number,Máximo retraso.
+factores_retraso.csv,duracion_media_min,number,Duración media del recorrido.
+factores_retraso.csv,id_oro,string,ORO_FAC_NNN.
+factores_retraso.csv,lineage_origen_bronce,string,Carpeta de Bronce.
+factores_retraso.csv,lineage_periodos_agregados,string,Días agregados (primer y último archivo).
+factores_retraso.csv,lineage_fecha_ingesta_primer_lote,datetime,Primera salida programada de la ventana.
+factores_retraso.csv,lineage_datos_hasta,datetime,Última llegada de la ventana.
+factores_retraso.csv,lineage_registros_rechazados_ventana,integer,Registros de la ventana enviados a cuarentena.
+factores_retraso.csv,lineage_sha256_ventana,string,SHA-256 de la concatenación de los SHA-256 de los archivos de la ventana.
+factores_retraso.csv,lineage_hash_sha256,string,SHA-256 de id|ruta|sha_ventana|versión (recalculable).
+factores_retraso.csv,pipeline_version,string,Versión del pipeline.

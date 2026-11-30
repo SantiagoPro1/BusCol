@@ -1,0 +1,352 @@
+{
+ "rendimiento": {
+  "e2_30_dias": {
+   "segundos": {
+    "mediana": 0.3443,
+    "min": 0.3306,
+    "max": 0.3638
+   },
+   "rss_pico_mb": {
+    "mediana": 7.3281,
+    "min": 7.1875,
+    "max": 7.3438
+   },
+   "segundos_proceso_total": {
+    "mediana": 2.6258,
+    "min": 2.6013,
+    "max": 2.6849
+   },
+   "tracemalloc_pico_mb": {
+    "mediana": 4.4435
+   },
+   "n": 7
+  },
+  "e3_30_dias_en_frio": {
+   "segundos": {
+    "mediana": 1.0272,
+    "min": 1.0128,
+    "max": 1.0486
+   },
+   "rss_pico_mb": {
+    "mediana": 11.7656,
+    "min": 11.6875,
+    "max": 12.2812
+   },
+   "segundos_proceso_total": {
+    "mediana": 3.3573,
+    "min": 3.3005,
+    "max": 3.4162
+   },
+   "tracemalloc_pico_mb": {
+    "mediana": 3.0246
+   },
+   "n": 7
+  },
+  "e2_dia_nuevo": {
+   "segundos": {
+    "mediana": 0.3629,
+    "min": 0.3531,
+    "max": 0.376
+   },
+   "rss_pico_mb": {
+    "mediana": 7.2422,
+    "min": 7.0742,
+    "max": 7.8867
+   },
+   "segundos_proceso_total": {
+    "mediana": 2.6671,
+    "min": 2.6179,
+    "max": 2.7509
+   },
+   "tracemalloc_pico_mb": {
+    "mediana": 4.5758
+   },
+   "n": 7
+  },
+  "e3_dia_nuevo_incremental": {
+   "segundos": {
+    "mediana": 0.342,
+    "min": 0.3391,
+    "max": 0.3529
+   },
+   "rss_pico_mb": {
+    "mediana": 8.7578,
+    "min": 8.5664,
+    "max": 8.9727
+   },
+   "segundos_proceso_total": {
+    "mediana": 2.6049,
+    "min": 2.5642,
+    "max": 2.6298
+   },
+   "tracemalloc_pico_mb": {
+    "mediana": 1.3287
+   },
+   "n": 7
+  },
+  "e3_historia_completa_en_frio": {
+   "segundos": {
+    "mediana": 2.3353,
+    "min": 2.2338,
+    "max": 2.3803
+   },
+   "rss_pico_mb": {
+    "mediana": 15.0039,
+    "min": 14.625,
+    "max": 15.8047
+   },
+   "segundos_proceso_total": {
+    "mediana": 4.6192,
+    "min": 4.5428,
+    "max": 4.6783
+   },
+   "tracemalloc_pico_mb": {
+    "mediana": 3.4654
+   },
+   "n": 7
+  },
+  "x10_e2_dia_nuevo": {
+   "segundos": {
+    "mediana": 0.7609,
+    "min": 0.7525,
+    "max": 0.7747
+   },
+   "rss_pico_mb": {
+    "mediana": 30.3516,
+    "min": 30.1914,
+    "max": 30.8242
+   },
+   "segundos_proceso_total": {
+    "mediana": 3.0414,
+    "min": 3.0276,
+    "max": 3.091
+   },
+   "tracemalloc_pico_mb": {
+    "mediana": 28.5093
+   },
+   "n": 7
+  },
+  "x10_e3_dia_nuevo_incremental": {
+   "segundos": {
+    "mediana": 0.3879,
+    "min": 0.3527,
+    "max": 0.3963
+   },
+   "rss_pico_mb": {
+    "mediana": 17.9531,
+    "min": 16.3008,
+    "max": 18.5977
+   },
+   "segundos_proceso_total": {
+    "mediana": 2.6414,
+    "min": 2.6148,
+    "max": 2.727
+   },
+   "tracemalloc_pico_mb": {
+    "mediana": 9.8928
+   },
+   "n": 7
+  },
+  "x10_e3_en_frio": {
+   "segundos": {
+    "mediana": 2.1828,
+    "min": 2.1564,
+    "max": 2.1962
+   },
+   "rss_pico_mb": {
+    "mediana": 67.6133,
+    "min": 67.0742,
+    "max": 68.1406
+   },
+   "segundos_proceso_total": {
+    "mediana": 4.4755,
+    "min": 4.4555,
+    "max": 4.5062
+   },
+   "tracemalloc_pico_mb": {
+    "mediana": 28.7126
+   },
+   "n": 7
+  },
+  "x10_viajes": 72729,
+  "datos": {
+   "dias_bronce": 121,
+   "viajes_bronce": 30751
+  }
+ },
+ "errores": {
+  "fallas": [
+   {
+    "falla": "archivo_vacio",
+    "registros_defectuosos": 207,
+    "e2": {
+     "resultado": "se_cae",
+     "error": "EmptyDataError: No columns to parse from file",
+     "defectos_en_oro": null
+    },
+    "e3": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 16,
+     "filas_en_cuarentena": 0,
+     "archivos_rechazados": 1,
+     "capturas_paradas_descartadas": 0,
+     "defectos_en_oro": 0
+    }
+   },
+   {
+    "falla": "columna_faltante",
+    "registros_defectuosos": 207,
+    "e2": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 15,
+     "defectos_en_oro": 207
+    },
+    "e3": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 16,
+     "filas_en_cuarentena": 0,
+     "archivos_rechazados": 1,
+     "capturas_paradas_descartadas": 0,
+     "defectos_en_oro": 0
+    }
+   },
+   {
+    "falla": "fila_mal_formada",
+    "registros_defectuosos": 20,
+    "e2": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 84,
+     "defectos_en_oro": 20
+    },
+    "e3": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 2,
+     "filas_en_cuarentena": 20,
+     "archivos_rechazados": 0,
+     "capturas_paradas_descartadas": 0,
+     "defectos_en_oro": 0
+    }
+   },
+   {
+    "falla": "fechas_invalidas",
+    "registros_defectuosos": 20,
+    "e2": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 2,
+     "defectos_en_oro": 20
+    },
+    "e3": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 2,
+     "filas_en_cuarentena": 20,
+     "archivos_rechazados": 0,
+     "capturas_paradas_descartadas": 0,
+     "defectos_en_oro": 0
+    }
+   },
+   {
+    "falla": "viajes_duplicados",
+    "registros_defectuosos": 20,
+    "e2": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 2,
+     "defectos_en_oro": 20
+    },
+    "e3": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 0,
+     "filas_en_cuarentena": 20,
+     "archivos_rechazados": 0,
+     "capturas_paradas_descartadas": 0,
+     "defectos_en_oro": 0
+    }
+   },
+   {
+    "falla": "duracion_negativa",
+    "registros_defectuosos": 20,
+    "e2": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 2,
+     "defectos_en_oro": 20
+    },
+    "e3": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 2,
+     "filas_en_cuarentena": 20,
+     "archivos_rechazados": 0,
+     "capturas_paradas_descartadas": 0,
+     "defectos_en_oro": 0
+    }
+   },
+   {
+    "falla": "retraso_absurdo",
+    "registros_defectuosos": 20,
+    "e2": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 2,
+     "defectos_en_oro": 20
+    },
+    "e3": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 2,
+     "filas_en_cuarentena": 20,
+     "archivos_rechazados": 0,
+     "capturas_paradas_descartadas": 0,
+     "defectos_en_oro": 0
+    }
+   },
+   {
+    "falla": "ruta_desconocida",
+    "registros_defectuosos": 20,
+    "e2": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 4,
+     "defectos_en_oro": 20
+    },
+    "e3": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 2,
+     "filas_en_cuarentena": 20,
+     "archivos_rechazados": 0,
+     "capturas_paradas_descartadas": 0,
+     "defectos_en_oro": 0
+    }
+   },
+   {
+    "falla": "captura_paradas_corrupta",
+    "registros_defectuosos": 161,
+    "e2": {
+     "resultado": "se_cae",
+     "error": "JSONDecodeError: Unterminated string starting at: line 1 column 4992 (char 4991)",
+     "defectos_en_oro": null
+    },
+    "e3": {
+     "resultado": "termina",
+     "combinaciones_oro_alteradas": 0,
+     "filas_en_cuarentena": 0,
+     "archivos_rechazados": 0,
+     "capturas_paradas_descartadas": 1,
+     "defectos_en_oro": 0
+    }
+   }
+  ]
+ },
+ "reproducibilidad": {
+  "e2": {
+   "archivos_oro": 2,
+   "identicos_entre_ejecuciones": 0
+  },
+  "e3": {
+   "archivos_oro": 2,
+   "identicos_entre_ejecuciones": 2
+  }
+ },
+ "entorno": {
+  "python": "3.12.10",
+  "sistema": "Windows 11",
+  "procesador": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+  "pandas": "2.3.3",
+  "pyarrow": "26.0.1",
+  "fecha": "2026-11-29"
+ }
+}
