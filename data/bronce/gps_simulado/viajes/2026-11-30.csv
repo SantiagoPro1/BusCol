@@ -1,0 +1,2 @@
+fecha,ruta,tipo,unidad,salida_programada,salida_real,llegada_real,minutos,minutos_base,retraso_min,incidente,simulado
+2026-11-30,villa_de_alvarez,metropolitana,SIM-VIL-01,2026-11-30T05:30-06:00,2026-11-30T05:32:33-06:00,2026-11-30T05:39:01-06:00,6.5,7.4,-0.9,0,1
