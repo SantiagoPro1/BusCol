@@ -12,6 +12,17 @@ Proyecto integrador **Trusted Data Lab**: tiempos de recorrido y retrasos de las
 
 - **GPS de los camiones** de 8 rutas desde "Los Rojos": ⚠️ **simulado** hasta que la concesionaria dé acceso al real (cada fila lleva `simulado=1`)
 - **Paradas de camión** de Colima, una vez al día (OpenStreetMap vía Overpass)
+- **Mapa base sin conexión** generado desde OpenStreetMap (`app/tool/mapa_sin_conexion.py`), para que la app funcione sin internet
+
+Las rutas urbanas de TransCol (Colima–Villa de Álvarez y Manzanillo) se separaron en un proyecto aparte, **BusCol Urbano**, que usa sus datos en vivo. BusCol queda solo con suburbanos y foráneos simulados.
+
+## Exponer sin internet
+
+```bash
+cd app && flutter build web --release --no-web-resources-cdn   # CanvasKit local, sin CDN
+```
+
+Luego doble clic en `presentar.bat`: sirve `app/build/web` en http://localhost:8765 y abre el navegador. El mapa sale de `app/web/mapa/` (mosaicos propios, © OpenStreetMap contributors) y los camiones son simulados.
 
 ## Cómo se ejecuta
 
@@ -47,7 +58,8 @@ python3 -m pytest tests -q                   # 24 pruebas
 | `docs/E3/` | Ficha de entrega E3, optimización medida, benchmark y datasheet del dataset |
 | `docs/relatoria-E3.md` | Relatoría de la etapa E3 |
 | `dataset/` | Dataset curado publicado (CSV, GeoJSON, `datapackage.json`, licencias, SHA-256) |
-| `extractores/` | Ingesta, pipeline geoespacial avanzado (`geo_procesamiento.py`), pipeline optimizado (`pipeline_e3.py`), benchmark (`benchmark_e3.py`), publicación (`publicar_dataset.py`) y mapa (`mapa_observatorio.py`) |
+| `app/` | Prototipo Flutter (mapa, parada, ruta, reportes, tablero) y `app/tool/` para generar assets |
+| `extractores/` | Ingesta, pipeline geoespacial avanzado (`geo_procesamiento.py`), pipeline optimizado (`pipeline_e3.py`), benchmark (`benchmark_e3.py`), publicación (`publicar_dataset.py`), mapa (`mapa_observatorio.py`) |
 | `data/bronce/` | Datos crudos por fuente (OSM, GPS simulado) y la bitácora |
 | `data/plata/` | Capa Plata: paradas y rutas georreferenciadas con GeoPandas; viajes limpios por día (`viajes/`) y su manifiesto |
 | `data/cuarentena/` | Registros y archivos de Bronce rechazados por las reglas de calidad, con su motivo |

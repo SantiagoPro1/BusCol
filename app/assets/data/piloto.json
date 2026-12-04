@@ -1,0 +1,8 @@
+{
+  "_nota": "Piloto con celulares Android (app BusCol Piloto o Traccar Client). Ver docs/piloto-gps.md. Se activa con --dart-define=TRACCAR_URL=http://IP:8082 o con activo=true. Los celulares de la app BusCol Piloto se reconocen solos por su identificador buscol-<ruta>-<unidad> (p. ej. buscol-comala-01) si su ruta está en 'rutas'. 'dispositivos' es solo para celulares con otro identificador (p. ej. Traccar Client).",
+  "activo": false,
+  "servidor": "http://localhost:8082",
+  "intervalo_s": 10,
+  "rutas": ["comala"],
+  "dispositivos": []
+}

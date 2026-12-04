@@ -1,3 +1,7 @@
 __pycache__/
 *.pdf
 .pytest_cache/
+!docs/reporte-final.pdf
+# Mapa sin conexión: se regenera con app/tool/mapa_sin_conexion.py (~50 MB)
+app/web/mapa/
+data/bronce/osm_mapa/

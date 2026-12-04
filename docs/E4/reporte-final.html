@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>BusCol · Reporte técnico final (E4)</title>
+<style>
+  @page { size: letter; margin: 2.2cm 2.2cm 2cm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #111; text-align: justify; }
+  .portada { font-family: "Times New Roman", Times, serif; font-size: 12pt; text-align: center; height: 23cm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+  .portada img.logos { width: 100%; max-width: 15cm; margin: 0 auto; }
+  .portada .et { font-weight: bold; margin-top: 14px; }
+  .portada .va { margin-top: 2px; }
+  h1 { font-size: 15pt; text-align: center; margin: 0 0 6px; }
+  h2 { font-size: 12.5pt; margin: 20px 0 6px; border-bottom: 1px solid #999; padding-bottom: 2px; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; page-break-after: avoid; }
+  .datos { text-align: center; font-size: 10pt; margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 10px; font-size: 9.5pt; text-align: left; page-break-inside: avoid; }
+  th, td { border: 1px solid #888; padding: 4px 6px; vertical-align: top; }
+  th { background: #d9d9d9; }
+  td.n { text-align: right; white-space: nowrap; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: #f3f3f3; border: 1px solid #ccc; padding: 7px 9px; white-space: pre-wrap; text-align: left; page-break-inside: avoid; line-height: 1.35; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; }
+  figure { text-align: center; margin: 10px 0 12px; page-break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #bbb; }
+  figcaption { font-style: italic; font-size: 9.5pt; margin-top: 4px; }
+  .aviso { border-left: 4px solid #C1121F; background: #fbf1f1; padding: 6px 10px; margin: 8px 0; }
+  ul, ol { margin: 4px 0 8px; padding-left: 22px; }
+  li { margin: 2px 0; }
+  .salto { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div><img class="logos" src="img/logos_sep_tecnm.png" alt="SEP · Tecnológico Nacional de México"></div>
+  <div>
+    <div class="et">Nombre de los Alumnos</div>
+    <div class="va">Joel Emiliano Salazar Figueroa<br>Santiago Garcia Garcia</div>
+    <div class="et">Nombre del profesor</div>
+    <div class="va">ARMANDO ROMAN GALLARDO HEREDIA</div>
+    <div class="et">Materia</div>
+    <div class="va">INGENIERIA DE DATOS</div>
+    <div class="et">Título</div>
+    <div class="va">[E4] Trusted Data Lab: Reporte Técnico Ejecutivo<br>BusCol, observatorio de rutas suburbanas de Colima</div>
+    <div class="et">Nombre de la Carrera</div>
+    <div class="va">Ingeniería en Sistemas Computacionales</div>
+  </div>
+  <div><b>Colima. Diciembre de 2026</b></div>
+</section>
+
+<h1>BusCol: Reporte Técnico Ejecutivo</h1>
+<div class="datos">Alumnos: Joel Emiliano Salazar Figueroa · Santiago García García &nbsp;|&nbsp; Repositorio: github.com/SantiagoPro1/BusCol (tag <code>e4</code>) &nbsp;|&nbsp; Fecha: 4 de diciembre de 2026</div>
+
+<h2>1. Resumen ejecutivo</h2>
+<p><b>Problema.</b> En Colima, quien espera un camión suburbano en la Central "Los Rojos" o en una parada no sabe si ya pasó, si viene retrasado o si hubo un incidente. Las unidades ya traen GPS, pero esos datos no llegan al pasajero.</p>
+<p><b>Qué construimos.</b> BusCol es un observatorio de datos confiable (<i>Trusted Data Lab</i>) sobre las 8 rutas suburbanas que salen de Los Rojos y 3 corridas foráneas. Tiene cuatro partes:</p>
+<ul>
+  <li>una ingesta automática (GitHub Actions cada hora);</li>
+  <li>un pipeline por capas Bronce → Plata → Oro, con validación, cuarentena y linaje verificable;</li>
+  <li>un dataset abierto (ODbL 1.0 y CC BY 4.0) con su ficha técnica;</li>
+  <li>una app (web y móvil) que responde "¿cuándo llega mi camión?" y "¿cómo llego?".</li>
+</ul>
+<p><b>Resultados medidos.</b></p>
+<ul>
+  <li>Con 10× camiones, la corrida diaria tarda <b>−49 %</b> y usa <b>−41 % de memoria</b>.</li>
+  <li>Los registros defectuosos que llegan a Oro bajan de <b>327 a 0</b>, y las caídas ante 9 fallas inyectadas, de <b>2 a 0</b>.</li>
+  <li>Dos corridas con las mismas entradas producen archivos Oro idénticos.</li>
+  <li>Pasan las <b>20 pruebas</b> del pipeline y las <b>60</b> de la app.</li>
+</ul>
+<div class="aviso"><b>Advertencia honesta:</b> los viajes y las posiciones de los camiones son <b>simulados</b> (<code>simulado=1</code>), porque aún no tenemos acceso al GPS de la concesionaria. Las paradas, los trazos de ruta y el mapa base son datos reales de OpenStreetMap. Todo el sistema está diseñado para cambiar la fuente simulada por la real sin rehacer el pipeline.</div>
+
+<h2>2. Problema, usuarios y propuesta de valor</h2>
+<table>
+  <tr><th style="width:24%">Actor</th><th>Necesidad</th><th style="width:34%">Qué le da BusCol</th></tr>
+  <tr><td>Pasajero</td><td>Saber cuándo llega su camión, qué ruta tomar y cuánto paga.</td><td>Mapa en vivo, llegada estimada por parada y planificador "¿Cómo llego?".</td></tr>
+  <tr><td>Concesionaria (p. ej. Nuevo Horizonte, Los Rojos)</td><td>Medir la puntualidad, conocer las quejas y atraer más pasajeros.</td><td>Tablero de operación (puntualidad, mediana, p90, hora pico contra valle) y buzón de reportes.</td></tr>
+  <tr><td>Movilidad del estado</td><td>Información para planear; hoy no hay monitoreo en tiempo real.</td><td>Dataset abierto, documentado y con linaje.</td></tr>
+</table>
+<p>La idea viene de la entrevista con el asesor (docs/E0/propuesta.md): si el pasajero sabe dónde viene el camión, usa más el transporte, y eso es lo que le interesa a la empresa.</p>
+
+<h2>3. Arquitectura del observatorio</h2>
+<pre>Fuentes
+  GPS simulado (cada hora) ──┐
+  Overpass / OSM (1 vez/día) ─┼──▶ BRONCE  data/bronce/  (crudo, inmutable, con bitácora)
+  OSRM (trazos de ruta)    ──┘
+              │  pipeline_e3.py: manifiesto SHA-256 · Arrow · 9 reglas de calidad
+              ├──▶ CUARENTENA  data/cuarentena/  (filas y archivos rechazados, con su motivo)
+              ▼
+         PLATA  data/plata/  (viajes por día, paradas, trazos)
+              │  cruce espacial 300 m (EPSG:6369) · agregación de 30 días · linaje
+              ▼
+         ORO  data/oro/  (factores de retraso, cobertura de rutas y paradas)
+              ├──▶ dataset/  (Frictionless Data Package + SHA-256, release en GitHub)
+              └──▶ app/assets/data  ──▶  App BusCol (web y móvil)</pre>
+<ul>
+  <li><b>Bronce</b> guarda lo crudo sin tocarlo, con una bitácora por captura (<code>data/bronce/bitacora.csv</code>: inicio, fuente, estado, registros, segundos, error). La captura con reintentos y espejo de Overpass corre en <code>.github/workflows/captura-bronce.yml</code> cada hora.</li>
+  <li><b>Plata</b> (<code>extractores/pipeline_e3.py</code>) procesa de forma incremental:
+    <ul>
+      <li>un manifiesto SHA-256 detecta los días nuevos;</li>
+      <li>la lectura y validación se hacen en Apache Arrow;</li>
+      <li>hay una partición por día;</li>
+      <li>9 reglas de calidad mandan lo inválido a cuarentena.</li>
+    </ul>
+  </li>
+  <li><b>Oro</b> hace un cruce espacial a 300 m en EPSG:6369 y agrega 30 días: 32 combinaciones ruta × pico × fin de semana y 8 coberturas. El linaje se recalcula solo a partir del contenido de Bronce, no de la hora.</li>
+</ul>
+
+<h2>4. Guía para reproducir y operar el pipeline</h2>
+<h3>4.1 Requisitos</h3>
+<p>Python 3.12 con <code>geopandas shapely pyarrow pandas psutil pytest</code>. Para la app: Flutter 3.47 o superior. No se necesitan cuentas ni llaves de API.</p>
+<h3>4.2 Pipeline de datos</h3>
+<pre>git clone https://github.com/SantiagoPro1/BusCol.git
+cd BusCol && git checkout e4
+pip install geopandas shapely pyarrow pandas psutil pytest
+
+python extractores/gps_simulado.py         # Bronce: viajes simulados
+python extractores/paradas.py              # Bronce: paradas OSM (1 vez al día)
+python extractores/pipeline_e3.py          # Plata y Oro (--completo reconstruye)
+python extractores/publicar_dataset.py     # dataset/ con licencias y SHA-256
+python -m pytest tests -q                  # 20 pruebas
+cd dataset && sha256sum -c SHA256SUMS.txt  # integridad</pre>
+<h3>4.3 App y demostración sin internet</h3>
+<pre>python app/tool/exportar_assets.py                  # Oro y Plata → app
+cd app
+python tool/mapa_sin_conexion.py --bajar            # calles y costa (OSM)
+python tool/mapa_sin_conexion.py                    # ~5,100 mosaicos
+flutter test                                        # 60 pruebas
+flutter build web --release --no-web-resources-cdn  # sin CDN
+cd .. && presentar.bat                              # localhost:8765</pre>
+<h3>4.4 Operación diaria</h3>
+<table>
+  <tr><th style="width:28%">Tarea</th><th>Cómo se hace</th><th style="width:26%">Señal de alarma</th></tr>
+  <tr><td>Captura</td><td>Automática cada hora (GitHub Actions, minuto 17). Hace commit en <code>data/bronce/</code>.</td><td>Filas con <code>estado=error</code> en la bitácora.</td></tr>
+  <tr><td>Procesamiento</td><td><code>pipeline_e3.py</code> solo procesa lo nuevo y deja el reporte en <code>data/oro/_ejecucion.json</code>.</td><td>Crecimiento de <code>data/cuarentena/</code>.</td></tr>
+  <tr><td>Publicación</td><td><code>publicar_dataset.py</code> y un release con el zip.</td><td><code>sha256sum -c</code> falla.</td></tr>
+  <tr><td>Cambiar a GPS real</td><td>Implementar la interfaz <code>FuenteGps</code> (la app ya trae <code>gps_traccar.dart</code> para el piloto con celulares).</td><td>Posiciones con más de 5 min de antigüedad.</td></tr>
+</table>
+
+<h2>5. Confianza de los datos (<i>Trusted</i>)</h2>
+<table>
+  <tr><th style="width:30%">Principio</th><th>Cómo se cumple</th></tr>
+  <tr><td>Calidad</td><td>9 reglas con cuarentena: fecha inválida, número inválido, ruta desconocida, tipo incoherente, fecha distinta a la del archivo, duración fuera de rango, retraso fuera de rango, llegada antes de la salida y duplicado.</td></tr>
+  <tr><td>Linaje y reproducibilidad</td><td>Firma por contenido (SHA-256) de Bronce a Oro. Una prueba compara las 32 combinaciones de factores y las 8 coberturas contra la E2.</td></tr>
+  <tr><td>Transparencia</td><td>Todo lo simulado se marca (<code>simulado=1</code>, unidades <code>SIM-XXX-NN</code>), y la app muestra "Demostración" en cada pantalla.</td></tr>
+  <tr><td>Legalidad y ética</td><td>Solo fuentes abiertas: OSM con atribución, robots.txt respetado. En esta etapa se separaron las rutas urbanas de una API interna de un tercero (TransCol) en un proyecto aparte; BusCol no depende de ellas (ver §7). Detalle en <code>docs/etica-datos.md</code>.</td></tr>
+  <tr><td>Licencias</td><td>Lo derivado de OSM va en ODbL 1.0 (<i>share-alike</i>); lo simulado, en CC BY 4.0. Cada archivo declara la suya en <code>datapackage.json</code>.</td></tr>
+</table>
+
+<h2>6. Resultados</h2>
+<table>
+  <tr><th>Indicador (benchmark E3, mediana de 7 corridas)</th><th>E2</th><th>E3</th></tr>
+  <tr><td>Corrida diaria con 10× camiones: tiempo</td><td class="n">0.761 s</td><td class="n"><b>0.388 s (−49 %)</b></td></tr>
+  <tr><td>Corrida diaria con 10× camiones: pico de RSS</td><td class="n">30.4 MB</td><td class="n"><b>18.0 MB (−41 %)</b></td></tr>
+  <tr><td>Corrida diaria con 10× camiones: memoria Python</td><td class="n">28.5 MB</td><td class="n"><b>9.9 MB (−65 %)</b></td></tr>
+  <tr><td>Caídas ante 9 fallas inyectadas</td><td class="n">2</td><td class="n"><b>0</b></td></tr>
+  <tr><td>Registros defectuosos que llegan a Oro</td><td class="n">327</td><td class="n"><b>0</b></td></tr>
+  <tr><td>Archivos Oro idénticos entre dos corridas</td><td class="n">0 de 2</td><td class="n"><b>2 de 2</b></td></tr>
+  <tr><td>Días de historia procesables</td><td class="n">30</td><td class="n"><b>121</b></td></tr>
+</table>
+<p><b>Lo que no mejoró.</b> Con el volumen actual, la corrida diaria empata (−6 %), porque dominan los costos fijos. La reconstrucción completa es más lenta que en la E2, porque valida y escribe más productos, pero se hace una sola vez por versión.</p>
+<p><b>Dataset publicado</b> (<code>dataset/</code> y release <code>e3</code>): paradas de Colima (CSV y GeoJSON), rutas suburbanas (GeoJSON), viajes simulados, factores de retraso, cobertura de rutas y paradas, diccionario de datos, <code>LICENSE.md</code> y <code>SHA256SUMS.txt</code>.</p>
+
+<h2>7. Producto: la app BusCol</h2>
+<figure>
+  <img src="img/app-sin-internet.png" alt="App BusCol con el mapa, las rutas suburbanas y los camiones simulados">
+  <figcaption>Fig. 1 — BusCol en el navegador con internet bloqueado: mapa base propio, 8 rutas desde Los Rojos y camiones en modo demostración.</figcaption>
+</figure>
+<table>
+  <tr><th style="width:22%">Pantalla</th><th>Qué hace</th></tr>
+  <tr><td>Mapa en vivo</td><td>Modos "Los Rojos" (suburbano) y "Foránea". Muestra los camiones con rumbo, la próxima salida por ruta y un filtro por empresa.</td></tr>
+  <tr><td>¿Cómo llego?</td><td>Planificador de punto a punto con 13,818 lugares de OSM: caminata, espera, recorrido, transbordo y pasaje. Funciona sin acentos y con apodos ("udc", "tec").</td></tr>
+  <tr><td>Parada y ruta</td><td>"Llega en 6 min" con cuenta regresiva, retraso contra horario y línea de tiempo de paradas.</td></tr>
+  <tr><td>Empresas y terminales</td><td>14 empresas, 3 terminales y 60 destinos.</td></tr>
+  <tr><td>Reportes</td><td>Buzón de retrasos e incidentes. Se guarda en el dispositivo, sin datos personales.</td></tr>
+  <tr><td>Panel de operación</td><td>Indicadores de la Capa Oro para la concesionaria: puntualidad, mediana, p90 y linaje.</td></tr>
+</table>
+<h3>7.1 Cambios de la etapa final</h3>
+<ul>
+  <li><b>Funciona sin internet</b> para el Demo Day:
+    <ul>
+      <li>el mapa base son ~5,100 mosaicos propios generados desde OpenStreetMap (<code>app/tool/mapa_sin_conexion.py</code>);</li>
+      <li>CanvasKit se sirve localmente;</li>
+      <li>todos los datos van en la app.</li>
+    </ul>
+    Lo verificamos en Edge con todos los dominios bloqueados excepto <code>localhost</code> (Fig. 1).</li>
+  <li><b>Separación de BusCol Urbano.</b> Las 25 rutas urbanas, con su consulta en vivo a la API de TransCol, pasaron a un proyecto hermano. Esa API es interna y de un tercero, así que no debe ser dependencia del observatorio. BusCol queda con suburbanos y foráneos simulados. <code>urbanas.json</code> se queda vacío, listo para un GTFS oficial de Movilidad (<code>app/tool/importar_gtfs.py</code>).</li>
+  <li><b>Plan B de GPS real:</b> un piloto con celulares Android (Traccar Client) y un servidor propio (<code>piloto/</code>, <code>app/docs/piloto-gps.md</code>). Las rutas del piloto se muestran con GPS real y las demás siguen simuladas.</li>
+</ul>
+
+<h2 class="salto">8. Demo Day: guion del pitch (7 min) y preguntas</h2>
+<table>
+  <tr><th style="width:12%">Minuto</th><th>Qué se dice y qué se muestra</th></tr>
+  <tr><td>0:00–1:00</td><td><b>Gancho.</b> "¿Cuántas veces han esperado un camión sin saber si ya pasó?" El problema en Los Rojos y las unidades que ya tienen GPS que nadie aprovecha.</td></tr>
+  <tr><td>1:00–2:00</td><td><b>Propuesta.</b> El observatorio: datos confiables y la app que avisa "tu camión llega en 6 min". Quién gana: el pasajero, la concesionaria y Movilidad.</td></tr>
+  <tr><td>2:00–4:30</td><td><b>Demo en vivo, sin internet</b> (<code>presentar.bat</code>):
+    <ol>
+      <li>el mapa con camiones moviéndose;</li>
+      <li>tocar un camión: su retraso y la siguiente parada;</li>
+      <li>"¿Cómo llego?" a Comala;</li>
+      <li>el panel de operación;</li>
+      <li>acelerar el reloj ×60.</li>
+    </ol></td></tr>
+  <tr><td>4:30–5:45</td><td><b>Por qué confiar en los datos.</b> Bronce, Plata y Oro; cuarentena; de 327 registros malos en Oro a 0; −49 % de tiempo con 10× datos; dataset abierto con licencias.</td></tr>
+  <tr><td>5:45–7:00</td><td><b>Negocio y siguiente paso.</b> El modelo (§9), el convenio de GPS con la concesionaria, el GTFS de Movilidad y la publicación en Play Store. Cierre: "No pedimos puntualidad suiza, solo saber dónde viene el camión".</td></tr>
+</table>
+<table>
+  <tr><th style="width:38%">Pregunta probable del jurado</th><th>Respuesta corta</th></tr>
+  <tr><td>¿Los datos son reales?</td><td>Paradas, trazos y mapa sí (OSM). Los viajes son simulados y están marcados. El pipeline ya acepta GPS real y tenemos un piloto con celulares.</td></tr>
+  <tr><td>¿Qué pasa si falla la captura?</td><td>Hay reintentos y espejo, el error queda en la bitácora y lo malo va a cuarentena sin detener el pipeline.</td></tr>
+  <tr><td>¿Cómo lo reproduce un tercero?</td><td><code>git checkout e4</code> y los comandos de §4. Las sumas SHA-256 verifican el resultado.</td></tr>
+  <tr><td>¿Por qué no usaron la app de TransCol?</td><td>Solo cubre camiones urbanos y su API es interna. La separamos y pedimos el GTFS oficial a Movilidad.</td></tr>
+  <tr><td>¿Quién paga?</td><td>La concesionaria, por el tablero y por la visibilidad (§9). Para el pasajero es gratis.</td></tr>
+</table>
+
+<h2>9. Modelo de negocio y sostenibilidad</h2>
+<table>
+  <tr><th style="width:24%">Elemento</th><th>Propuesta</th></tr>
+  <tr><td>Clientes que pagan</td><td>Las concesionarias suburbanas y foráneas, y la administración de la Central Los Rojos.</td></tr>
+  <tr><td>Usuarios</td><td>Pasajeros (gratis) y Movilidad (datos abiertos).</td></tr>
+  <tr><td>Ingresos</td><td>
+    <ol>
+      <li>Suscripción mensual por empresa al panel de operación: puntualidad, quejas y reportes.</li>
+      <li>Pantallas en la central con las próximas salidas.</li>
+      <li>Patrocinio o publicidad local discreta en la app.</li>
+      <li>Convenio con el gobierno estatal para publicar datos de movilidad.</li>
+    </ol></td></tr>
+  <tr><td>Costos</td><td>
+    <ul>
+      <li>Servidor pequeño: la captura actual corre gratis en GitHub Actions.</li>
+      <li>Para el plan B, chip de datos y celular por unidad: menos de 1 MB por turno.</li>
+      <li>Publicación en Play Store: pago único.</li>
+      <li>El tiempo del equipo.</li>
+    </ul></td></tr>
+  <tr><td>Sostenibilidad técnica</td><td>
+    <ul>
+      <li>Pipeline incremental: el costo crece solo con lo nuevo.</li>
+      <li>Fuentes abiertas y sin llaves de API.</li>
+      <li>La app funciona sin internet.</li>
+      <li>Dataset versionado con licencias claras, que otros pueden mantener.</li>
+    </ul></td></tr>
+  <tr><td>Riesgos</td><td>
+    <ul>
+      <li>Que la concesionaria no comparta su GPS. Mitigación: el piloto con celulares.</li>
+      <li>Que no haya GTFS urbano. Mitigación: solicitud por la Plataforma Nacional de Transparencia.</li>
+      <li>Que los pasajeros no adopten la app. Mitigación: volantes y QR en la central.</li>
+    </ul></td></tr>
+</table>
+
+<h2>10. Relatoría final de aprendizaje</h2>
+<h3>10.1 Del proyecto</h3>
+<ol>
+  <li><b>Cambiar de tema a tiempo.</b> La E0 empezó con el Puerto de Manzanillo (tag <code>e0</code>). Lo cambiamos por las rutas suburbanas porque ahí sí había un usuario con un problema diario y un cliente posible.</li>
+  <li><b>Decir lo simulado en voz alta.</b> Marcar cada fila con <code>simulado=1</code> y cada pantalla con "Demostración" nos obligó a diseñar la interfaz <code>FuenteGps</code>, que permite cambiar a GPS real sin tocar el resto.</li>
+  <li><b>Medir mal es peor que no medir.</b> En la E3, el primer benchmark mostraba a la versión nueva 4 veces más lenta. La culpa era del medidor (<code>tracemalloc</code> y el antivirus), no del código.</li>
+  <li><b>La confianza se prueba rompiendo.</b> Inyectar 9 fallas mostró que la E2 metía 327 registros malos a Oro sin avisar. Desde entonces las reglas de calidad tienen pruebas.</li>
+  <li><b>La legalidad también es diseño.</b> Una fuente que funciona no siempre está autorizada. Separamos lo que dependía de una API interna y dejamos la vía legítima (GTFS y convenio) documentada en <code>app/docs/solicitudes.md</code>.</li>
+  <li><b>Pensar en el día de la demo.</b> Un salón sin red puede tumbar una app que depende de CDN y mapas en línea. Por eso BusCol trae su propio mapa y sus propios recursos.</li>
+</ol>
+<h3>10.2 Del equipo</h3>
+<p>El trabajo se repartió entre los dos integrantes a lo largo de las entregas E0–E4; el historial de commits del repositorio y los registros PSP de cada uno (<code>calidad/</code>) muestran quién hizo cada parte.</p>
+
+<h2>11. Limitaciones y siguientes pasos</h2>
+<ul>
+  <li><b>Limitación principal:</b> no hay GPS real. Las métricas de Oro reflejan los supuestos del simulador, no el servicio real. El dataset lo advierte en "usos no recomendados".</li>
+  <li><b>Siguiente 1:</b> convenio con una concesionaria (Nuevo Horizonte) para su GPS. Sería el dataset 2.0.0 con <code>simulado=0</code> y revisión de privacidad.</li>
+  <li><b>Siguiente 2:</b> pedir a Movilidad el GTFS urbano (borradores listos) para integrar rutas urbanas oficiales.</li>
+  <li><b>Siguiente 3:</b> correr <code>pipeline_e3.py</code> en GitHub Actions después de cada captura, y publicar la app en Play Store.</li>
+</ul>
+
+<h2>12. Fuentes y licencias</h2>
+<p>© OpenStreetMap contributors (ODbL 1.0): paradas, lugares, calles y costa del mapa base. Trazos de ruta: OSRM sobre OSM. Viajes simulados: BusCol (CC BY 4.0). Tipografías Inter y Plus Jakarta Sans (SIL OFL). Código y documentación: github.com/SantiagoPro1/BusCol, tag <code>e4</code>.</p>
+
+</body>
+</html>
