@@ -140,3 +140,5 @@ inicio_utc,fuente,estado,registros_nuevos,segundos,error
 2026-12-04T09:57:03+00:00,paradas,error,0,42.3,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 2026-12-04T19:11:12+00:00,gps_simulado,ok,121,0.0,
 2026-12-04T19:11:13+00:00,paradas,ok,161,42.9,
+2026-12-05T01:52:00+00:00,gps_simulado,ok,124,0.0,
+2026-12-05T01:52:00+00:00,paradas,error,0,44.5,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
