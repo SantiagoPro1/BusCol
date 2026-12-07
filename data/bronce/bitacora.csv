@@ -152,3 +152,5 @@ inicio_utc,fuente,estado,registros_nuevos,segundos,error
 2026-12-06T10:28:41+00:00,paradas,ok,0,0.0,
 2026-12-06T19:20:19+00:00,gps_simulado,ok,99,0.0,
 2026-12-06T19:20:19+00:00,paradas,ok,0,0.0,
+2026-12-07T01:54:25+00:00,gps_simulado,ok,119,0.0,
+2026-12-07T01:54:25+00:00,paradas,ok,161,31.5,
