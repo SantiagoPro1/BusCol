@@ -1,79 +1,46 @@
-# Relatoría de etapa: Entrega E3
+# Relatoría E3 · FarmaControl Observatorio
+**Equipo:** Santiago García García · Joel Emiliano Salazar Figueroa · **Periodo:** 23 al 30 de noviembre de 2026
 
-**Proyecto:** BusCol: observatorio de rutas suburbanas de Colima
-**Unidad:** Unidad 4, Trusted Data Lab: Capa Oro, optimización y dataset publicado
-**Equipo:** Joel Emiliano Salazar Figueroa (@EmiSalazarrrr) · Santiago García García (@SantiagoPro1)
-**Fecha:** 29 de noviembre de 2026
+## 1. Qué nos propusimos
+- Encontrar perfiles de grupos terapéuticos y municipios con PCA y comprobarlos con MANOVA.
+- Optimizar la captura y medir la mejora antes y después con las mismas entradas.
+- Cerrar la auditoría sin hallazgos críticos abiertos y presentar la evidencia del Sello TDL.
 
----
+## 2. Qué hicimos
 
-## 1. Objetivo de la etapa
+| Fecha | Quién | Qué | Tiempo neto (PSP) |
+|---|---|---|---:|
+| 26-nov | Santiago | Pipeline incremental con manifiesto SHA-256, PyArrow y 9 reglas con cuarentena. Benchmark de 5 corridas y pruebas `pytest` (`pipeline/e3_optimizado.py`, `pipeline/benchmark_e3.py`) | 2 h 20 min |
+| 26-nov | Santiago | Defecto S-3: el benchmark tomaba `tracemalloc` de una sola corrida | 20 min |
+| 27-nov | Joel | Henze-Zirkler, Q-Q de Mahalanobis, PCA, MANOVA y datasheet (`laboratorio/03_multivariado_e3.py`) | 2 h 35 min |
+| 27-nov | Joel | Defecto J-3: la prueba de 36 periodos contaba archivos diarios en lugar de meses por grupo | 15 min |
+| 29-nov | Ambos | Cierre de la auditoría (AUD-01 a AUD-05) y verificador `calidad/sello_tdl.py` | sin registro PSP |
 
-Con el pipeline de E2 funcionando y trazable, la etapa pedía dos cosas:
+## 3. Qué decidimos y por qué
+1. **Estandarizar antes del PCA.** Sin estandarizar, el costo en pesos (varianza ≈ 10¹⁰) se habría quedado con todo el primer componente.
+2. **Interpretar la traza de Pillai.** Henze-Zirkler rechazó la normalidad multivariada (p < 0.001), y Pillai es el estadístico del MANOVA más robusto ante esa violación. *Descartado:* reportar solo Wilks.
+3. **Reportar también donde E3 pierde.** Con el histórico ampliado, el pipeline incremental fue 10.4 % más lento. Lo dejamos en el benchmark en lugar de mostrar solo el escenario favorable.
 
-1. **Optimizarlo con mejoras medibles** en tiempo, memoria y errores. La medición tenía que ser formal: antes contra después, con los mismos datos y en el mismo equipo.
-2. **Publicar el dataset curado** para que lo use alguien fuera del equipo, con licencia abierta y una ficha técnica estándar.
+## 4. Qué salió mal y cómo lo corregimos
 
----
-
-## 2. Cómo trabajamos
-
-### 2.1 Primero medir, después optimizar
-
-Antes de cambiar código corrimos la E2 tal cual y perfilamos cada etapa. Encontramos tres cosas que no esperábamos:
-
-- **Casi todo el tiempo de una corrida no era el pipeline.** Unos 2.5 s de los ~3.2 s se iban en arrancar Python e inicializar librerías: la base de proyecciones de pyproj y el motor de Parquet. Eso es igual en E2 y E3, así que el benchmark lo separa: inicializa las librerías antes de medir y reporta el proceso completo aparte.
-- **El propio medidor deformaba los resultados.** Con `tracemalloc` activo y un hilo muestreando la memoria cada 2 ms, la E3 parecía 4 veces más lenta de lo que era. Ahora el tiempo y el pico de RSS (`peak_wset` del sistema operativo) se miden sin instrumentar, y `tracemalloc` corre en una pasada aparte.
-- **El antivirus de Windows** revisa cada archivo recién copiado la primera vez que se abre. Sin "recorrer" las copias antes de medir, esa revisión contaba como tiempo del pipeline.
-
-### 2.2 Las optimizaciones que sí funcionaron (y las que no)
-
-| Intento | Resultado | Decisión |
+| Defecto | Fase introducido → eliminado | Corrección |
 |---|---|---|
-| `pd.to_datetime(format="ISO8601")` con zona horaria | En Windows cae a un analizador lento (0.23 s por columna con 30 mil filas) | Se quitó |
-| Separar la zona y convertir el resto con pandas | ~4× más rápido, pero seguía siendo Python por fila | Intermedio |
-| **Todo en Arrow (C++):** `strptime` con dos formatos estrictos y resta del desfase | La validación completa en C++ | **Se quedó** |
-| `pd.read_csv` archivo por archivo | 0.69 s para 121 archivos | Se quitó |
-| **Lector CSV de Arrow** y una sola conversión a pandas | 0.29 s | **Se quedó** |
-| Validar día por día en Arrow | 7.4 s en frío: Arrow cobra por llamada, y eran 45 llamadas × 121 días | Se quitó; se valida **por lotes de un mes** |
-| Plata en un solo Parquet o particionada por mes | Cada día nuevo obligaba a reescribir un mes entero, y el pico de RSS subía +40 MB | Se quitó; **una partición por día** |
-| Administrador de memoria mimalloc de Arrow (por omisión) | Reserva bloques y no los devuelve: 13.6 MB de pico | **Administrador del sistema:** 6.1 MB |
-| Convertir categorías a texto y de vuelta al leer Plata | Un objeto Python por fila | **Leer solo las columnas necesarias, como diccionario** |
+| S-3 · Memoria medida en una sola corrida | código → pruebas | Mediana de 5 corridas en subprocesos aislados |
+| J-3 · La prueba de 36 periodos contaba archivos | código → pruebas | Ahora cuenta meses por grupo terapéutico (`tests/test_trazabilidad_e2.py`) |
+| AUD-02 · Un Parquet viejo quedaba en Plata si su Bronce se volvía inválido (crítico) | código → auditoría | El pipeline borra el destino cuando la tabla queda vacía, con su prueba de regresión |
 
-El resultado final se mide en [docs/E3/optimizacion.md](E3/optimizacion.md). Con 10× camiones, la corrida diaria tarda −49 % y usa −41 % de RSS y −65 % de memoria Python.
+## 5. Qué aprendimos
+### Ingeniería de Datos
+Procesar solo lo que cambió (manifiesto SHA-256) ahorra tiempo en la corrida diaria, pero el manifiesto también cuesta. Una optimización se mide en varios escenarios, no en el que más conviene.
+### Análisis Estadístico
+Vales y costo están muy correlacionados (r = 0.92), y abasto y vales se mueven en sentido contrario (r = −0.70). Por eso el MANOVA ve diferencias que cuatro ANOVA separados repartirían y contarían de más.
+### Calidad en los Sistemas de Información
+Una auditoría independiente encontró un dato personal que nuestras pruebas no detectaban: un nombre dentro del campo `name`. Las pruebas solo verifican lo que alguien pensó en verificar.
 
-### 2.3 Reducción de errores: probarlo rompiendo Bronce a propósito
+## 6. Evidencias
+- [`docs/E3/benchmark.md`](E3/benchmark.md) · [`docs/E3/optimizacion.md`](E3/optimizacion.md) · [`dataset/`](../dataset/) · [`docs/E3/datasheet.md`](E3/datasheet.md)
+- [`laboratorio/resultados/e3_multivariado.json`](../laboratorio/resultados/e3_multivariado.json) · [`e3_pca_biplot.png`](../laboratorio/resultados/e3_pca_biplot.png) · [`e3_qq_mahalanobis.png`](../laboratorio/resultados/e3_qq_mahalanobis.png)
+- [`calidad/auditoria_cruzada.md`](../calidad/auditoria_cruzada.md) · [`calidad/modelos_psp_tendencias.md`](../calidad/modelos_psp_tendencias.md) · [`calidad/sello_tdl_evidencia.json`](../calidad/sello_tdl_evidencia.json)
 
-No bastaba con decir "ahora valida". Escribimos 9 fallas realistas y se las inyectamos a los dos pipelines: archivo vacío, columna faltante, fila con un campo de más, fechas imposibles, duplicados, duración negativa, retraso absurdo, ruta inexistente y captura de paradas cortada. La E2:
-
-- se cayó en 2;
-- en las otras 7 terminó **sin avisar** y metió 327 registros malos en Oro.
-
-El caso más grave fue la fila con un campo de más. pandas no da error: usa la primera columna como índice y recorre las demás, y alteró 84 de las combinaciones de Oro. La E3 aísla las 9 fallas, manda lo malo a `data/cuarentena/` con su motivo y deja intacto lo demás.
-
----
-
-## 3. Decisiones de diseño
-
-1. **Incremental con un manifiesto tipo Git.** Se guarda tamaño, fecha de modificación y SHA-256 de cada archivo de Bronce. Si tamaño y fecha no cambian se reutiliza el hash; si cambian, se recalcula. Así un `git checkout`, que toca la fecha pero no el contenido, no dispara reprocesos.
-2. **Linaje que no depende del reloj.** En E2, cada corrida cambiaba los hashes porque incluían la hora, y por lo mismo nadie podía verificarlos. En E3 la firma depende solo del contenido de Bronce y las pruebas la recalculan. La hora de la corrida se guarda aparte, en `_ejecucion.json`.
-3. **Mismo resultado que E2.** La optimización no debía cambiar las respuestas. Una prueba compara las 32 combinaciones de factores y las 8 coberturas contra la E2.
-4. **Dos licencias, no una.** Lo derivado de OpenStreetMap debe seguir en ODbL por su cláusula share-alike; lo que generamos nosotros va en CC BY 4.0. Cada archivo declara la suya en `datapackage.json`.
-5. **Frictionless Data Package** como descriptor. Es un estándar abierto que leen herramientas como `frictionless validate` o CKAN, e incluye esquema, fuentes, bytes y SHA-256 de cada archivo.
-
----
-
-## 4. Lo que aprendimos
-
-1. **Medir mal es peor que no medir.** Nuestra primera tabla mostraba a la E3 4 veces más lenta, y era culpa del medidor. Si la hubiéramos creído, habríamos "optimizado" lo que no era.
-2. **Optimizar para el tamaño que viene, no solo para el actual.** Con 250 viajes al día casi todo es costo fijo y la diferencia es chica. Lo que justifica el diseño es la escala: cuando llegue el GPS real, más unidades y más días, el costo de la E2 crece con toda su ventana y el de la E3 solo con lo nuevo. Por eso el benchmark incluye el escenario de 10×.
-3. **Decir lo que no mejoró.** La reconstrucción completa es más lenta en E3 porque hace más trabajo y escribe más archivos. Lo dejamos escrito en la ficha de entrega en lugar de esconderlo.
-4. **Un dataset abierto necesita advertencias.** Lo más importante de la ficha técnica es la sección de usos no recomendados. Los viajes son simulados, y alguien podría usarlos para "calificar" a una concesionaria si no se dice claro.
-
----
-
-## 5. Próximos pasos
-
-- Convenio con una concesionaria para recibir GPS real. Se publicaría como dataset 2.0.0 con `simulado=0` y revisión de privacidad.
-- Correr `pipeline_e3.py` en GitHub Actions después de cada captura, para que Oro y `dataset/` se actualicen solos.
-- Conectar el tablero y la app (`app/`) a la Capa Oro publicada.
+## Uso de IA generativa
+Usamos Codex como auditor de solo lectura (de ahí salieron AUD-01 a AUD-05) y asistentes de código para el benchmark y la redacción. Las cifras salen de los scripts y se pueden regenerar.

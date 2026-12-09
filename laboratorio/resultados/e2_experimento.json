@@ -1,0 +1,112 @@
+{
+  "diseno_2k3": {
+    "corridas_totales": 24,
+    "replicas": 3,
+    "anova_pvalues": {
+      "C(hilos)": 0.0,
+      "C(motor)": 0.017587,
+      "C(formato)": 0.0,
+      "C(hilos):C(motor)": 1.7e-05,
+      "C(hilos):C(formato)": 0.0,
+      "C(motor):C(formato)": 0.00018,
+      "C(hilos):C(motor):C(formato)": 0.012825
+    },
+    "supuestos": {
+      "shapiro_wilk_stat": 0.9452,
+      "shapiro_wilk_pvalue": 0.2133,
+      "levene_stat": 0.5431,
+      "levene_pvalue": 0.7897
+    },
+    "combinacion_optima": {
+      "hilos": 4,
+      "motor": "pyarrow",
+      "formato": "csv",
+      "tiempo_medio_ms": 59.08
+    },
+    "peor_combinacion_ms": 149.53,
+    "mejora_vs_peor_pct": 60.49,
+    "corridas_confirmacion_ms": [
+      70.99,
+      62.91,
+      63.94
+    ],
+    "media_confirmacion_ms": 65.95
+  },
+  "diseno_3x3": {
+    "corridas_totales": 18,
+    "anova_pvalues": {
+      "C(dias_ventana)": 0.0,
+      "C(compresion)": 0.236538,
+      "C(dias_ventana):C(compresion)": 0.12404
+    }
+  },
+  "completo_vs_fraccionado_2_4": {
+    "corridas_2_4_completo": 16,
+    "corridas_2_4_menos_1_fraccionado": 8,
+    "ahorro_corridas_pct": 50.0,
+    "resolucion": "IV",
+    "estructura_alias": [
+      "I = ABCD (Resolución IV: efectos principales limpios de interacciones de 2 factores)",
+      "A = BCD, B = ACD, C = ABD, D = ABC",
+      "AB = CD, AC = BD, AD = BC (interacciones de dos factores confundidas entre sí)"
+    ],
+    "matriz_fraccionada": [
+      {
+        "corrida": 1,
+        "A_hilos": -1,
+        "B_motor": -1,
+        "C_formato": -1,
+        "D_compresion": -1
+      },
+      {
+        "corrida": 4,
+        "A_hilos": -1,
+        "B_motor": -1,
+        "C_formato": 1,
+        "D_compresion": 1
+      },
+      {
+        "corrida": 6,
+        "A_hilos": -1,
+        "B_motor": 1,
+        "C_formato": -1,
+        "D_compresion": 1
+      },
+      {
+        "corrida": 7,
+        "A_hilos": -1,
+        "B_motor": 1,
+        "C_formato": 1,
+        "D_compresion": -1
+      },
+      {
+        "corrida": 10,
+        "A_hilos": 1,
+        "B_motor": -1,
+        "C_formato": -1,
+        "D_compresion": 1
+      },
+      {
+        "corrida": 11,
+        "A_hilos": 1,
+        "B_motor": -1,
+        "C_formato": 1,
+        "D_compresion": -1
+      },
+      {
+        "corrida": 13,
+        "A_hilos": 1,
+        "B_motor": 1,
+        "C_formato": -1,
+        "D_compresion": -1
+      },
+      {
+        "corrida": 16,
+        "A_hilos": 1,
+        "B_motor": 1,
+        "C_formato": 1,
+        "D_compresion": 1
+      }
+    ]
+  }
+}

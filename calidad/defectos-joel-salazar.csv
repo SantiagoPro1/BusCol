@@ -1,1 +1,4 @@
 numero,fecha,tipo,fase_introducido,fase_eliminado,minutos_correccion,defecto_origen,descripcion
+1,2026-11-11,documentacion,diseno,revision,10,,Faltaba separar claramente subindices macro INPC de simulacion operativa ERP
+2,2026-11-19,datos,codigo,revision,18,,Riesgo de capturar etiquetas phone/email en Overpass corregido con lista blanca Cero PII
+3,2026-11-27,verificacion,codigo,pruebas,15,,Validacion de serie >=36 periodos comprobaba archivos diarios en vez de periodos por grupo

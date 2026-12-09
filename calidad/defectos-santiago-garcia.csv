@@ -1,1 +1,5 @@
 numero,fecha,tipo,fase_introducido,fase_eliminado,minutos_correccion,defecto_origen,descripcion
+1,2026-11-10,datos,codigo,revision,15,,Overpass API devolvio HTTP 502 sin reintentos ni respaldo local
+2,2026-11-18,interfaz,codigo,revision,10,,Folium lanzo advertencia por color crimson no soportado en Marker Icon
+3,2026-11-26,verificacion,codigo,pruebas,20,,Benchmark media tracemalloc en una sola corrida en lugar de mediana de N corridas
+4,2026-12-09,entorno,diseno,revision,12,,Atributo Series.dt.weekday obsoleto en pandas 3 reemplazado por day_of_week

@@ -1,0 +1,24 @@
+name: Integracion Continua y Puerta de Calidad
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Linter (ruff)
+        run: ruff check extractores pipeline laboratorio calidad tests tablero
+      - name: Auditoria de dependencias (pip-audit)
+        run: python -m pip_audit -r requirements.txt
+      - name: Pruebas unitarias, cobertura real y puertas de calidad
+        run: python -m pytest tests -v --cov=extractores --cov=pipeline --cov-report=json:calidad/coverage.json
+      - name: Verificar Sello TDL
+        run: python calidad/sello_tdl.py --strict

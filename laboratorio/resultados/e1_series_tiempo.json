@@ -1,0 +1,60 @@
+{
+  "n_periodos_mensuales": 47,
+  "periodo_inicio": "2023-01",
+  "periodo_fin": "2026-11",
+  "descomposicion": {
+    "elegida": "multiplicativa",
+    "cv_residuo_aditivo": 0.00955,
+    "cv_residuo_multiplicativo": 0.00945
+  },
+  "estacionariedad_adf": {
+    "nivel_stat": -1.3555,
+    "nivel_pvalue": 0.6034,
+    "diff1_stat": -7.2704,
+    "diff1_pvalue": 0.0
+  },
+  "correlaciones": {
+    "acf_diff1_lags_1_3": [
+      -0.1339,
+      0.2874,
+      0.0625
+    ],
+    "pacf_diff1_lags_1_3": [
+      -0.1369,
+      0.2871,
+      0.1505
+    ],
+    "cruzada_inpc_mercancias": 0.3455,
+    "cruzada_precipitacion_mm": -0.395
+  },
+  "comparativa_modelos_prueba_6m": {
+    "Suavizamiento_Simple": {
+      "MAE": 2740.5,
+      "RMSE": 3384.03,
+      "MAPE_pct": 5.39
+    },
+    "Holt_Tendencia": {
+      "MAE": 2716.43,
+      "RMSE": 3325.12,
+      "MAPE_pct": 5.36
+    },
+    "Holt_Winters_Estacional": {
+      "MAE": 539.91,
+      "RMSE": 687.77,
+      "MAPE_pct": 1.15
+    },
+    "SARIMA_111_100_12": {
+      "MAE": 373.43,
+      "RMSE": 469.84,
+      "MAPE_pct": 0.76,
+      "AIC": 464.61
+    }
+  },
+  "modelo_ganador": "SARIMA_111_100_12",
+  "residuos_ljung_box": {
+    "pvalue_lag6": 0.3323,
+    "pvalue_lag12": 0.1389,
+    "sin_autocorrelacion_alpha_05": true
+  },
+  "interpretacion_cliente": "Con base en 47 meses de operación simulada integrada con clima e inflación INEGI, el modelo SARIMA_111_100_12 (RMSE=469.84, MAPE=0.76%) proyecta la demanda mensual de los próximos 6 meses con banda de confianza del 95% para planear licitaciones."
+}

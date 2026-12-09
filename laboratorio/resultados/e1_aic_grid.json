@@ -1,0 +1,72 @@
+{
+  "tramo_entrenamiento": "2023-01 a 2026-05",
+  "meses_prueba": 6,
+  "criterio": "menor AIC en entrenamiento; RMSE en prueba como verificación",
+  "mejor_por_aic": "(2,1,0)(1,0,0,12)",
+  "mejor_por_rmse": "(1,1,0)(1,0,0,12)",
+  "rejilla": [
+    {
+      "orden": "(2,1,0)(1,0,0,12)",
+      "p": 2,
+      "q": 0,
+      "AIC": 433.01,
+      "RMSE_prueba": 666.04
+    },
+    {
+      "orden": "(2,1,1)(1,0,0,12)",
+      "p": 2,
+      "q": 1,
+      "AIC": 439.86,
+      "RMSE_prueba": 497.69
+    },
+    {
+      "orden": "(2,1,2)(1,0,0,12)",
+      "p": 2,
+      "q": 2,
+      "AIC": 448.42,
+      "RMSE_prueba": 655.89
+    },
+    {
+      "orden": "(1,1,2)(1,0,0,12)",
+      "p": 1,
+      "q": 2,
+      "AIC": 451.89,
+      "RMSE_prueba": 547.16
+    },
+    {
+      "orden": "(1,1,0)(1,0,0,12)",
+      "p": 1,
+      "q": 0,
+      "AIC": 463.47,
+      "RMSE_prueba": 449.01
+    },
+    {
+      "orden": "(1,1,1)(1,0,0,12)",
+      "p": 1,
+      "q": 1,
+      "AIC": 464.61,
+      "RMSE_prueba": 469.84
+    },
+    {
+      "orden": "(0,1,0)(1,0,0,12)",
+      "p": 0,
+      "q": 0,
+      "AIC": 483.83,
+      "RMSE_prueba": 699.75
+    },
+    {
+      "orden": "(0,1,1)(1,0,0,12)",
+      "p": 0,
+      "q": 1,
+      "AIC": 483.88,
+      "RMSE_prueba": 581.98
+    },
+    {
+      "orden": "(0,1,2)(1,0,0,12)",
+      "p": 0,
+      "q": 2,
+      "AIC": 484.6,
+      "RMSE_prueba": 606.17
+    }
+  ]
+}

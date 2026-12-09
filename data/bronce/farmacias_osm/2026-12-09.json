@@ -1,0 +1,1571 @@
+{
+  "fuente": "OpenStreetMap vía Overpass API",
+  "url": "https://overpass-api.de/api/interpreter",
+  "consulta": "[out:json][timeout:60];(node[\"amenity\"~\"pharmacy|clinic|hospital\"](18.60,-104.80,19.60,-103.40);way[\"amenity\"~\"pharmacy|clinic|hospital\"](18.60,-104.80,19.60,-103.40););out tags center qt;",
+  "capturado_utc": "2026-12-09T16:43:07+00:00",
+  "licencia": "ODbL 1.0, © OpenStreetMap contributors",
+  "cero_pii": true,
+  "establecimientos": [
+    {
+      "osm_type": "node",
+      "osm_id": "2143368933",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.281515,
+      "lon": -104.78788,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "3800196061",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.22392,
+      "lon": -104.704431,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "14435035946",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.224893,
+      "lon": -104.705544,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "14435006836",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.225119,
+      "lon": -104.705588,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "14435015828",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.225189,
+      "lon": -104.705493,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "8388630667",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.236584,
+      "lon": -104.563112,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "8388630674",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.237905,
+      "lon": -104.55769,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "8388630686",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.238366,
+      "lon": -104.568019,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "5607560582",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.043777,
+      "lon": -104.319859,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13226842104",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.050992,
+      "lon": -104.31799,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13323148603",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.051614,
+      "lon": -104.317892,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13323149004",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.050172,
+      "lon": -104.315318,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13323149003",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.053181,
+      "lon": -104.311365,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7237373528",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.066562,
+      "lon": -104.298899,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7237255396",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.082848,
+      "lon": -104.307135,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "12165943203",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.081923,
+      "lon": -104.289439,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13132074501",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.09251,
+      "lon": -104.300725,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "12962949901",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.092084,
+      "lon": -104.300402,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "12963528801",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.088683,
+      "lon": -104.295776,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13323148701",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.091044,
+      "lon": -104.299613,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13312114101",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.100316,
+      "lon": -104.305446,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "887165850",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.090357,
+      "lon": -104.293374,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "12963528504",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.106053,
+      "lon": -104.334697,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7233989872",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.110713,
+      "lon": -104.337666,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7233989874",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.111297,
+      "lon": -104.336657,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13166772301",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.107377,
+      "lon": -104.335465,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7182919342",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.118237,
+      "lon": -104.352016,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7182919337",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.120565,
+      "lon": -104.352106,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7182919345",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.120192,
+      "lon": -104.350577,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7185709210",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.115749,
+      "lon": -104.344896,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13156984212",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.113714,
+      "lon": -104.341571,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "12955423551",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.122132,
+      "lon": -104.339086,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13244758402",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.12305,
+      "lon": -104.339838,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7185560217",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.129995,
+      "lon": -104.349365,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7235676143",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.102551,
+      "lon": -104.329032,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "14314338001",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.102648,
+      "lon": -104.32596,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13136772601",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.105087,
+      "lon": -104.319189,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7235646110",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.114275,
+      "lon": -104.323203,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "8388585250",
+      "nombre": "Establecimiento pharmacy (Armería)",
+      "categoria": "pharmacy",
+      "municipio": "Armería",
+      "lat": 18.9366,
+      "lon": -103.964991,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "8388585256",
+      "nombre": "Establecimiento pharmacy (Armería)",
+      "categoria": "pharmacy",
+      "municipio": "Armería",
+      "lat": 18.935467,
+      "lon": -103.964446,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "9123246507",
+      "nombre": "Establecimiento pharmacy (Tecomán)",
+      "categoria": "pharmacy",
+      "municipio": "Tecomán",
+      "lat": 18.916007,
+      "lon": -103.87751,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "5838690498",
+      "nombre": "Establecimiento hospital (Tecomán)",
+      "categoria": "hospital",
+      "municipio": "Tecomán",
+      "lat": 18.948041,
+      "lon": -103.900916,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4962765360",
+      "nombre": "Establecimiento hospital (Ixtlahuacán)",
+      "categoria": "hospital",
+      "municipio": "Ixtlahuacán",
+      "lat": 19.112367,
+      "lon": -103.733291,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "5855489387",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.244173,
+      "lon": -103.737224,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "1311148856",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.241,
+      "lon": -103.736024,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "14402969180",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.24104,
+      "lon": -103.731978,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "5622144763",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.250933,
+      "lon": -103.745335,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13307199301",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.24174,
+      "lon": -103.725501,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "1256996226",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.2441,
+      "lon": -103.712326,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "1309381274",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.248971,
+      "lon": -103.726646,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4896311151",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.256028,
+      "lon": -103.727932,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "1309381060",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.252418,
+      "lon": -103.72372,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "5521668123",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.247859,
+      "lon": -103.7167,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "6160840360",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.255516,
+      "lon": -103.714821,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4422424889",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.263045,
+      "lon": -103.740868,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4893206466",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.259895,
+      "lon": -103.732176,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "6342451159",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.265695,
+      "lon": -103.739572,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7515997974",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.265426,
+      "lon": -103.739684,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7345543056",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.271811,
+      "lon": -103.734714,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "6344045964",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.279991,
+      "lon": -103.733124,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "14197947588",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.268646,
+      "lon": -103.716694,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "5877117097",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.271371,
+      "lon": -103.71034,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "13012193201",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.271994,
+      "lon": -103.710037,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "6961165538",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.288841,
+      "lon": -103.748592,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "5872371044",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.287851,
+      "lon": -103.734169,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "5872371056",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.287807,
+      "lon": -103.734796,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "6342452885",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.284077,
+      "lon": -103.731346,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "7362002801",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.285833,
+      "lon": -103.735136,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4902099207",
+      "nombre": "Establecimiento pharmacy (Comala)",
+      "categoria": "pharmacy",
+      "municipio": "Comala",
+      "lat": 19.323095,
+      "lon": -103.759526,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4902063690",
+      "nombre": "Establecimiento pharmacy (Comala)",
+      "categoria": "pharmacy",
+      "municipio": "Comala",
+      "lat": 19.323717,
+      "lon": -103.758916,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4888994862",
+      "nombre": "Establecimiento hospital (Suchitlan, Comala, Colima)",
+      "categoria": "hospital",
+      "municipio": "Suchitlan, Comala, Colima",
+      "lat": 19.375453,
+      "lon": -103.708199,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4886676955",
+      "nombre": "Establecimiento pharmacy (Suchitlan, Comala, Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Suchitlan, Comala, Colima",
+      "lat": 19.376503,
+      "lon": -103.712173,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4966718379",
+      "nombre": "Establecimiento hospital (Comala)",
+      "categoria": "hospital",
+      "municipio": "Comala",
+      "lat": 19.405241,
+      "lon": -103.754021,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4879725869",
+      "nombre": "Establecimiento clinic (Cofradía de Suchitlan)",
+      "categoria": "clinic",
+      "municipio": "Cofradía de Suchitlan",
+      "lat": 19.40946,
+      "lon": -103.697831,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4886736609",
+      "nombre": "Establecimiento pharmacy (Comala)",
+      "categoria": "pharmacy",
+      "municipio": "Comala",
+      "lat": 19.410151,
+      "lon": -103.699751,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "4966718360",
+      "nombre": "Establecimiento hospital (Comala)",
+      "categoria": "hospital",
+      "municipio": "Comala",
+      "lat": 19.418069,
+      "lon": -103.752339,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "376616672",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.190517,
+      "lon": -104.681054,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "376635188",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.223951,
+      "lon": -104.704514,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1190897097",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.234065,
+      "lon": -104.573495,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "925868933",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.053336,
+      "lon": -104.303871,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "664951084",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.089413,
+      "lon": -104.294589,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "665151547",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.090183,
+      "lon": -104.293334,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "830612575",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.057367,
+      "lon": -104.259607,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "668183086",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.111615,
+      "lon": -104.333939,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "185915678",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.106012,
+      "lon": -104.331984,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "185915713",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.116548,
+      "lon": -104.327518,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "377033030",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.11589,
+      "lon": -104.328257,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "666163761",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.116227,
+      "lon": -104.32639,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1376850772",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.549653,
+      "lon": -104.477925,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1539577641",
+      "nombre": "Establecimiento hospital (Minatitlán)",
+      "categoria": "hospital",
+      "municipio": "Minatitlán",
+      "lat": 19.385159,
+      "lon": -104.045563,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1561766743",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.42644,
+      "lon": -104.023379,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1528192076",
+      "nombre": "Establecimiento hospital (Ixtlahuacán)",
+      "categoria": "hospital",
+      "municipio": "Ixtlahuacán",
+      "lat": 18.811798,
+      "lon": -103.540381,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1563196623",
+      "nombre": "Establecimiento hospital (Ixtlahuacán)",
+      "categoria": "hospital",
+      "municipio": "Ixtlahuacán",
+      "lat": 18.879555,
+      "lon": -103.401332,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1396666349",
+      "nombre": "Establecimiento clinic (Tecomán)",
+      "categoria": "clinic",
+      "municipio": "Tecomán",
+      "lat": 18.89703,
+      "lon": -103.882176,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "492666547",
+      "nombre": "Establecimiento hospital (Tecomán)",
+      "categoria": "hospital",
+      "municipio": "Tecomán",
+      "lat": 18.905922,
+      "lon": -103.884159,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "492627122",
+      "nombre": "Establecimiento hospital (Tecomán)",
+      "categoria": "hospital",
+      "municipio": "Tecomán",
+      "lat": 18.917308,
+      "lon": -103.873654,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "377029703",
+      "nombre": "Establecimiento clinic (Tecomán)",
+      "categoria": "clinic",
+      "municipio": "Tecomán",
+      "lat": 18.948037,
+      "lon": -103.900917,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "937512027",
+      "nombre": "Establecimiento clinic (Tecomán)",
+      "categoria": "clinic",
+      "municipio": "Tecomán",
+      "lat": 18.996185,
+      "lon": -103.878945,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1152771584",
+      "nombre": "Establecimiento hospital (Ixtlahuacán)",
+      "categoria": "hospital",
+      "municipio": "Ixtlahuacán",
+      "lat": 18.997495,
+      "lon": -103.736256,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1456990249",
+      "nombre": "Establecimiento clinic (Ixtlahuacán)",
+      "categoria": "clinic",
+      "municipio": "Ixtlahuacán",
+      "lat": 19.011153,
+      "lon": -103.702722,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1446738522",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.148216,
+      "lon": -104.001756,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1381451141",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.167759,
+      "lon": -103.931082,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "872805934",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.127815,
+      "lon": -103.85504,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1382045572",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.173041,
+      "lon": -103.864184,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1387063281",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.202087,
+      "lon": -103.809448,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1445858137",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.249342,
+      "lon": -103.982037,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1445858141",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.233081,
+      "lon": -103.958462,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1382048676",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.240947,
+      "lon": -103.830759,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1416327655",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.121168,
+      "lon": -103.773242,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1443068160",
+      "nombre": "Establecimiento pharmacy (Coquimatlán)",
+      "categoria": "pharmacy",
+      "municipio": "Coquimatlán",
+      "lat": 19.211893,
+      "lon": -103.806702,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1387035049",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.213345,
+      "lon": -103.806517,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1387035051",
+      "nombre": "Establecimiento hospital (Coquimatlán)",
+      "categoria": "hospital",
+      "municipio": "Coquimatlán",
+      "lat": 19.213448,
+      "lon": -103.806593,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "279058419",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.221258,
+      "lon": -103.726516,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1180750930",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.230384,
+      "lon": -103.704193,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1196094862",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.244335,
+      "lon": -103.737114,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1150748637",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.240767,
+      "lon": -103.73588,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1177907036",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.257806,
+      "lon": -103.742938,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1411238849",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.233214,
+      "lon": -103.729425,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1266906939",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.243639,
+      "lon": -103.726371,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1151009187",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.238104,
+      "lon": -103.709942,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1158758226",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.244354,
+      "lon": -103.713224,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1159014613",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.243977,
+      "lon": -103.71224,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1180053574",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.249144,
+      "lon": -103.726558,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1152512735",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.252034,
+      "lon": -103.723897,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "931890824",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.252498,
+      "lon": -103.722361,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "401292774",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.250898,
+      "lon": -103.713529,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "657706083",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.256739,
+      "lon": -103.71687,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "674345379",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.2529,
+      "lon": -103.712933,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "563471180",
+      "nombre": "Establecimiento hospital (Villa de Álvarez)",
+      "categoria": "hospital",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.270088,
+      "lon": -103.760406,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1168802243",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.263182,
+      "lon": -103.741184,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "563471179",
+      "nombre": "Establecimiento hospital (Villa de Álvarez)",
+      "categoria": "hospital",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.278151,
+      "lon": -103.751964,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "677571211",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.279744,
+      "lon": -103.733273,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "885410120",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.260127,
+      "lon": -103.707189,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "983415680",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.261258,
+      "lon": -103.706406,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1532335243",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.259289,
+      "lon": -103.707561,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1532335244",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.260326,
+      "lon": -103.705938,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1561350548",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.266402,
+      "lon": -103.709061,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1175155575",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.275693,
+      "lon": -103.716678,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "620991585",
+      "nombre": "Establecimiento pharmacy (Villa de Alvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Alvarez",
+      "lat": 19.284823,
+      "lon": -103.736372,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1196879202",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.226874,
+      "lon": -103.698462,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1464865798",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.239738,
+      "lon": -103.699304,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1287777989",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.237479,
+      "lon": -103.680204,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1487782484",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.238926,
+      "lon": -103.686123,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "188831164",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.257266,
+      "lon": -103.689895,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1158808790",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.254876,
+      "lon": -103.694305,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1546995020",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.231816,
+      "lon": -103.67779,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1569145102",
+      "nombre": "Establecimiento hospital (Ixtlahuacán)",
+      "categoria": "hospital",
+      "municipio": "Ixtlahuacán",
+      "lat": 18.976373,
+      "lon": -103.533275,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1331433478",
+      "nombre": "Establecimiento clinic (Cuauhtémoc)",
+      "categoria": "clinic",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.260383,
+      "lon": -103.528381,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1423403670",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.3141,
+      "lon": -103.934801,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1421778728",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.318445,
+      "lon": -103.922517,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "964700557",
+      "nombre": "Establecimiento hospital (Suchitlan, Comala, Colima)",
+      "categoria": "hospital",
+      "municipio": "Suchitlan, Comala, Colima",
+      "lat": 19.375505,
+      "lon": -103.708305,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1375654595",
+      "nombre": "Establecimiento clinic (Cuauhtémoc)",
+      "categoria": "clinic",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.33689,
+      "lon": -103.654262,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1180100476",
+      "nombre": "Establecimiento hospital (Cuauhtémoc)",
+      "categoria": "hospital",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.325042,
+      "lon": -103.605154,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1323952057",
+      "nombre": "Establecimiento clinic (Cuauhtémoc)",
+      "categoria": "clinic",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.44434,
+      "lon": -103.508136,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1323952053",
+      "nombre": "Establecimiento clinic (Cuauhtémoc)",
+      "categoria": "clinic",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.444836,
+      "lon": -103.506402,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "way",
+      "osm_id": "1323952054",
+      "nombre": "Establecimiento hospital (Cuauhtémoc)",
+      "categoria": "hospital",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.444835,
+      "lon": -103.506468,
+      "operador": "No especificado"
+    }
+  ],
+  "politica_etiquetas": "Sin texto libre de nombre u operador; categoria y municipio conservados."
+}

@@ -1,45 +1,32 @@
-# Entrega E0 · BusCol: observatorio de rutas suburbanas de Colima
+# Entrega E0 · Arranque — FarmaControl Observatorio
 
-Equipo: Joel Emiliano Salazar Figueroa (@EmiSalazarrrr) · Santiago García García (@SantiagoPro1) · Etiqueta: `e0` (versión Manzanillo) · Tablero: pendiente (E1)
-
-> El proyecto cambió el 11 de noviembre de 2026 con la aprobación del profesor. Esta ficha describe la versión nueva. La etiqueta `e0` conserva lo entregado originalmente.
+**Equipo:** Santiago García García (Data Engineer) · Joel Emiliano Salazar Figueroa (Data Statistician)
+**Etiqueta:** `e0` · **Fecha de corte:** viernes 6 de noviembre de 2026 · **Tablero:** local con `presentar.bat` (la URL pública está pendiente)
 
 ## Resumen en tres líneas
-
-1. Medimos cuánto tardan las rutas que salen de la Central "Los Rojos" y qué las retrasa, para avisar al pasajero cuándo llega su camión.
-2. La captura corre cada hora con GitHub Actions: GPS de 8 rutas (⚠️ **simulado** hasta que la concesionaria dé acceso al real) y paradas de camión de OpenStreetMap (161 paradas, una vez al día).
-3. El sistema de calidad arranca con registros PSP individuales, una bitácora de cada corrida y 3 objetivos medibles.
+1. **Pregunta:** ¿qué medicamentos se van a agotar, cuándo y en qué municipio de Colima? FarmaControl la responde para el área de farmacia y compras de una institución de salud o de una cadena regional.
+2. **Captura:** cuatro fuentes llegan a la capa Bronce con bitácora de cada ejecución. Tres son abiertas y reales: INEGI INPC (287 meses), Open-Meteo (1,434 días) y OpenStreetMap (156 establecimientos). La cuarta es un simulador operativo de farmacia (`simulado=1`, sin datos personales) con 47 meses de historia.
+3. **Calidad desde el día uno:** abrimos registros individuales de tiempo y defectos (PSP), la bitácora de captura y tres objetivos de calidad con meta numérica.
 
 ## Ingeniería de Datos
 
-| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+| Criterio de la rúbrica | Evidencia | Nota del equipo |
 |---|---|---|
-| Plan de recopilación | [propuesta.md § 4](propuesta.md#4-plan-de-recopilación-de-datos) | 3 fuentes con estructura, formato, frecuencia, robots.txt y términos |
-| Dos fuentes funcionando | [extractores/gps_simulado.py](../../extractores/gps_simulado.py) · [extractores/paradas.py](../../extractores/paradas.py) | El GPS es simulado y está declarado. TomTom se descartó por sus términos (ver propuesta § 4) |
-| Una fuente programada | [.github/workflows/captura-bronce.yml](../../.github/workflows/captura-bronce.yml) | Cada hora, más ejecución manual |
-| Serie de 36 o más periodos | [data/bronce/gps_simulado/viajes/](../../data/bronce/gps_simulado/viajes/) | Más de 100 días (desde 2026-08-01) y más de 26,000 viajes **simulados** |
-| Metadatos de captura | Cada archivo de bronce | Fuente, URL y hora de captura (UTC) |
+| Plan de recopilación (20) | [`propuesta.md` §4](propuesta.md#4-plan-de-recopilación) · [`docs/etica-datos.md`](../etica-datos.md) | Para cada fuente se documentan estructura, formato, frecuencia, método de acceso, `robots.txt` y términos de uso |
+| Captura y serie histórica (25) | [`extractores/`](../../extractores/) · [`captura-bronce.yml`](../../.github/workflows/captura-bronce.yml) · [`historico_mensual.csv`](../../data/bronce/erp_simulado/historico_mensual.csv) | 4 fuentes con `ExtractorEtico` (robots.txt, User-Agent honesto, pausa ≥ 1.5 s). Serie de 47 meses (meta: 36) |
 
 ## Análisis Estadístico
 
-| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+| Criterio de la rúbrica | Evidencia | Nota del equipo |
 |---|---|---|
-| Pregunta y cliente | [propuesta.md § 1](propuesta.md#1-ficha-del-observatorio) | Cliente: concesionarias que operan en "Los Rojos" |
-| Entrevista | [propuesta.md § 2](propuesta.md#2-entrevista-de-campo) | Plática con el asesor (realizada). Entrevista con el corporativo pendiente |
-| Tres preguntas analíticas | [propuesta.md § 3](propuesta.md#3-las-3-preguntas-analíticas) | E1: minutos por ruta y hora · E2: hora × día × tipo de ruta · E3: rutas metropolitanas contra foráneas |
+| Pregunta y cliente (20) | [`propuesta.md` §1–2](propuesta.md) · [`entrevista.md`](entrevista.md) | Entrevista de 18 min con personal del área de farmacia (9-dic). Confirmó que el problema más caro es el registro atrasado de movimientos y el control de caducidades por lote |
+| Preguntas analíticas (20) | [`propuesta.md` §3](propuesta.md#3-preguntas-analíticas) | Una pregunta medible por técnica: pronóstico (E1), factorial (E2) y multivariado (E3) |
 
 ## Calidad en los Sistemas de Información
 
-| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+| Criterio de la rúbrica | Evidencia | Nota del equipo |
 |---|---|---|
-| Registros individuales | [calidad/](../../calidad/) | `tiempo-*.csv` y `defectos-*.csv` por integrante |
-| Bitácora de ejecuciones | [data/bronce/bitacora.csv](../../data/bronce/bitacora.csv) | Una fila por corrida y fuente |
-| Tres objetivos medibles | [calidad/objetivos.md](../../calidad/objetivos.md) | Disponibilidad ≥ 95 %, horas completas ≥ 95 %, ≤ 30 % de defectos en pruebas |
-
-## Relatoría de etapa
-
-No aplica en E0.
+| Arranque de calidad (15) | [`calidad/objetivos.md`](../../calidad/objetivos.md) · [`calidad/tiempo-*.csv`](../../calidad/) · [`calidad/defectos-*.csv`](../../calidad/) · [`data/bronce/bitacora.csv`](../../data/bronce/bitacora.csv) | Tres objetivos con meta: disponibilidad ≥ 95 %, completitud Oro ≥ 95 % y ≥ 70 % de defectos eliminados antes de pruebas |
 
 ## Issues de la entrega anterior
-
-No aplica: es la primera entrega.
+No aplica: E0 es la primera entrega.

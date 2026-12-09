@@ -1,0 +1,14 @@
+{
+  "periodos_mensuales": 47,
+  "filas_erp_mensual_entrada": 940,
+  "filas_plata_validas": 940,
+  "filas_cuarentena": 0,
+  "filas_oro_agregado": 235,
+  "reduccion_oro_pct": 75.0,
+  "nulos_clima_imputados": 0,
+  "atipicos_iqr": 0,
+  "atipicos_z_robusto": 0,
+  "atipicos_isolation_forest": 29,
+  "archivos_diarios_bronce": 130,
+  "filas_diarias_bronce": 2600
+}

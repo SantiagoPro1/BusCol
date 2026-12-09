@@ -1,0 +1,1490 @@
+{
+  "fuente": "OpenStreetMap vía Overpass API (captura base Colima ODbL)",
+  "url": "https://overpass-api.de/api/interpreter",
+  "capturado_utc": "2026-11-29T06:22:53Z",
+  "licencia": "ODbL 1.0, © OpenStreetMap contributors",
+  "cero_pii": true,
+  "establecimientos": [
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_455",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.247859,
+      "lon": -103.7167,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_1163",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.265318,
+      "lon": -103.710703,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_4349",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.054757,
+      "lon": -104.304617,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8688",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.233081,
+      "lon": -103.958462,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8778",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.255934,
+      "lon": -103.727284,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8814",
+      "nombre": "Establecimiento clinic (Cuauhtémoc)",
+      "categoria": "clinic",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.44434,
+      "lon": -103.508136,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8815",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.240947,
+      "lon": -103.830759,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8816",
+      "nombre": "Establecimiento clinic (Ixtlahuacán)",
+      "categoria": "clinic",
+      "municipio": "Ixtlahuacán",
+      "lat": 19.011153,
+      "lon": -103.702722,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8817",
+      "nombre": "Establecimiento clinic (Cuauhtémoc)",
+      "categoria": "clinic",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.260383,
+      "lon": -103.528381,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8818",
+      "nombre": "Establecimiento clinic (Tecomán)",
+      "categoria": "clinic",
+      "municipio": "Tecomán",
+      "lat": 18.996185,
+      "lon": -103.878945,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8819",
+      "nombre": "Establecimiento clinic (Comala)",
+      "categoria": "clinic",
+      "municipio": "Comala",
+      "lat": 19.40946,
+      "lon": -103.697831,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8820",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.233698,
+      "lon": -103.729278,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8821",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.213345,
+      "lon": -103.806517,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8822",
+      "nombre": "Establecimiento clinic (Cuauhtémoc)",
+      "categoria": "clinic",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.33689,
+      "lon": -103.654262,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8823",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.202087,
+      "lon": -103.809448,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8824",
+      "nombre": "Establecimiento clinic (Ixtlahuacán)",
+      "categoria": "clinic",
+      "municipio": "Ixtlahuacán",
+      "lat": 18.811798,
+      "lon": -103.540381,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8825",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.549653,
+      "lon": -104.477925,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8826",
+      "nombre": "Establecimiento clinic (Comala)",
+      "categoria": "clinic",
+      "municipio": "Comala",
+      "lat": 19.418069,
+      "lon": -103.752339,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8827",
+      "nombre": "Establecimiento clinic (Ixtlahuacán)",
+      "categoria": "clinic",
+      "municipio": "Ixtlahuacán",
+      "lat": 18.976373,
+      "lon": -103.533275,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8828",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.127815,
+      "lon": -103.85504,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8829",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.190517,
+      "lon": -104.681054,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8830",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.173041,
+      "lon": -103.864184,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8831",
+      "nombre": "Establecimiento clinic (Tecomán)",
+      "categoria": "clinic",
+      "municipio": "Tecomán",
+      "lat": 18.948041,
+      "lon": -103.900916,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8832",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.121168,
+      "lon": -103.773242,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8833",
+      "nombre": "Establecimiento clinic (Comala)",
+      "categoria": "clinic",
+      "municipio": "Comala",
+      "lat": 19.405241,
+      "lon": -103.754021,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8834",
+      "nombre": "Establecimiento clinic (Ixtlahuacán)",
+      "categoria": "clinic",
+      "municipio": "Ixtlahuacán",
+      "lat": 19.112367,
+      "lon": -103.733291,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8835",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.226874,
+      "lon": -103.698462,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8836",
+      "nombre": "Establecimiento clinic (Coquimatlán)",
+      "categoria": "clinic",
+      "municipio": "Coquimatlán",
+      "lat": 19.167759,
+      "lon": -103.931082,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8837",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.318445,
+      "lon": -103.922517,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8838",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.3141,
+      "lon": -103.934801,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8839",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.111615,
+      "lon": -104.333939,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8840",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.42644,
+      "lon": -104.023379,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8841",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.22392,
+      "lon": -104.704431,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8842",
+      "nombre": "Establecimiento clinic (Comala)",
+      "categoria": "clinic",
+      "municipio": "Comala",
+      "lat": 19.375453,
+      "lon": -103.708199,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8848",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.221258,
+      "lon": -103.726516,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8854",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.248971,
+      "lon": -103.726646,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8979",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.263045,
+      "lon": -103.740868,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8980",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.287093,
+      "lon": -103.727686,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8981",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.286133,
+      "lon": -103.731,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8982",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.24104,
+      "lon": -103.731978,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8983",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.090357,
+      "lon": -104.293374,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8984",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.252418,
+      "lon": -103.72372,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8985",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.238104,
+      "lon": -103.709942,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8986",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.241,
+      "lon": -103.736024,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8987",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.093866,
+      "lon": -104.299198,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_8988",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.12554,
+      "lon": -104.339498,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9210",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.231816,
+      "lon": -103.67779,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9247",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.088683,
+      "lon": -104.295776,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9249",
+      "nombre": "Establecimiento clinic (Tecomán)",
+      "categoria": "clinic",
+      "municipio": "Tecomán",
+      "lat": 18.917308,
+      "lon": -103.873654,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9363",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.091044,
+      "lon": -104.299613,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9683",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.044164,
+      "lon": -104.320565,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9722",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.259895,
+      "lon": -103.732176,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9723",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.244354,
+      "lon": -103.713224,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9724",
+      "nombre": "Establecimiento pharmacy (Comala)",
+      "categoria": "pharmacy",
+      "municipio": "Comala",
+      "lat": 19.376503,
+      "lon": -103.712173,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9725",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.082848,
+      "lon": -104.307135,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9726",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.111297,
+      "lon": -104.336657,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9727",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.107377,
+      "lon": -104.335465,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9728",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.114275,
+      "lon": -104.323203,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9729",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.230384,
+      "lon": -103.704193,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9730",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.236584,
+      "lon": -104.563112,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9731",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.24174,
+      "lon": -103.725501,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9732",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.244173,
+      "lon": -103.737224,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9733",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.252498,
+      "lon": -103.722361,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9734",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.2529,
+      "lon": -103.712933,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9735",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.254876,
+      "lon": -103.694305,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9736",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.256739,
+      "lon": -103.71687,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9737",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.257806,
+      "lon": -103.742938,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9738",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.259289,
+      "lon": -103.707561,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9739",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.265695,
+      "lon": -103.739572,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9740",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.279744,
+      "lon": -103.733273,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9741",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.284823,
+      "lon": -103.736372,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9742",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.113714,
+      "lon": -104.341571,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9743",
+      "nombre": "Establecimiento pharmacy (Coquimatlán)",
+      "categoria": "pharmacy",
+      "municipio": "Coquimatlán",
+      "lat": 19.211893,
+      "lon": -103.806702,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9744",
+      "nombre": "Establecimiento pharmacy (Comala)",
+      "categoria": "pharmacy",
+      "municipio": "Comala",
+      "lat": 19.323095,
+      "lon": -103.759526,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9745",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.285833,
+      "lon": -103.735136,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9746",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.118237,
+      "lon": -104.352016,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9747",
+      "nombre": "Establecimiento pharmacy (Comala)",
+      "categoria": "pharmacy",
+      "municipio": "Comala",
+      "lat": 19.323717,
+      "lon": -103.758916,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9748",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.120192,
+      "lon": -104.350577,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9749",
+      "nombre": "Establecimiento pharmacy (Armería)",
+      "categoria": "pharmacy",
+      "municipio": "Armería",
+      "lat": 18.9366,
+      "lon": -103.964991,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9750",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.237905,
+      "lon": -104.55769,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9751",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.250933,
+      "lon": -103.745335,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9752",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.256028,
+      "lon": -103.727932,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9753",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.288841,
+      "lon": -103.748592,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9754",
+      "nombre": "Establecimiento pharmacy (Tecomán)",
+      "categoria": "pharmacy",
+      "municipio": "Tecomán",
+      "lat": 18.916007,
+      "lon": -103.87751,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9755",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.265426,
+      "lon": -103.739684,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9756",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.287807,
+      "lon": -103.734796,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9757",
+      "nombre": "Establecimiento pharmacy (Tecomán)",
+      "categoria": "pharmacy",
+      "municipio": "Tecomán",
+      "lat": 18.924075,
+      "lon": -103.883364,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9758",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.050992,
+      "lon": -104.31799,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9759",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.053181,
+      "lon": -104.311365,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9760",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.092084,
+      "lon": -104.300402,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9761",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.105087,
+      "lon": -104.319189,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9762",
+      "nombre": "Establecimiento pharmacy (Armería)",
+      "categoria": "pharmacy",
+      "municipio": "Armería",
+      "lat": 18.935467,
+      "lon": -103.964446,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9763",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.050172,
+      "lon": -104.315318,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9764",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.09251,
+      "lon": -104.300725,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9765",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.100316,
+      "lon": -104.305446,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9766",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.106053,
+      "lon": -104.334697,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9767",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.110713,
+      "lon": -104.337666,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9768",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.120565,
+      "lon": -104.352106,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9769",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.12305,
+      "lon": -104.339838,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9770",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.129995,
+      "lon": -104.349365,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9771",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.279991,
+      "lon": -103.733124,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9772",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.287851,
+      "lon": -103.734169,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9773",
+      "nombre": "Establecimiento pharmacy (Manzanillo)",
+      "categoria": "pharmacy",
+      "municipio": "Manzanillo",
+      "lat": 19.051614,
+      "lon": -104.317892,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9774",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.2441,
+      "lon": -103.712326,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9827",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.103451,
+      "lon": -104.323735,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9840",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.092164,
+      "lon": -104.315475,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_9841",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.241995,
+      "lon": -103.707502,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10056",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.270088,
+      "lon": -103.760406,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10071",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.261258,
+      "lon": -103.706406,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10072",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.234065,
+      "lon": -104.573495,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10073",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.238366,
+      "lon": -104.568019,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10074",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.102551,
+      "lon": -104.329032,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10075",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.116548,
+      "lon": -104.327518,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10076",
+      "nombre": "Establecimiento hospital (Tecomán)",
+      "categoria": "hospital",
+      "municipio": "Tecomán",
+      "lat": 18.905922,
+      "lon": -103.884159,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10077",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.106012,
+      "lon": -104.331984,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10078",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.081923,
+      "lon": -104.289439,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10079",
+      "nombre": "Establecimiento hospital (Villa de Álvarez)",
+      "categoria": "hospital",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.278151,
+      "lon": -103.751964,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10080",
+      "nombre": "Establecimiento hospital (Manzanillo)",
+      "categoria": "hospital",
+      "municipio": "Manzanillo",
+      "lat": 19.066562,
+      "lon": -104.298899,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10081",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.260127,
+      "lon": -103.707189,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10082",
+      "nombre": "Establecimiento hospital (Colima)",
+      "categoria": "hospital",
+      "municipio": "Colima",
+      "lat": 19.257266,
+      "lon": -103.689895,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10214",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.243639,
+      "lon": -103.726371,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10215",
+      "nombre": "Establecimiento clinic (Cuauhtémoc)",
+      "categoria": "clinic",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.444836,
+      "lon": -103.506402,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10216",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.090183,
+      "lon": -104.293334,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10217",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.105959,
+      "lon": -104.331858,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10218",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.385159,
+      "lon": -104.045563,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10219",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.238092,
+      "lon": -103.736607,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10295",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.089413,
+      "lon": -104.294589,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10296",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.250898,
+      "lon": -103.713529,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10390",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.24196,
+      "lon": -103.70747,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_10654",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.053336,
+      "lon": -104.303871,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_11197",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.284077,
+      "lon": -103.731346,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_11309",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.115749,
+      "lon": -104.344896,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_11311",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.11589,
+      "lon": -104.328257,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13249",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.238621,
+      "lon": -103.691768,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13250",
+      "nombre": "Establecimiento clinic (Manzanillo)",
+      "categoria": "clinic",
+      "municipio": "Manzanillo",
+      "lat": 19.116039,
+      "lon": -104.325689,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13270",
+      "nombre": "Establecimiento pharmacy (Tecomán)",
+      "categoria": "pharmacy",
+      "municipio": "Tecomán",
+      "lat": 18.92003,
+      "lon": -103.879626,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13271",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.271371,
+      "lon": -103.71034,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13272",
+      "nombre": "Establecimiento pharmacy (Colima)",
+      "categoria": "pharmacy",
+      "municipio": "Colima",
+      "lat": 19.255516,
+      "lon": -103.714821,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13273",
+      "nombre": "Establecimiento pharmacy (Villa de Álvarez)",
+      "categoria": "pharmacy",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.271811,
+      "lon": -103.734714,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13497",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.275693,
+      "lon": -103.716678,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13530",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.252034,
+      "lon": -103.723897,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13534",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.263182,
+      "lon": -103.741184,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13535",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.240767,
+      "lon": -103.73588,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13536",
+      "nombre": "Establecimiento clinic (Cuauhtémoc)",
+      "categoria": "clinic",
+      "municipio": "Cuauhtémoc",
+      "lat": 19.325042,
+      "lon": -103.605154,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13540",
+      "nombre": "Establecimiento clinic (Tecomán)",
+      "categoria": "clinic",
+      "municipio": "Tecomán",
+      "lat": 18.89703,
+      "lon": -103.882176,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13543",
+      "nombre": "Establecimiento clinic (Minatitlán)",
+      "categoria": "clinic",
+      "municipio": "Minatitlán",
+      "lat": 19.249342,
+      "lon": -103.982037,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13544",
+      "nombre": "Establecimiento clinic (Colima)",
+      "categoria": "clinic",
+      "municipio": "Colima",
+      "lat": 19.239738,
+      "lon": -103.699304,
+      "operador": "No especificado"
+    },
+    {
+      "osm_type": "node",
+      "osm_id": "osm_col_13689",
+      "nombre": "Establecimiento clinic (Villa de Álvarez)",
+      "categoria": "clinic",
+      "municipio": "Villa de Álvarez",
+      "lat": 19.271994,
+      "lon": -103.710037,
+      "operador": "No especificado"
+    }
+  ],
+  "politica_etiquetas": "Sin texto libre de nombre u operador; categoria y municipio conservados."
+}

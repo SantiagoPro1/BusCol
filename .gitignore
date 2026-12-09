@@ -1,7 +1,12 @@
+.venv/
 __pycache__/
-*.pdf
+*.pyc
 .pytest_cache/
-!docs/reporte-final.pdf
-# Mapa sin conexión: se regenera con app/tool/mapa_sin_conexion.py (~50 MB)
-app/web/mapa/
-data/bronce/osm_mapa/
+.ruff_cache/
+.ipynb_checkpoints/
+*.tmp
+.env
+*.dpapi
+
+.tmp-qa-*/
+.coverage

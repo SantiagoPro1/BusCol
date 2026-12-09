@@ -1,0 +1,40 @@
+{
+  "sello_tdl_otorgado": true,
+  "criterios": {
+    "disponibilidad_captura_pct": {
+      "valor": 100.0,
+      "umbral": ">= 95%",
+      "cumple": true
+    },
+    "completitud_oro_pct": {
+      "valor": 100.0,
+      "umbral": ">= 95%",
+      "cumple": true
+    },
+    "cobertura_pruebas_pct": {
+      "valor": 67.44,
+      "umbral": ">= 60%",
+      "cumple": true
+    },
+    "secretos_expuestos": {
+      "valor": 0,
+      "umbral": "0",
+      "cumple": true
+    },
+    "cero_pii_osm": {
+      "valor": 0,
+      "umbral": "0",
+      "cumple": true
+    },
+    "hallazgos_criticos_abiertos": {
+      "valor": 0,
+      "umbral": "0",
+      "cumple": true
+    },
+    "reproducibilidad_sha256": {
+      "valor": true,
+      "umbral": "True",
+      "cumple": true
+    }
+  }
+}

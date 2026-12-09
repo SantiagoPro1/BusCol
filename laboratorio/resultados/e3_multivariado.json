@@ -1,0 +1,172 @@
+{
+  "n_observaciones": 940,
+  "variables": [
+    "recetas_atendidas",
+    "tasa_abasto_pct",
+    "tiempo_atencion_medio_seg",
+    "vales_emitidos",
+    "costo_estimado_mxn",
+    "inpc_mercancias"
+  ],
+  "matriz_correlaciones": {
+    "recetas_atendidas": {
+      "recetas_atendidas": 1.0,
+      "tasa_abasto_pct": -0.0433,
+      "tiempo_atencion_medio_seg": 0.133,
+      "vales_emitidos": 0.7089,
+      "costo_estimado_mxn": 0.8041,
+      "inpc_mercancias": 0.0856
+    },
+    "tasa_abasto_pct": {
+      "recetas_atendidas": -0.0433,
+      "tasa_abasto_pct": 1.0,
+      "tiempo_atencion_medio_seg": -0.5234,
+      "vales_emitidos": -0.695,
+      "costo_estimado_mxn": -0.5332,
+      "inpc_mercancias": 0.0027
+    },
+    "tiempo_atencion_medio_seg": {
+      "recetas_atendidas": 0.133,
+      "tasa_abasto_pct": -0.5234,
+      "tiempo_atencion_medio_seg": 1.0,
+      "vales_emitidos": 0.5253,
+      "costo_estimado_mxn": 0.2562,
+      "inpc_mercancias": 0.0195
+    },
+    "vales_emitidos": {
+      "recetas_atendidas": 0.7089,
+      "tasa_abasto_pct": -0.695,
+      "tiempo_atencion_medio_seg": 0.5253,
+      "vales_emitidos": 1.0,
+      "costo_estimado_mxn": 0.9248,
+      "inpc_mercancias": 0.0596
+    },
+    "costo_estimado_mxn": {
+      "recetas_atendidas": 0.8041,
+      "tasa_abasto_pct": -0.5332,
+      "tiempo_atencion_medio_seg": 0.2562,
+      "vales_emitidos": 0.9248,
+      "costo_estimado_mxn": 1.0,
+      "inpc_mercancias": 0.1346
+    },
+    "inpc_mercancias": {
+      "recetas_atendidas": 0.0856,
+      "tasa_abasto_pct": 0.0027,
+      "tiempo_atencion_medio_seg": 0.0195,
+      "vales_emitidos": 0.0596,
+      "costo_estimado_mxn": 0.1346,
+      "inpc_mercancias": 1.0
+    }
+  },
+  "matriz_covarianzas": {
+    "recetas_atendidas": {
+      "recetas_atendidas": 185539.807,
+      "tasa_abasto_pct": -52.374,
+      "tiempo_atencion_medio_seg": 654.117,
+      "vales_emitidos": 14821.193,
+      "costo_estimado_mxn": 34790785.744,
+      "inpc_mercancias": 211.087
+    },
+    "tasa_abasto_pct": {
+      "recetas_atendidas": -52.374,
+      "tasa_abasto_pct": 7.881,
+      "tiempo_atencion_medio_seg": -16.773,
+      "vales_emitidos": -94.703,
+      "costo_estimado_mxn": -150339.882,
+      "inpc_mercancias": 0.043
+    },
+    "tiempo_atencion_medio_seg": {
+      "recetas_atendidas": 654.117,
+      "tasa_abasto_pct": -16.773,
+      "tiempo_atencion_medio_seg": 130.308,
+      "vales_emitidos": 291.085,
+      "costo_estimado_mxn": 293786.986,
+      "inpc_mercancias": 1.271
+    },
+    "vales_emitidos": {
+      "recetas_atendidas": 14821.193,
+      "tasa_abasto_pct": -94.703,
+      "tiempo_atencion_medio_seg": 291.085,
+      "vales_emitidos": 2356.17,
+      "costo_estimado_mxn": 4508712.545,
+      "inpc_mercancias": 16.557
+    },
+    "costo_estimado_mxn": {
+      "recetas_atendidas": 34790785.744,
+      "tasa_abasto_pct": -150339.882,
+      "tiempo_atencion_medio_seg": 293786.986,
+      "vales_emitidos": 4508712.545,
+      "costo_estimado_mxn": 10088548946.275,
+      "inpc_mercancias": 77397.556
+    },
+    "inpc_mercancias": {
+      "recetas_atendidas": 211.087,
+      "tasa_abasto_pct": 0.043,
+      "tiempo_atencion_medio_seg": 1.271,
+      "vales_emitidos": 16.557,
+      "costo_estimado_mxn": 77397.556,
+      "inpc_mercancias": 32.754
+    }
+  },
+  "normalidad_multivariada_henze_zirkler": {
+    "estadistico_hz": 8.1918,
+    "pvalue": 0.0,
+    "cumple_normalidad_alpha_05": false,
+    "nota_robusta": "Al rechazarse normalidad estricta multivariada (n=940), la traza de Pillai en MANOVA y el PCA basado en correlaciones aportan robustez."
+  },
+  "pca": {
+    "varianza_explicada_pct": [
+      52.92,
+      20.71,
+      16.16,
+      9.21,
+      0.67,
+      0.33
+    ],
+    "varianza_acumulada_pct": [
+      52.92,
+      73.62,
+      89.79,
+      98.99,
+      99.67,
+      100.0
+    ],
+    "nombres_negocio": {
+      "CP1": "Volumen y Valor de Dispensación",
+      "CP2": "Presión de Desabasto, Tiempo e INPC"
+    },
+    "cargas_cp1_cp2": {
+      "CP1_Volumen_y_Valor": {
+        "recetas_atendidas": 0.4039,
+        "tasa_abasto_pct": -0.3894,
+        "tiempo_atencion_medio_seg": 0.3148,
+        "vales_emitidos": 0.5559,
+        "costo_estimado_mxn": 0.5223,
+        "inpc_mercancias": 0.0658
+      },
+      "CP2_Presion_Desabasto_y_Demora": {
+        "recetas_atendidas": 0.545,
+        "tasa_abasto_pct": 0.5161,
+        "tiempo_atencion_medio_seg": -0.5343,
+        "vales_emitidos": -0.0048,
+        "costo_estimado_mxn": 0.2533,
+        "inpc_mercancias": 0.2948
+      }
+    }
+  },
+  "manova": {
+    "grupo_terapeutico": {
+      "wilks_lambda": 0.00118,
+      "wilks_pvalue": 0.0,
+      "pillai_trace": 2.462945,
+      "pillai_pvalue": 0.0
+    },
+    "municipio": {
+      "wilks_lambda": 0.0196,
+      "wilks_pvalue": 0.0,
+      "pillai_trace": 1.810451,
+      "pillai_pvalue": 0.0
+    },
+    "por_que_manova_vs_anovas": "MANOVA evalúa el vector de 4 respuestas correlacionadas a la vez controlando la inflación del error Tipo I y capturando combinaciones lineales entre abasto, tiempo y vales que ANOVAs separados ignoran."
+  }
+}

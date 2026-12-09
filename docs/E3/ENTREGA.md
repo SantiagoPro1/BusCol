@@ -1,105 +1,53 @@
-# Entrega E3 · BusCol: observatorio de rutas suburbanas de Colima
+# Entrega E3 · Mapa multivariado y sello — FarmaControl Observatorio
 
-**Entrega:** [E3] Trusted Data Lab: Capa Oro, optimización y dataset publicado (15 % de la Unidad 4)
-**Equipo:** Joel Emiliano Salazar Figueroa (@EmiSalazarrrr) · Santiago García García (@SantiagoPro1)
-**Etiqueta de Git:** `e3`
-**Repositorio:** [https://github.com/SantiagoPro1/BusCol](https://github.com/SantiagoPro1/BusCol)
-**Fecha de entrega:** 29 de noviembre de 2026
-
----
+**Equipo:** Santiago García García · Joel Emiliano Salazar Figueroa
+**Etiqueta:** `e3` · **Fecha de corte:** lunes 30 de noviembre de 2026 · **Tablero:** local con `presentar.bat`
 
 ## Resumen en tres líneas
+1. **Mapa de perfiles:** dos componentes principales resumen el **73.6 %** de la variación (6 variables, 940 observaciones). CP1 es "volumen y valor de dispensación" y CP2 es "presión de desabasto y demora". El MANOVA confirma que los grupos terapéuticos y los municipios forman perfiles distintos (Pillai = 2.46 y 1.81, p < 0.001).
+2. **Captura optimizada y medida:** el procesamiento incremental con manifiesto SHA-256 y PyArrow redujo el tiempo diario **18.9 %** y la memoria de Python **18.0 %**. Las caídas ante 9 fallas inyectadas bajaron de 2 a 0. Con el histórico ampliado fue 10.4 % más lento, y también se reporta.
+3. **Ciclo de calidad cerrado:** 5 hallazgos de auditoría con acción y evidencia (0 críticos abiertos), autoevaluación MoProSoft y CMMI, retrospectiva PSP con 7 defectos y dataset publicado con datasheet y hashes.
 
-1. **Optimizamos el pipeline y lo medimos contra el de E2.** Con 10× camiones, la corrida diaria tarda **−49 %**, usa **−41 % de RSS** y **−65 % de memoria Python**. Las caídas ante fallas en Bronce bajan de **2 de 9 a 0 de 9**, y los registros defectuosos que llegan a Oro de **327 a 0**. Las mismas entradas dan los mismos archivos Oro (antes nunca).
-2. **Publicamos el dataset limpio** en [`dataset/`](../../dataset/) y en el release `e3`, como Frictionless Data Package con diccionario de datos y sumas SHA-256. Licencias: **ODbL 1.0** para lo derivado de OpenStreetMap y **CC BY 4.0** para lo simulado.
-3. **Documentamos el dataset** con una ficha técnica estándar ([datasheet.md](datasheet.md)): motivación, composición, recolección, preprocesamiento, usos recomendados y no recomendados, distribución y mantenimiento.
+## Análisis Estadístico
 
----
-
-## Matriz de cumplimiento
-
-| Entregable pedido | Evidencia | Ubicación |
+| Criterio de la rúbrica | Evidencia | Nota del equipo |
 |---|---|---|
-| **1. Optimización medida:** tiempo de ejecución | Mediana de 7 corridas por escenario en procesos aislados: operación diaria, 10× datos y reconstrucción completa | [optimizacion.md §2](optimizacion.md#2-tiempo-y-memoria-mediana-de-7-corridas) · [benchmark.md](benchmark.md) · [benchmark.json](benchmark.json) |
-| **1. Optimización medida:** uso de memoria | Pico de RSS del sistema operativo (`peak_wset`) y pico de `tracemalloc`, medidos por separado | Mismo lugar |
-| **1. Optimización medida:** reducción de errores | 9 fallas inyectadas (caídas y registros malos en Oro), reproducibilidad entre corridas, linaje recalculable y reintentos de captura (4 capturas perdidas por 502 en la bitácora) | [optimizacion.md §3](optimizacion.md#3-reducción-de-errores) |
-| Código optimizado | Pipeline incremental con Arrow, particiones diarias, cuarentena y linaje reproducible | [`extractores/pipeline_e3.py`](../../extractores/pipeline_e3.py) |
-| Medición reproducible | Script del benchmark (antes y después en el mismo equipo y con los mismos datos) | [`extractores/benchmark_e3.py`](../../extractores/benchmark_e3.py) |
-| Pruebas | 15 pruebas nuevas: equivalencia con E2, reproducibilidad, incremental, cada falla y linaje. Con las previas, 24 en total, todas pasan | [`tests/test_pipeline_e3.py`](../../tests/test_pipeline_e3.py) |
-| Captura más robusta | Reintentos con espera y espejo de Overpass, con prueba simulada | [`extractores/paradas.py`](../../extractores/paradas.py) |
-| **2. Dataset limpio con licencia abierta** | 6 recursos en CSV y GeoJSON, `datapackage.json`, diccionario, `LICENSE.md` y `SHA256SUMS.txt` | [`dataset/`](../../dataset/) · release `e3` en GitHub · [`extractores/publicar_dataset.py`](../../extractores/publicar_dataset.py) |
-| **2. Ficha técnica (Datasheet for Datasets)** | Motivación, composición, recolección, preprocesamiento, usos recomendados y no recomendados, distribución y mantenimiento | [`docs/E3/datasheet.md`](datasheet.md) |
-| **3. Ficha de entrega y relatoría** | Este documento y la relatoría de la etapa | [`docs/E3/ENTREGA.md`](ENTREGA.md) · [`docs/relatoria-E3.md`](../relatoria-E3.md) |
-| **Etiqueta** | Tag `e3` en el repositorio remoto | `git checkout e3` |
+| Matriz y normalidad multivariada (15) | [`03_multivariado_e3.ipynb`](../../laboratorio/03_multivariado_e3.ipynb) · [`e3_multivariado.json`](../../laboratorio/resultados/e3_multivariado.json) · [`e3_qq_mahalanobis.png`](../../laboratorio/resultados/e3_qq_mahalanobis.png) | 6 variables (se piden 5), con matrices de covarianzas y de correlaciones. Henze-Zirkler HZ = 8.19 (p < 0.001): **no hay normalidad multivariada**. Lo confirma la Q-Q de distancias de Mahalanobis |
+| Componentes principales (35) | [`e3_pca_biplot.png`](../../laboratorio/resultados/e3_pca_biplot.png) · [`e3_perfiles_pca.csv`](../../laboratorio/resultados/e3_perfiles_pca.csv) | PCA sobre variables estandarizadas, porque el costo está en millones y el abasto en porcentaje. Varianza explicada: 52.9 %, 20.7 %, 16.2 % y 9.2 %. **CP1 "Volumen y valor"**: vales 0.56, costo 0.52, recetas 0.40 y abasto −0.39. **CP2 "Presión de desabasto y demora"**: recetas 0.55, abasto 0.52, tiempo de atención −0.53 e INPC 0.29 |
+| MANOVA (25) | `e3_multivariado.json` → `manova` | 4 respuestas (recetas, abasto, tiempo y vales) ~ grupo + municipio. Grupo: Wilks Λ = 0.0012, Pillai = 2.46. Municipio: Wilks Λ = 0.0196, Pillai = 1.81 (todos p < 0.001). Como falla la normalidad, se interpreta **Pillai**, el estadístico más robusto. Cuatro ANOVA separados inflarían el error tipo I y no verían que vales y abasto se mueven juntos (r = −0.70) |
+| Mapa en el tablero (15) | [`tablero/app.py`](../../tablero/app.py), pestaña 3 "Mapa multivariado" | Biplot CP1 × CP2 y tabla de perfiles promedio por municipio y grupo, con una lectura para el cliente: cuanto más a la derecha está un perfil, más dinero mueve y más vales genera |
+| Relatoría (10) | [`docs/relatoria-E3.md`](../relatoria-E3.md) | — |
 
----
+## Calidad en los Sistemas de Información
 
-## Resultados principales
+| Criterio de la rúbrica | Evidencia | Nota del equipo |
+|---|---|---|
+| Cierre de auditoría (30) | [`calidad/auditoria_cruzada.md`](../../calidad/auditoria_cruzada.md) | AUD-01 a AUD-05 (2 críticos, 2 mayores y 1 menor), cada uno con su acción correctiva y su prueba de regresión. Se reabrió y cerró una segunda revisión el 9-dic |
+| Modelos de proceso (25) | [`calidad/modelos_psp_tendencias.md` §1–2](../../calidad/modelos_psp_tendencias.md) | MoProSoft nivel 2 en Operación y CMMI nivel 2 en PP, PMC y CM. Brecha concreta: no hay revisiones formales registradas para cada entrega. Incluye una tabla comparativa de ISO 9001, MoProSoft, SPICE, CMMI y PSP/TSP |
+| Retrospectiva PSP (25) | `modelos_psp_tendencias.md` §3 · [`calidad/defectos-*.csv`](../../calidad/) · [`calidad/tiempo-*.csv`](../../calidad/) | 7 defectos: 5 eliminados en revisión (71.4 %, meta ≥ 70 %) y 2 en pruebas. Tiempo registrado: Santiago 10 h 25 min, Joel 9 h 45 min |
+| Tendencias (10) | `modelos_psp_tendencias.md` §4 | DataOps y observabilidad de datos aplicadas: frescura en la bitácora, contratos de esquema con cuarentena y linaje con SHA-256 |
+| Relatoría (10) | [`docs/relatoria-E3.md`](../relatoria-E3.md) | — |
 
-| Indicador | E2 | E3 |
-|---|---:|---:|
-| Corrida diaria con 10× camiones: tiempo | 0.761 s | **0.388 s** (−49 %) |
-| Corrida diaria con 10× camiones: pico de RSS | 30.4 MB | **18.0 MB** (−41 %) |
-| Corrida diaria con 10× camiones: pico de memoria Python | 28.5 MB | **9.9 MB** (−65 %) |
-| Corrida diaria con datos actuales: memoria Python | 4.6 MB | **1.3 MB** (−71 %) |
-| Caídas ante 9 fallas inyectadas | 2 | **0** |
-| Registros defectuosos que llegan a Oro | 327 | **0** |
-| Archivos Oro idénticos entre dos corridas con los mismos datos | 0 de 2 | **2 de 2** |
-| Días de historia que puede procesar | 30 | **121, todos** |
+## Ingeniería de Datos
 
-**Lo que no mejoró, dicho con claridad.**
+| Criterio de la rúbrica | Evidencia | Nota del equipo |
+|---|---|---|
+| Optimización medida (50) | [`pipeline/e3_optimizado.py`](../../pipeline/e3_optimizado.py) · [`optimizacion.md`](optimizacion.md) · [`benchmark.md`](benchmark.md) | Mediana de 5 corridas aisladas con las mismas entradas antes y después: tiempo −18.9 %, `tracemalloc` −18.0 %, RSS −5.0 % y caídas 2 → 0 ante 9 fallas inyectadas. Se reporta también el caso en que empeora (+10.4 % con el histórico ampliado) |
+| Dataset publicado (40) | [`dataset/`](../../dataset/) · [`datasheet.md`](datasheet.md) · [`SHA256SUMS.txt`](../../dataset/SHA256SUMS.txt) | Frictionless Data Package con licencias ODbL 1.0 y CC BY 4.0, diccionario de datos y ficha técnica (motivación, composición, captura, preprocesamiento y usos recomendados y no recomendados) |
+| Relatoría (10) | [`docs/relatoria-E3.md`](../relatoria-E3.md) | — |
 
-- *Volumen actual:* la corrida diaria empata en tiempo (−6 %) y usa 1.6 MB más de RSS. Dominan los costos fijos (paradas, cruce espacial, escritura).
-- *Reconstrucción completa:* es más lenta que en la E2. Valida, escribe una partición por día y genera productos nuevos (Plata de viajes, cuarentena, manifiesto). Ocurre una sola vez por versión del pipeline. Detalle en [optimizacion.md](optimizacion.md).
+## Solicitud del Sello TDL
 
----
+| Criterio | Umbral | Valor | Estado |
+|---|---|---|---|
+| Disponibilidad de la captura | 95 % en los últimos 14 días | 100 % (4 de 4 corridas, 1 día) | **Condicionado:** falta acumular 14 días de bitácora propia |
+| Completitud de Oro (ISO/IEC 25012) | 95 % | 100 % | Cumple |
+| Cobertura de pruebas | 60 % | 67.44 % (21 pruebas) | Cumple |
+| Secretos expuestos | 0 | 0 | Cumple |
+| Hallazgos críticos abiertos | 0 | 0 | Cumple |
+| Reproducibilidad | Mismos resultados en un clon | Hashes del dataset verificados | Cumple localmente, falta un clon de un tercero |
 
-## Arquitectura E3
+Evidencia automática: [`calidad/sello_tdl_evidencia.json`](../../calidad/sello_tdl_evidencia.json), generada por `python calidad/sello_tdl.py --strict`.
 
-```
-[ Bronce: crudo e inmutable ]
-├── data/bronce/gps_simulado/viajes/AAAA-MM-DD.csv     121 días, 30,751 viajes (simulados)
-├── data/bronce/paradas/AAAA-MM-DD.json                capturas diarias de Overpass (161 paradas)
-└── data/referencia/trazos_osrm.json                   8 trazos OSRM
-              │  pipeline_e3.py: manifiesto SHA-256 → solo lo nuevo · Arrow · 9 reglas
-              ▼
-[ Plata ]                                              [ Cuarentena ]
-├── data/plata/viajes/AAAA-MM-DD.parquet  (por día)    └── data/cuarentena/viajes/  (filas y archivos
-├── data/plata/paradas_colima.parquet                        rechazados, con su motivo)
-├── data/plata/rutas_trazos.parquet
-└── data/plata/_manifiesto_viajes.json
-              │  sjoin 300 m (EPSG:6369) · agregación de 30 días · linaje recalculable
-              ▼
-[ Oro ]
-├── data/oro/cobertura_rutas_paradas.parquet/csv
-├── data/oro/factores_retraso_oro.parquet/csv
-└── data/oro/_ejecucion.json      (reporte de la corrida: tiempos, rechazos)
-              │  publicar_dataset.py
-              ▼
-[ Dataset publicado ]  dataset/ + release e3 (.zip)
-```
-
----
-
-## Cómo reproducir y evaluar
-
-```bash
-git clone https://github.com/SantiagoPro1/BusCol.git
-cd BusCol
-git checkout e3
-pip install geopandas shapely pyarrow pandas psutil pytest
-
-python extractores/pipeline_e3.py --completo   # Plata y Oro desde Bronce
-python extractores/publicar_dataset.py         # dataset/
-python -m pytest tests -q                      # 24 pruebas
-python extractores/benchmark_e3.py             # ~10 min; regenera docs/E3/benchmark.md
-cd dataset && sha256sum -c SHA256SUMS.txt      # integridad del dataset publicado
-```
-
-Ejecución de las pruebas:
-
-```text
-$ python -m pytest tests -q
-........................                                                 [100%]
-24 passed in 19.01s
-```
+## Issues de la entrega anterior
+Todavía no hay issues: el repositorio aún no tiene remoto en GitHub.

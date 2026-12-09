@@ -1,3 +1,6 @@
 fecha,inicio,fin,interrupcion_min,fase,actividad
-2026-11-22,18:00,21:30,15,DES,Integracion de fuente geoespacial OSM y pipeline de linaje E2
-2026-11-22,21:45,23:30,0,DOC,Declaracion de etica y elaboracion de documentos E2
+2026-11-03,16:00,18:00,10,planeacion,Definicion de fuentes abiertas y preguntas analiticas E0
+2026-11-10,17:00,19:30,15,codigo,Extractor INPC INEGI y limpieza estadistica E1
+2026-11-18,18:00,20:30,0,diseno,Integracion geoespacial OSM Colima y linaje SHA-256 E2
+2026-11-26,16:30,19:00,10,pruebas,Optimizacion incremental E3, benchmark y pruebas pytest
+2026-12-09,10:30,12:00,0,revision,Migracion integral a dominio Farmacias ERP y auditoria Codex

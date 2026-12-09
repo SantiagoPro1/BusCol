@@ -1,3 +1,6 @@
 fecha,inicio,fin,interrupcion_min,fase,actividad
-2026-11-22,17:30,21:00,10,DES,Modelado vectorial con GeoPandas y buffer de corredores E2
-2026-11-22,21:15,23:15,0,PRU,Pruebas automatizadas de trazabilidad y generacion de mapa Folium
+2026-11-04,15:30,17:15,5,planeacion,Entrevista de campo y objetivos medibles PSP
+2026-11-11,18:00,20:00,10,codigo,Modelos de series de tiempo E1 y prueba Ljung-Box
+2026-11-19,17:00,19:30,5,revision,Auditoria cruzada ISO 25010 e ISO 25012
+2026-11-27,15:00,17:45,10,pruebas,Analisis multivariado PCA y MANOVA E3 y datasheet
+2026-12-09,10:45,12:00,0,documentacion,Consolidacion de reporte tecnico final y guion Demo Day

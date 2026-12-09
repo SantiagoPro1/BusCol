@@ -1,0 +1,8 @@
+{
+  "fuente": "INEGI — Índice Nacional de Precios al Consumidor (INPC) mensual",
+  "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018a/datosabiertos/conjunto_de_datos_inpc_indicador_mensual_csv.zip",
+  "capturado_utc": "2026-12-09T16:43:06+00:00",
+  "registros": 2009,
+  "token_opcional_configurado": false,
+  "nota": "El paquete abierto sin token provee los subíndices macro (INPC, Subyacente, Mercancías, Servicios, No subyacente, Agropecuarios y Energéticos) de 2003-01 a 2026-11. No requiere credenciales para reproducirse."
+}

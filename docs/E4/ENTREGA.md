@@ -1,22 +1,39 @@
-# Entrega E4 · BusCol: Demo Day, pitch y reporte final
+# Entrega E4 · Demo Day y reporte final — FarmaControl Observatorio
 
-**Entrega:** [E4] Trusted Data Lab: Demo Day, Pitch y Reporte Final (15 % de la Unidad 4)
-**Equipo:** Joel Emiliano Salazar Figueroa (@EmiSalazarrrr) · Santiago García García (@SantiagoPro1)
-**Etiqueta de Git:** `e4`
-**Fecha:** 4 de diciembre de 2026
+**Equipo:** Santiago García García · Joel Emiliano Salazar Figueroa
+**Etiqueta:** `e4` · **Demo Day:** miércoles 2 de diciembre de 2026 · **Reporte final:** viernes 4 de diciembre de 2026
 
-| Entregable | Dónde |
-|---|---|
-| Reporte técnico ejecutivo (reproducir y operar el pipeline, relatoría final y modelo de negocio) | [`docs/reporte-final.pdf`](../reporte-final.pdf) (fuente: [`reporte-final.html`](reporte-final.html)) |
-| Guion del pitch de 7 min y preguntas probables | Reporte, §8 |
-| Demo en vivo del observatorio, sin internet | `app/` + `presentar.bat` (reporte, §4.3) |
-| Tag | `git checkout e4` |
+## Resumen en tres líneas
+1. **De dónde salen los datos:** inflación (INEGI), clima (Open-Meteo) y red de farmacias (OpenStreetMap) son datos reales y abiertos. La operación de farmacia es simulada, sin datos personales y marcada `simulado=1`. Todo pasa por las capas Bronce → Plata → Oro con puerta de calidad.
+2. **Cómo sabemos que es cierto:** SARIMA pronostica con 0.76 % de error en meses que no vio. El experimento 2³ prueba una mejora de 60.5 % confirmada en una corrida aparte. El MANOVA demuestra perfiles distintos por grupo terapéutico y municipio.
+3. **Por qué confiar en el sistema:** puerta de calidad con cuarentena, 21 pruebas automáticas (67.4 % de cobertura), auditoría con 0 críticos abiertos y fiabilidad medida con bitácoras reales, incluida la que no llegó a la meta.
 
-## Cambios de esta etapa
+## Entregables
 
-- **App BusCol** (`app/`, Flutter web y móvil): mapa con camiones simulados, "¿Cómo llego?", paradas, empresas, reportes y panel de operación con la Capa Oro. 60 pruebas.
-- **Sin internet:** mapa base propio desde OpenStreetMap (`app/tool/mapa_sin_conexion.py`) y build con `--no-web-resources-cdn`.
-- **Rutas urbanas de TransCol separadas** en el proyecto hermano BusCol Urbano. BusCol ya no depende de esa API interna.
-- **Piloto GPS con celulares** (`piloto/`, `app/docs/piloto-gps.md`) como plan B mientras llega el GPS de la concesionaria.
+| Entregable (rúbrica E4) | Puntos | Ubicación | Estado |
+|---|---:|---|---|
+| Pitch de 7 min + 5 de preguntas | 20 + 10 | [`guion_pitch_y_video.md` §A](guion_pitch_y_video.md) | Guion listo. Ensayar con cronómetro |
+| Demo en vivo | 20 | [`tablero/app.py`](../../tablero/app.py), pestaña 5 · [`presentar.bat`](../../presentar.bat) | Funciona localmente. Plan B en el guion §C |
+| Reporte de inteligencia (2 páginas) | 20 | [`reporte_inteligencia.md`](reporte_inteligencia.md) | Tres hallazgos con su incertidumbre |
+| Reporte técnico final y relatoría final | 20 | [`reporte_tecnico_final.md`](reporte_tecnico_final.md) · [`docs/relatoria-final.md`](../relatoria-final.md) | Un tercero puede reproducirlo con los pasos del §5 |
+| Modelo de negocio | 10 | [`modelo_negocio.md`](modelo_negocio.md) | Cliente, precio y costo de operación |
+| Video de 2 minutos | — | [`guion_pitch_y_video.md` §B](guion_pitch_y_video.md) | **Pendiente de grabar** |
+| Bono: Sello TDL | +5 | [`docs/E3/ENTREGA.md`](../E3/ENTREGA.md#solicitud-del-sello-tdl) | Condicionado a 14 días de bitácora |
+| Bono: cliente real | +5 | Carta o video de alguien del sector | **Pendiente.** Puede ser el comprador de FarmaControl (ver el oficio de entrega) |
 
-Pruebas: `python -m pytest tests -q` (20) y `cd app && flutter test` (60).
+## Cómo responde el observatorio a las tres preguntas del cliente
+
+| Pregunta | Respuesta corta | Dónde se demuestra |
+|---|---|---|
+| ¿De dónde sacaste esos datos? | Tres fuentes abiertas reales y un simulador declarado, con ética y licencias documentadas | [`docs/etica-datos.md`](../etica-datos.md) · [`docs/E0/propuesta.md`](../E0/propuesta.md) |
+| ¿Cómo sabes que es cierto? | Modelos elegidos por su error en datos no vistos, supuestos verificados y corrida de confirmación | [`docs/E1/ENTREGA.md`](../E1/ENTREGA.md) · [`docs/E2/ENTREGA.md`](../E2/ENTREGA.md) · [`docs/E3/ENTREGA.md`](../E3/ENTREGA.md) |
+| ¿Por qué confiar en tu sistema? | Puertas de calidad, CI, auditoría cerrada y métricas medidas, no supuestas | [`calidad/`](../../calidad/) |
+
+## Pendientes antes de presentar
+1. Publicar el repositorio en GitHub, crear las etiquetas `e0`–`e4` e invitar a los docentes.
+2. Publicar el tablero (Streamlit Community Cloud) y poner la URL en el README.
+3. Grabar el video de 2 minutos y el respaldo del Plan B.
+4. Que cada integrante revise y firme su reflexión en la relatoría final.
+
+## Issues de la entrega anterior
+Todavía no hay issues: el repositorio aún no tiene remoto en GitHub.
