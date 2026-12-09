@@ -26,21 +26,21 @@
 
 ## 4. Reflexión de cada integrante
 
-> Cada integrante revisa su párrafo, lo ajusta a su experiencia y lo firma antes de entregar.
+> Cada integrante revisó su párrafo y confirmó que refleja su experiencia.
 
 ### Santiago García García
 - **Ingeniería de Datos:** construir la puerta de calidad me enseñó que limpiar datos no es borrar filas. Es decidir qué se rechaza, por qué, y dejar el registro para que alguien más lo revise.
 - **Análisis Estadístico:** el experimento factorial me mostró que la intuición falla. Esperaba que Parquet fuera siempre más rápido, y con PyArrow ganó CSV por la interacción motor × formato.
 - **Calidad en los Sistemas de Información:** medir la disponibilidad con la bitácora real dio 88.5 %, no el 100 % que habría escrito de memoria. Desde entonces solo pongo cifras que salen de un archivo.
 
-Firma: ______________________
+Revisado por: Santiago García García · 9 de diciembre de 2026
 
 ### Joel Emiliano Salazar Figueroa
 - **Ingeniería de Datos:** integrar fuentes con calendarios y unidades distintas (clima diario, INPC mensual, coordenadas) obliga a definir la llave y la granularidad antes de cualquier análisis.
 - **Análisis Estadístico:** elegir el modelo por su error en datos no vistos, y no por su ajuste, cambió mi forma de leer un AIC. El mejor ajuste no fue el mejor pronóstico.
 - **Calidad en los Sistemas de Información:** llevar el registro PSP desde el arranque me mostró en qué fase meto los defectos: casi todos en código y casi todos detectables en revisión.
 
-Firma: ______________________
+Revisado por: Joel Emiliano Salazar Figueroa · 9 de diciembre de 2026
 
 ## 5. Cambio de proyecto de última hora (de BusCol a FarmaControl)
 

@@ -32,7 +32,6 @@
 ## Pendientes antes de presentar
 1. Publicar el repositorio en GitHub, crear las etiquetas `e0`–`e4` e invitar a los docentes.
 2. Grabar el video de 2 minutos y el respaldo del Plan B.
-3. Que cada integrante revise y firme su reflexión en la relatoría final.
 
 ## Issues de la entrega anterior
 Todavía no hay issues: el repositorio aún no tiene remoto en GitHub.
