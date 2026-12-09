@@ -1,7 +1,7 @@
 # Entrega E4 · Demo Day y reporte final — FarmaControl Observatorio
 
 **Equipo:** Santiago García García · Joel Emiliano Salazar Figueroa
-**Etiqueta:** `e4` · **Demo Day:** miércoles 2 de diciembre de 2026 · **Reporte final:** viernes 4 de diciembre de 2026
+**Tablero público:** https://santiagopro1.github.io/FarmaControl/ · **Etiqueta:** `e4` · **Demo Day:** miércoles 2 de diciembre de 2026 · **Reporte final:** viernes 4 de diciembre de 2026
 
 ## Resumen en tres líneas
 1. **De dónde salen los datos:** inflación (INEGI), clima (Open-Meteo) y red de farmacias (OpenStreetMap) son datos reales y abiertos. La operación de farmacia es simulada, sin datos personales y marcada `simulado=1`. Todo pasa por las capas Bronce → Plata → Oro con puerta de calidad.
@@ -31,9 +31,8 @@
 
 ## Pendientes antes de presentar
 1. Publicar el repositorio en GitHub, crear las etiquetas `e0`–`e4` e invitar a los docentes.
-2. Publicar el tablero (Streamlit Community Cloud) y poner la URL en el README.
-3. Grabar el video de 2 minutos y el respaldo del Plan B.
-4. Que cada integrante revise y firme su reflexión en la relatoría final.
+2. Grabar el video de 2 minutos y el respaldo del Plan B.
+3. Que cada integrante revise y firme su reflexión en la relatoría final.
 
 ## Issues de la entrega anterior
 Todavía no hay issues: el repositorio aún no tiene remoto en GitHub.

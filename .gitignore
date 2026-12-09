@@ -10,3 +10,5 @@ __pycache__/
 
 .tmp-qa-*/
 .coverage
+
+_site/
