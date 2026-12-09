@@ -1,0 +1,4 @@
+# Datos con hash SHA-256: se guardan byte por byte, sin convertir saltos de línea
+dataset/** -text
+data/** -text
+calidad/evidencia/** -text
