@@ -1,4 +1,8 @@
-"""Genera los PDF de entrega con Matplotlib, sin dependencias adicionales."""
+"""Genera el PDF del guion con Matplotlib.
+
+El reporte final ya no se genera aquí: su fuente es docs/E4/reporte-final.html y se
+imprime a docs/reporte-final.pdf con un navegador (Edge o Chrome en modo headless).
+"""
 from pathlib import Path
 import re
 import textwrap
@@ -27,18 +31,12 @@ def pdf_documentos(destino, fuentes):
             for inicio in range(0, len(lineas), 49):
                 numero += 1
                 fig = plt.figure(figsize=(8.27, 11.69))
-                fig.text(.08, .958, "FARMACONTROL · OBSERVATORIO", color="#722E3B", size=14, weight="bold")
+                fig.text(.08, .958, "FARMACONTROL · OBSERVATORIO", color="#0E4D45", size=14, weight="bold")
                 fig.text(.08, .915, "\n".join(lineas[inicio:inicio+49]), va="top", fontsize=9.3, linespacing=1.55)
                 fig.text(.08, .035, f"Entrega académica · Diciembre 2026                                      Página {numero}", size=8)
                 pdf.savefig(fig)
-                if numero == 1 and destino.endswith("reporte-final.pdf"):
-                    fig.savefig(ROOT / "docs" / "reporte-portada.png", dpi=110)
                 plt.close(fig)
 
 
 if __name__ == "__main__":
-    pdf_documentos("docs/reporte-final.pdf", [
-        "docs/E4/reporte_tecnico_final.md", "docs/E3/optimizacion.md",
-        "docs/E4/modelo_negocio.md", "docs/ESTADO-ENTREGA.md",
-    ])
     pdf_documentos("docs/guion-video.pdf", ["docs/E4/guion_pitch_y_video.md"])

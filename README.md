@@ -55,4 +55,4 @@ streamlit run tablero/app.py
 
 ## Continuación y entrega
 
-Ver [estado real y pasos de entrega](docs/ESTADO-ENTREGA.md), [reporte final PDF](docs/reporte-final.pdf) y [guion para grabar](docs/E4/guion_pitch_y_video.md). El ERP WPF y este observatorio son proyectos separados: este ?ltimo usa datos operativos simulados, sin conexión a la base institucional.
+Ver [estado real y pasos de entrega](docs/ESTADO-ENTREGA.md), [reporte final PDF](docs/reporte-final.pdf) (fuente: [`docs/E4/reporte-final.html`](docs/E4/reporte-final.html)) y [guion para grabar](docs/E4/guion_pitch_y_video.md). El ERP WPF y este observatorio son proyectos separados: este último usa datos operativos simulados, sin conexión a la base institucional.

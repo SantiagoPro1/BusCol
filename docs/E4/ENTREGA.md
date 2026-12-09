@@ -15,7 +15,7 @@
 | Pitch de 7 min + 5 de preguntas | 20 + 10 | [`guion_pitch_y_video.md` §A](guion_pitch_y_video.md) | Guion listo. Ensayar con cronómetro |
 | Demo en vivo | 20 | [`tablero/app.py`](../../tablero/app.py), pestaña 5 · [`presentar.bat`](../../presentar.bat) | Funciona localmente. Plan B en el guion §C |
 | Reporte de inteligencia (2 páginas) | 20 | [`reporte_inteligencia.md`](reporte_inteligencia.md) | Tres hallazgos con su incertidumbre |
-| Reporte técnico final y relatoría final | 20 | [`reporte_tecnico_final.md`](reporte_tecnico_final.md) · [`docs/relatoria-final.md`](../relatoria-final.md) | Un tercero puede reproducirlo con los pasos del §5 |
+| Reporte técnico final y relatoría final | 20 | [`docs/reporte-final.pdf`](../reporte-final.pdf) (10 págs., fuente [`reporte-final.html`](reporte-final.html)) · [`reporte_tecnico_final.md`](reporte_tecnico_final.md) · [`docs/relatoria-final.md`](../relatoria-final.md) | Un tercero puede reproducirlo con los pasos del §5 |
 | Modelo de negocio | 10 | [`modelo_negocio.md`](modelo_negocio.md) | Cliente, precio y costo de operación |
 | Video de 2 minutos | — | [`guion_pitch_y_video.md` §B](guion_pitch_y_video.md) | **Pendiente de grabar** |
 | Bono: Sello TDL | +5 | [`docs/E3/ENTREGA.md`](../E3/ENTREGA.md#solicitud-del-sello-tdl) | Condicionado a 14 días de bitácora |

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>FarmaControl · Reporte técnico final (E4)</title>
+<style>
+  @page { size: letter; margin: 2.2cm 2.2cm 2cm; }
+  :root { --verde: #0E4D45; --oro: #B8954A; --gris: #5B6470; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #111; text-align: justify; }
+  .portada { font-family: "Times New Roman", Times, serif; font-size: 12pt; text-align: center; height: 23cm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+  .portada img.logos { width: 100%; max-width: 15cm; margin: 0 auto; }
+  .portada .et { font-weight: bold; margin-top: 14px; }
+  .portada .va { margin-top: 2px; }
+  .membrete { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.2px solid var(--verde); padding-bottom: 6px; margin-bottom: 2px; }
+  .membrete img { height: 44px; }
+  .membrete span { font-size: 8.5pt; color: var(--gris); text-align: right; }
+  .filete { height: 2px; width: 4cm; background: var(--oro); margin: 0 0 14px auto; }
+  h1 { font-size: 15pt; text-align: center; margin: 0 0 6px; color: var(--verde); }
+  h2 { font-size: 12.5pt; margin: 20px 0 6px; color: var(--verde); border-bottom: 1px solid var(--oro); padding-bottom: 2px; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; page-break-after: avoid; }
+  .datos { text-align: center; font-size: 10pt; margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 10px; font-size: 9.5pt; text-align: left; page-break-inside: avoid; }
+  th, td { border: 1px solid #888; padding: 4px 6px; vertical-align: top; }
+  th { background: #d9d9d9; }
+  td.n { text-align: right; white-space: nowrap; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: #f3f3f3; border: 1px solid #ccc; padding: 7px 9px; white-space: pre-wrap; text-align: left; page-break-inside: avoid; line-height: 1.35; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; }
+  figure { text-align: center; margin: 10px 0 12px; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 8.2cm; border: 1px solid #bbb; }
+  figcaption { font-style: italic; font-size: 9.5pt; margin-top: 4px; }
+  .aviso { border-left: 4px solid var(--oro); background: #faf6ee; padding: 6px 10px; margin: 8px 0; }
+  ul, ol { margin: 4px 0 8px; padding-left: 22px; }
+  li { margin: 2px 0; }
+  .salto { page-break-before: always; }
+  .refs p { padding-left: 1.2cm; text-indent: -1.2cm; text-align: left; margin: 0 0 5px; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div><img class="logos" src="img/logos_sep_tecnm.png" alt="SEP · Tecnológico Nacional de México"></div>
+  <div>
+    <div class="et">Nombre de los Alumnos</div>
+    <div class="va">Joel Emiliano Salazar Figueroa<br>Santiago Garcia Garcia</div>
+    <div class="et">Nombre de los profesores</div>
+    <div class="va">ARMANDO ROMAN GALLARDO HEREDIA<br>MÓNICO SÁNCHEZ VELASCO</div>
+    <div class="et">Materias</div>
+    <div class="va">INGENIERIA DE DATOS<br>ANÁLISIS ESTADÍSTICO PARA CIENCIA DE DATOS</div>
+    <div class="et">Título</div>
+    <div class="va">[E4] Trusted Data Lab: Reporte Técnico Final<br>FarmaControl, observatorio de demanda farmacéutica en Colima</div>
+    <div class="et">Nombre de la Carrera</div>
+    <div class="va">Ingeniería en Sistemas Computacionales</div>
+  </div>
+  <div><b>Colima. Diciembre de 2026</b></div>
+</section>
+
+<div class="membrete">
+  <img src="img/logo-farmacontrol.svg" alt="FarmaControl">
+  <span>Proyecto integrador Trusted Data Lab<br>Obtener · Demostrar · Certificar</span>
+</div>
+<div class="filete"></div>
+
+<h1>FarmaControl: Reporte Técnico Final</h1>
+<div class="datos">Alumnos: Joel Emiliano Salazar Figueroa · Santiago García García &nbsp;|&nbsp; Repositorio: github.com/SantiagoPro1/FarmaControl &nbsp;|&nbsp; Fecha: diciembre de 2026</div>
+
+<h2>1. Resumen ejecutivo</h2>
+<p><b>Problema.</b> En una farmacia institucional, quedarse sin un medicamento tiene dos costos: el paciente se va con un vale pendiente y el área de compras termina pidiendo de urgencia y más caro. Hoy la decisión de cuánto pedir se toma revisando existencias y el consumo observado en hojas de cálculo. Cuando el registro se atrasa, primero hay que contar físicamente.</p>
+<p><b>Qué construimos.</b> FarmaControl Observatorio es un observatorio de datos confiable que responde tres preguntas: ¿cuánto se va a dispensar en los próximos 6 meses?, ¿qué grupos terapéuticos y municipios tienen más presión de desabasto? y ¿dónde está la red de farmacias y unidades médicas? Tiene cuatro partes:</p>
+<ul>
+  <li>una captura automática diaria (GitHub Actions) de cuatro fuentes, con bitácora de cada ejecución;</li>
+  <li>un pipeline por capas Bronce → Plata → Oro, con puerta de calidad, cuarentena y linaje verificable con SHA-256;</li>
+  <li>un laboratorio estadístico reproducible: pronóstico, experimento factorial y análisis multivariado;</li>
+  <li>un dataset abierto (ODbL 1.0 y CC BY 4.0) y un tablero en Streamlit con una demo en vivo de la puerta de calidad.</li>
+</ul>
+<p><b>Resultados medidos.</b></p>
+<ul>
+  <li>SARIMA pronostica la demanda mensual con <b>MAPE de 0.76 %</b> (RMSE 470 piezas) en 6 meses que el modelo no vio.</li>
+  <li>El experimento 2³ encontró una configuración del pipeline <b>60.5 % más rápida</b>, confirmada en una corrida aparte.</li>
+  <li>Dos componentes principales resumen el <b>73.6 %</b> de la variación, y el MANOVA confirma perfiles distintos por grupo y municipio.</li>
+  <li>Pasan las <b>21 pruebas</b> automáticas (cobertura de 67.4 %), y la auditoría quedó con <b>0 hallazgos críticos abiertos</b>.</li>
+</ul>
+<div class="aviso"><b>Advertencia honesta:</b> la inflación (INEGI), el clima (Open-Meteo) y la red de establecimientos (OpenStreetMap) son datos reales y abiertos. La operación de farmacia (recetas, piezas, vales y tiempos) es <b>simulada</b> (<code>simulado=1</code>), porque los datos institucionales contienen información personal y no teníamos convenio de acceso. Los modelos prueban el método, no las necesidades reales de una farmacia, y el pipeline está listo para cambiar el simulador por agregados autorizados.</div>
+
+<h2>2. Problema, usuarios y validación</h2>
+<table>
+  <tr><th style="width:24%">Actor</th><th>Necesidad</th><th style="width:36%">Qué le da FarmaControl</th></tr>
+  <tr><td>Personal de farmacia</td><td>Existencias confiables, ver qué lotes caducan pronto y registrar rápido.</td><td>Puerta de calidad que rechaza movimientos imposibles y deja rastro de cada corrección.</td></tr>
+  <tr><td>Coordinación de compras</td><td>Saber cuánto pedir y cuándo, sin esperar a que falte.</td><td>Pronóstico a 6 meses con banda de 95 % y perfiles de presión de desabasto.</td></tr>
+  <tr><td>Dirección o institución</td><td>Saber dónde reforzar la cobertura.</td><td>Mapa de 156 establecimientos y cobertura por municipio.</td></tr>
+</table>
+<p><b>Entrevista (9 de diciembre de 2026, 18 min, personal operativo del área de farmacia; la jefatura no respondió).</b> El problema más caro no es la falta de datos, sino el <i>retraso</i> al registrar: el archivo llegó a mostrar más unidades de las que había físicamente por una salida sin capturar. Lo que más cuesta es ver qué se acerca a caducar cuando hay varios lotes del mismo medicamento. Las solicitudes se basan en el consumo observado, lo que da valor al pronóstico <i>si</i> los datos de entrada son confiables. Los reportes elaborados pueden esperar. Detalle en <code>docs/E0/entrevista.md</code>.</p>
+
+<h2>3. Arquitectura del observatorio</h2>
+<pre>Fuentes
+  INEGI · INPC mensual (real, 287 meses) ─────┐
+  Open-Meteo · clima diario Colima (real) ─────┤
+  OpenStreetMap · Overpass (real, 156 pts) ────┼──▶ BRONCE  data/bronce/  (crudo, con bitácora)
+  Simulador de farmacia (simulado=1) ──────────┘
+            │  e1_limpieza.py (Pandera) · e3_optimizado.py (Arrow + manifiesto SHA-256)
+            ├──▶ CUARENTENA  data/cuarentena/  (cada rechazo con su motivo)
+            ▼
+       PLATA  data/plata/  (integrado mensual · particiones diarias · GeoPandas)
+            │  agregación · buffer de 1 km en EPSG:6369 · linaje
+            ▼
+       ORO  data/oro/  (serie mensual · factores de desabasto · cobertura)
+            ├──▶ dataset/  (Frictionless Data Package + SHA256SUMS)
+            ├──▶ laboratorio/  (E1 pronóstico · E2 factorial · E3 multivariado)
+            └──▶ tablero/app.py  (Streamlit, 5 pestañas y demo en vivo)</pre>
+<ul>
+  <li><b>Bronce</b> guarda lo crudo sin modificarlo. Cada corrida deja una fila en <code>data/bronce/bitacora.csv</code> (inicio, fuente, estado, registros, segundos, error). Todos los extractores usan <code>ExtractorEtico</code>: leen <code>robots.txt</code>, se identifican con un User-Agent honesto y esperan al menos 1.5 s entre peticiones.</li>
+  <li><b>Plata</b> integra las fuentes por <code>periodo</code> (AAAA-MM). Ahí vive la <b>puerta 1</b>: esquema Pandera, rangos, unicidad, <code>dispensadas ≤ prescritas</code>, <code>valor ≥ costo</code>, <code>simulado = 1</code> y ninguna columna con datos personales.</li>
+  <li><b>Oro</b> deja las tablas listas para el análisis, con diccionario de datos y columnas de linaje (archivo de Bronce y su hash).</li>
+  <li>La <b>puerta 2</b> es la integración continua: en cada push corren <code>ruff</code>, <code>pip-audit</code>, <code>pytest</code> con cobertura y el verificador del sello. La <b>puerta 3</b> son los supuestos estadísticos: ningún hallazgo se publica sin revisarlos.</li>
+</ul>
+
+<h2>4. Limpieza y preparación de datos</h2>
+<table>
+  <tr><th style="width:22%">Tarea</th><th>Decisión</th><th style="width:22%">Resultado</th></tr>
+  <tr><td>Valores faltantes</td><td>Temperatura: huecos MCAR por fallas de la API, imputados por interpolación temporal lineal. Precipitación: un día sin registro se toma como 0 mm. INPC del último mes: arrastre del valor previo.</td><td>0 nulos en esta captura</td></tr>
+  <tr><td>Atípicos</td><td>Se comparan IQR, z robusto e Isolation Forest. Se <b>marcan sin borrarse</b>, porque son picos estacionales reales.</td><td>IQR 0 · z 0 · IForest 29</td></tr>
+  <tr><td>Normalización</td><td>Min-max (0–1) para el tablero y z-score para los modelos sensibles a la escala.</td><td>Dos columnas derivadas</td></tr>
+  <tr><td>Discretización</td><td>Abasto: Crítico (&lt; 88 %), Alerta (88–94 %) y Óptimo (&gt; 94 %). Jerarquía grupo → macrocategoría del cuadro básico.</td><td>3 niveles · 5 grupos</td></tr>
+  <tr><td>Reducción</td><td>Agregación municipio × grupo → periodo × grupo.</td><td>940 → 235 filas (−75 %)</td></tr>
+  <tr><td>Puerta de calidad</td><td>Rechazo por fila con su motivo en <code>data/cuarentena/</code>. Nada se borra en silencio.</td><td>940 válidas · 0 rechazos</td></tr>
+</table>
+
+<h2>5. Resultados estadísticos</h2>
+<h3>5.1 Pronóstico de demanda (E1)</h3>
+<p>Serie mensual de piezas dispensadas, de 2023-01 a 2026-11 (47 periodos). La descomposición <b>multiplicativa</b> deja menos residuo que la aditiva (CV 0.00945 contra 0.00955). La serie en nivel no es estacionaria (ADF p = 0.603). Con una diferencia sí lo es (p &lt; 0.001), así que <i>d</i> = 1. La correlación cruzada es +0.35 con el INPC de mercancías y −0.40 con la precipitación.</p>
+<table>
+  <tr><th>Modelo (prueba: últimos 6 meses)</th><th class="n">MAE</th><th class="n">RMSE</th><th class="n">MAPE</th></tr>
+  <tr><td>Suavizamiento exponencial simple</td><td class="n">2,740.5</td><td class="n">3,384.0</td><td class="n">5.39 %</td></tr>
+  <tr><td>Holt (tendencia)</td><td class="n">2,716.4</td><td class="n">3,325.1</td><td class="n">5.36 %</td></tr>
+  <tr><td>Holt-Winters (estacional)</td><td class="n">539.9</td><td class="n">687.8</td><td class="n">1.15 %</td></tr>
+  <tr><td><b>SARIMA(1,1,1)(1,0,0,12)</b></td><td class="n"><b>373.4</b></td><td class="n"><b>469.8</b></td><td class="n"><b>0.76 %</b></td></tr>
+</table>
+<p>Ganó SARIMA por menor error en datos que no vio. Una rejilla de <i>p</i>, <i>q</i> ∈ {0, 1, 2} mostró que el AIC prefiere <i>p</i> = 2 (AIC 433, coherente con la PACF en el rezago 2), pero ese modelo predice peor (RMSE 666). Se conservó (1,1,1) (AIC 464.6). Los residuos del ganador no tienen autocorrelación (Ljung-Box p = 0.33 en el rezago 6 y p = 0.14 en el 12).</p>
+<figure><img src="img/e1_pronostico.png" alt="Pronóstico SARIMA"><figcaption>Fig. 1 — Pronóstico mensual de piezas dispensadas a 6 meses con banda de 95 %.</figcaption></figure>
+
+<h3>5.2 Experimento factorial sobre el pipeline (E2)</h3>
+<p>Ruta ingeniería: diseño 2³ con 3 réplicas (24 corridas en orden aleatorio, semilla 2026) sobre una copia local de los últimos 60 días de Bronce. Factores: hilos (1/4), motor (pandas/PyArrow) y formato (CSV/Parquet). Respuesta: tiempo en ms. No se bloqueó, porque todas las corridas fueron en la misma máquina y sesión. Los supuestos se cumplen: Shapiro-Wilk p = 0.21 y Levene p = 0.79.</p>
+<ul>
+  <li>Los 3 efectos principales y las 4 interacciones son significativos (α = 0.05). La interacción motor × formato (p = 0.0002) indica que PyArrow es mucho más rápido con CSV (72.9 ms) que con Parquet (119.8 ms).</li>
+  <li><b>Óptimo: 4 hilos + PyArrow + CSV = 59.1 ms</b> contra 149.5 ms de la peor combinación (−60.5 %). En la confirmación se midieron 71.0, 62.9 y 63.9 ms (media 66.0 ms).</li>
+  <li>En el diseño de dos factores 3 × 3, ventana (15/30/60 días) × compresión (none/snappy/zstd) con 18 corridas, solo la ventana es significativa (p &lt; 0.001). La compresión se puede elegir por espacio en disco.</li>
+  <li>En el fraccionado 2⁴⁻¹ (generador D = ABC, resolución IV), los efectos principales quedan limpios y AB = CD, AC = BD y AD = BC quedan confundidos. Ahorra el 50 % de las corridas.</li>
+</ul>
+<figure><img src="img/e2_experimento_interaccion.png" alt="Interacción"><figcaption>Fig. 2 — Gráficas de interacción del diseño 2³ (tiempo de procesamiento en ms).</figcaption></figure>
+
+<h3>5.3 Mapa multivariado (E3)</h3>
+<p>940 observaciones × 6 variables: recetas, tasa de abasto, tiempo de atención, vales, costo e INPC de mercancías. Henze-Zirkler rechazó la normalidad multivariada (HZ = 8.19, p &lt; 0.001), lo que también muestra la Q-Q de distancias de Mahalanobis. Por eso el PCA se hace sobre variables estandarizadas y en el MANOVA se interpreta la traza de Pillai, el estadístico más robusto.</p>
+<table>
+  <tr><th>Componente</th><th class="n">Varianza</th><th>Cargas principales</th><th>Nombre de negocio</th></tr>
+  <tr><td>CP1</td><td class="n">52.9 %</td><td>vales 0.56 · costo 0.52 · recetas 0.40 · abasto −0.39</td><td>Volumen y valor de dispensación</td></tr>
+  <tr><td>CP2</td><td class="n">20.7 %</td><td>recetas 0.55 · abasto 0.52 · tiempo −0.53 · INPC 0.29</td><td>Presión de desabasto y demora</td></tr>
+</table>
+<p>MANOVA con 4 respuestas (recetas, abasto, tiempo y vales): por grupo terapéutico, Wilks Λ = 0.0012 y Pillai = 2.46. Por municipio, Wilks Λ = 0.0196 y Pillai = 1.81 (todos p &lt; 0.001). Cuatro ANOVA separados inflarían el error tipo I y no verían que abasto y vales se mueven en sentido contrario (r = −0.70).</p>
+<figure><img src="img/e3_pca_biplot.png" alt="Biplot PCA"><figcaption>Fig. 3 — Sedimentación y biplot del PCA estandarizado.</figcaption></figure>
+
+<h2>6. Confianza en el sistema</h2>
+<h3>6.1 Fiabilidad medida</h3>
+<p>El extractor de OpenStreetMap se heredó del proyecto anterior del equipo (BusCol), y su bitácora real es la medición más larga del mismo componente: <b>67 corridas en 23 días</b> (12-nov al 4-dic), con 62 correctas y 5 fallas (4 × HTTP 502 y 1 respuesta vacía).</p>
+<table>
+  <tr><th>Métrica</th><th class="n">Valor</th><th>Lectura</th></tr>
+  <tr><td>MTBF</td><td class="n">96.2 h</td><td>Una falla cada 4 días, en promedio</td></tr>
+  <tr><td>MTTR</td><td class="n">12.5 h</td><td>Hasta la siguiente corrida correcta</td></tr>
+  <tr><td>Disponibilidad A = MTBF / (MTBF + MTTR)</td><td class="n">88.5 %</td><td>Por debajo de la meta de 95 %</td></tr>
+</table>
+<p><b>Acción correctiva:</b> servidor espejo de Overpass, reintentos con espera exponencial y respaldo de la última captura válida. La bitácora propia de FarmaControl empezó el 9 de diciembre (4 de 4 corridas correctas) y acumula una corrida diaria para medir la disponibilidad de 14 días que pide el sello.</p>
+
+<h3>6.2 Optimización de la captura (antes y después)</h3>
+<table>
+  <tr><th>Indicador (mediana de 5 corridas)</th><th class="n">E2</th><th class="n">E3 incremental</th><th class="n">Cambio</th></tr>
+  <tr><td>Tiempo de la corrida diaria</td><td class="n">0.328 s</td><td class="n">0.266 s</td><td class="n">−18.9 %</td></tr>
+  <tr><td>Pico de memoria Python (tracemalloc)</td><td class="n">1.78 MB</td><td class="n">1.46 MB</td><td class="n">−18.0 %</td></tr>
+  <tr><td>Pico RSS</td><td class="n">126.4 MB</td><td class="n">120.0 MB</td><td class="n">−5.0 %</td></tr>
+  <tr><td>Tiempo con histórico ampliado</td><td class="n">0.297 s</td><td class="n">0.328 s</td><td class="n">+10.4 %</td></tr>
+  <tr><td>Caídas ante 9 fallas inyectadas</td><td class="n">2</td><td class="n">0</td><td class="n">—</td></tr>
+</table>
+
+<h3>6.3 Normas, auditoría y Sello TDL</h3>
+<ul>
+  <li><b>Plan SQA</b> con estructura IEEE 730 y cinco requerimientos verificables (REQ-01 a REQ-05), cada uno con su método de comprobación.</li>
+  <li><b>ISO/IEC 25010:</b> una métrica medida por cada una de las 8 características. El experimento es la evidencia de eficiencia y la bitácora la de fiabilidad.</li>
+  <li><b>ISO/IEC 25012</b> sobre Oro: completitud 100 % (0 nulos), consistencia de catálogos, trazabilidad por hash y credibilidad con la bandera <code>simulado</code>.</li>
+  <li><b>Auditoría:</b> 5 hallazgos (2 críticos, 2 mayores y 1 menor). El más grave fue el nombre de una persona en una etiqueta de OpenStreetMap. Se corrigió quitando el texto libre de OSM en todas las capas. Quedan 0 críticos abiertos.</li>
+  <li><b>PSP:</b> 7 defectos, 5 de ellos eliminados en revisión (71.4 %, meta ≥ 70 %). Tiempo registrado: 20 h 10 min entre los dos.</li>
+</ul>
+<table>
+  <tr><th>Criterio del Sello TDL</th><th>Umbral</th><th>Valor</th><th>Estado</th></tr>
+  <tr><td>Disponibilidad de la captura</td><td>95 % en 14 días</td><td>100 % (4 de 4, un día)</td><td>Condicionado</td></tr>
+  <tr><td>Completitud de Oro</td><td>95 %</td><td>100 %</td><td>Cumple</td></tr>
+  <tr><td>Cobertura de pruebas</td><td>60 %</td><td>67.44 %</td><td>Cumple</td></tr>
+  <tr><td>Secretos expuestos</td><td>0</td><td>0</td><td>Cumple</td></tr>
+  <tr><td>Hallazgos críticos abiertos</td><td>0</td><td>0</td><td>Cumple</td></tr>
+  <tr><td>Reproducibilidad</td><td>Mismos resultados en un clon</td><td>Hashes verificados en la CI (Linux)</td><td>Cumple</td></tr>
+</table>
+
+<h2>7. Guía para reproducir y operar</h2>
+<pre>git clone https://github.com/SantiagoPro1/FarmaControl.git
+cd FarmaControl
+python -m venv .venv && .venv\Scripts\activate
+pip install -r requirements.txt
+
+python pipeline/e1_limpieza.py                 # Plata y Oro + cuarentena
+python pipeline/e2_geoespacial.py              # cobertura y mapa
+python pipeline/e3_optimizado.py --completo    # incremental (--completo reconstruye)
+python pipeline/publicar_dataset.py            # dataset/ con SHA-256
+python laboratorio/01_series_tiempo_e1.py      # E1
+python laboratorio/01b_seleccion_aic_e1.py     # E1, rejilla AIC
+python laboratorio/02_experimento_factorial_e2.py
+python laboratorio/03_multivariado_e3.py
+python -m pytest tests --cov=extractores --cov=pipeline   # 21 pruebas
+python calidad/sello_tdl.py --strict
+streamlit run tablero/app.py                   # o presentar.bat</pre>
+<table>
+  <tr><th style="width:24%">Tarea</th><th>Cómo se hace</th><th style="width:28%">Señal de alarma</th></tr>
+  <tr><td>Captura</td><td>Automática a diario (06:17 UTC) con <code>captura-bronce.yml</code>. Solo publica si pasan las pruebas y el sello.</td><td>Filas con <code>estado=error</code> en la bitácora</td></tr>
+  <tr><td>Calidad de datos</td><td>Revisar <code>data/cuarentena/</code> y el motivo de cada rechazo.</td><td>La cuarentena crece día a día</td></tr>
+  <tr><td>Integridad</td><td><code>sha256sum -c dataset/SHA256SUMS.txt</code></td><td>Algún hash no coincide</td></tr>
+  <tr><td>Datos reales</td><td>Cambiar el simulador por agregados autorizados con las mismas columnas y sin datos personales.</td><td>La puerta rechaza columnas con datos personales</td></tr>
+</table>
+
+<h2>8. Modelo de negocio</h2>
+<table>
+  <tr><th>Concepto</th><th class="n">Monto</th><th>Notas</th></tr>
+  <tr><td>Suscripción al tablero (por institución o cadena)</td><td class="n">$4,500 MXN/mes</td><td>Pronóstico mensual, perfiles y alertas de la puerta de calidad</td></tr>
+  <tr><td>Auditoría inicial de calidad de datos (ISO/IEC 25012)</td><td class="n">$12,000 MXN</td><td>Servicio único: catálogo, caducidades y conciliación</td></tr>
+  <tr><td>Captura y CI</td><td class="n">$0</td><td>GitHub Actions (capa gratuita) y fuentes abiertas</td></tr>
+  <tr><td>Hospedaje del tablero</td><td class="n">$0 – $250 MXN/mes</td><td>Streamlit Community Cloud o un VPS ligero</td></tr>
+</table>
+<p>Clientes: coordinaciones de farmacia institucional, cadenas regionales y distribuidores. El precio es una hipótesis que aún no se valida con un cliente. La entrevista sugiere empezar con un piloto en un grupo pequeño de medicamentos y medir tres cosas: que las cantidades coincidan en la revisión física, que la información se encuentre más rápido y que el registro quepa en la rutina.</p>
+
+<h2>9. Limitaciones y siguientes pasos</h2>
+<ul>
+  <li>La operación de farmacia es simulada. Los pronósticos y perfiles demuestran el método, no la demanda real.</li>
+  <li>La bitácora propia tiene un solo día. La disponibilidad de FarmaControl se completará con 14 días de captura diaria.</li>
+  <li>El sello es una verificación interna, no una certificación ISO ni una auditoría externa.</li>
+  <li>Siguientes pasos: (1) convenio para usar agregados reales sin datos personales; (2) alertas de caducidad por lote, la necesidad más clara de la entrevista; (3) publicar el tablero en línea.</li>
+</ul>
+
+<h2>10. Lecciones aprendidas</h2>
+<ul>
+  <li><b>Medir antes de afirmar.</b> La disponibilidad real fue 88.5 %, no el 100 % que habríamos supuesto. La optimización empeora 10.4 % en un escenario, y el mejor AIC no fue el mejor pronóstico. Las tres cosas se reportan.</li>
+  <li><b>La calidad es código.</b> La puerta de calidad, la cuarentena y las pruebas convierten "los datos están bien" en algo que cualquiera puede comprobar.</li>
+  <li><b>Hablar con quien opera.</b> La entrevista movió la prioridad del pronóstico hacia la confiabilidad del registro y las caducidades.</li>
+</ul>
+
+<h2>11. Referencias</h2>
+<div class="refs">
+  <p>Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., &amp; Crawford, K. (2021). Datasheets for datasets. <i>Communications of the ACM, 64</i>(12), 86–92. https://doi.org/10.1145/3458723</p>
+  <p>Humphrey, W. S. (2005). <i>PSP: A self-improvement process for software engineers</i>. Addison-Wesley.</p>
+  <p>Hyndman, R. J., &amp; Athanasopoulos, G. (2021). <i>Forecasting: Principles and practice</i> (3.ª ed.). OTexts. https://otexts.com/fpp3/</p>
+  <p>IEEE. (2014). <i>IEEE Standard for Software Quality Assurance Processes</i> (IEEE Std 730-2014).</p>
+  <p>INEGI. (2026). <i>Índice Nacional de Precios al Consumidor: datos abiertos</i> [Conjunto de datos]. Instituto Nacional de Estadística y Geografía.</p>
+  <p>International Organization for Standardization. (2008). <i>ISO/IEC 25012: Software engineering — SQuaRE — Data quality model</i>.</p>
+  <p>International Organization for Standardization. (2023). <i>ISO/IEC 25010: Systems and software engineering — SQuaRE — Product quality model</i>.</p>
+  <p>Johnson, R. A., &amp; Wichern, D. W. (2007). <i>Applied multivariate statistical analysis</i> (6.ª ed.). Pearson.</p>
+  <p>Montgomery, D. C. (2017). <i>Design and analysis of experiments</i> (9.ª ed.). Wiley.</p>
+  <p>OpenStreetMap contributors. (2026). <i>OpenStreetMap</i> [Base de datos, licencia ODbL 1.0]. https://www.openstreetmap.org</p>
+  <p>Zippenfenig, P. (2023). <i>Open-Meteo.com Weather API</i> [Software]. Zenodo. https://doi.org/10.5281/zenodo.7970649</p>
+</div>
+
+</body>
+</html>
