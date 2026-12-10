@@ -19,7 +19,7 @@
 | Modelo de negocio | 10 | [`modelo_negocio.md`](modelo_negocio.md) | Cliente, precio y costo de operación |
 | Video de 2 minutos | — | [Video en Google Drive](https://drive.google.com/file/d/1GeJcO0wluPYqkTFotTV4zrD6sO_E7BM3/view) · guion en [`guion_pitch_y_video.md` §B](guion_pitch_y_video.md) | Entregado |
 | Bono: Sello TDL | +5 | [`docs/E3/ENTREGA.md`](../E3/ENTREGA.md#solicitud-del-sello-tdl) | Condicionado a 14 días de bitácora |
-| Bono: cliente real | +5 | Carta o video de alguien del sector | **Pendiente.** Puede ser el comprador de FarmaControl (ver el oficio de entrega) |
+| Bono: cliente real | +5 | Oficio de entrega-recepción firmado (FC/DS/001/2026) | Anexo del reporte entregado a los docentes. El C. Dante Magaña Ortiz recibió FarmaControl con el observatorio el 9-dic-2026. No se publica en el repositorio porque contiene firmas |
 
 ## Preparación de la defensa individual
 [`guia-defensa.md`](guia-defensa.md): preguntas probables por materia, con respuestas y cifras del proyecto. Los notebooks ejecutados de [`laboratorio/`](../../laboratorio/) muestran cada paso del análisis.
