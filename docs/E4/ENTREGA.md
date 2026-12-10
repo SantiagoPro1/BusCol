@@ -5,7 +5,7 @@
 
 ## Resumen en tres líneas
 1. **De dónde salen los datos:** inflación (INEGI), clima (Open-Meteo) y red de farmacias (OpenStreetMap) son datos reales y abiertos. La operación de farmacia es simulada, sin datos personales y marcada `simulado=1`. Todo pasa por las capas Bronce → Plata → Oro con puerta de calidad.
-2. **Cómo sabemos que es cierto:** SARIMA pronostica con 0.76 % de error en meses que no vio. El experimento 2³ prueba una mejora de 60.5 % confirmada en una corrida aparte. El MANOVA demuestra perfiles distintos por grupo terapéutico y municipio.
+2. **Cómo sabemos que es cierto:** SARIMA pronostica con 1.06 % de error en meses que no vio y con residuos verificados. El experimento 2³ prueba una mejora de 60.5 % confirmada en una corrida aparte. El MANOVA demuestra perfiles distintos por grupo terapéutico y municipio.
 3. **Por qué confiar en el sistema:** puerta de calidad con cuarentena, 21 pruebas automáticas (67.4 % de cobertura), auditoría con 0 críticos abiertos y fiabilidad medida con bitácoras reales, incluida la que no llegó a la meta.
 
 ## Entregables
@@ -20,6 +20,9 @@
 | Video de 2 minutos | — | [`guion_pitch_y_video.md` §B](guion_pitch_y_video.md) | **Pendiente de grabar** |
 | Bono: Sello TDL | +5 | [`docs/E3/ENTREGA.md`](../E3/ENTREGA.md#solicitud-del-sello-tdl) | Condicionado a 14 días de bitácora |
 | Bono: cliente real | +5 | Carta o video de alguien del sector | **Pendiente.** Puede ser el comprador de FarmaControl (ver el oficio de entrega) |
+
+## Preparación de la defensa individual
+[`guia-defensa.md`](guia-defensa.md): preguntas probables por materia, con respuestas y cifras del proyecto. Los notebooks ejecutados de [`laboratorio/`](../../laboratorio/) muestran cada paso del análisis.
 
 ## Cómo responde el observatorio a las tres preguntas del cliente
 

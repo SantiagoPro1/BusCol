@@ -31,6 +31,20 @@ VARS_NUMERICAS = [
 ]
 
 
+
+def _box_m(df: pd.DataFrame, columnas: list[str], factor: str) -> dict:
+    """Prueba M de Box con logaritmos de determinantes (estable aunque las escalas sean grandes)."""
+    grupos = [g[columnas].astype(float).to_numpy() for _, g in df.groupby(factor)]
+    k, p = len(grupos), len(columnas)
+    n = np.array([len(g) for g in grupos])
+    covs = [np.cov(g, rowvar=False) for g in grupos]
+    s_p = sum((ni - 1) * c for ni, c in zip(n, covs)) / (n.sum() - k)
+    m = (n.sum() - k) * np.linalg.slogdet(s_p)[1] - sum((ni - 1) * np.linalg.slogdet(c)[1] for ni, c in zip(n, covs))
+    c1 = (2 * p**2 + 3 * p - 1) / (6 * (p + 1) * (k - 1)) * (np.sum(1 / (n - 1)) - 1 / (n.sum() - k))
+    chi2 = float(m * (1 - c1))
+    gl = p * (p + 1) * (k - 1) / 2
+    return {"M": round(float(m), 2), "chi2": round(chi2, 2), "gl": gl, "pvalue": round(float(stats.chi2.sf(chi2, gl)), 8)}
+
 def ejecutar(raiz: Path = RAIZ) -> dict:
     res_dir = raiz / "laboratorio" / "resultados"
     res_dir.mkdir(parents=True, exist_ok=True)
@@ -121,6 +135,15 @@ def ejecutar(raiz: Path = RAIZ) -> dict:
     )
     mv_res = manova.mv_test()
 
+    # Supuestos del MANOVA: homogeneidad de matrices de covarianza (M de Box) y balance del diseño.
+    respuestas = ["recetas_atendidas", "tasa_abasto_pct", "tiempo_atencion_medio_seg", "vales_emitidos"]
+    box = {}
+    for factor in ("grupo_terapeutico", "municipio"):
+        bm = _box_m(df, respuestas, factor)
+        tamanos = df[factor].value_counts()
+        box[factor] = {**bm, "covarianzas_homogeneas_alpha_001": bool(bm["pvalue"] > 0.001),
+                       "diseno_balanceado": bool(tamanos.nunique() == 1), "n_por_grupo": int(tamanos.iloc[0])}
+
     def _extraer_mv(clave: str) -> dict:
         tab = mv_res.results[clave]["stat"]
         return {
@@ -153,6 +176,12 @@ def ejecutar(raiz: Path = RAIZ) -> dict:
         "manova": {
             "grupo_terapeutico": _extraer_mv("C(grupo_terapeutico)"),
             "municipio": _extraer_mv("C(municipio)"),
+            "supuesto_box_m": box,
+            "lectura_supuestos": (
+                "La M de Box se evalúa con alfa = 0.001 por ser muy sensible con muestras grandes. Si rechaza la homogeneidad, "
+                "se interpreta la traza de Pillai, que es el estadístico más robusto a esa violación cuando los grupos "
+                "tienen el mismo tamaño (diseño balanceado)."
+            ),
             "por_que_manova_vs_anovas": (
                 "MANOVA evalúa el vector de 4 respuestas correlacionadas a la vez controlando la inflación "
                 "del error Tipo I y capturando combinaciones lineales entre abasto, tiempo y vales que ANOVAs separados ignoran."

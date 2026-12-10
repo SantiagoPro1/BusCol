@@ -14,13 +14,22 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from statsmodels.stats.diagnostic import acorr_ljungbox
 from statsmodels.tsa.holtwinters import ExponentialSmoothing, Holt, SimpleExpSmoothing
 from statsmodels.tsa.seasonal import seasonal_decompose
 from statsmodels.tsa.stattools import acf, adfuller, pacf
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 
 RAIZ = Path(__file__).resolve().parent.parent
+
+
+def _seleccion_orden():
+    """Carga 01b_seleccion_aic_e1.py (regla de la puerta 3 + menor AIC) y devuelve el módulo."""
+    import importlib.util
+    ruta = Path(__file__).resolve().parent / "01b_seleccion_aic_e1.py"
+    spec = importlib.util.spec_from_file_location("seleccion_aic_e1", ruta)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 RESULTADOS = RAIZ / "laboratorio" / "resultados"
 
 
@@ -81,14 +90,19 @@ def ejecutar(raiz: Path = RAIZ) -> dict:
     m_hw = ExponentialSmoothing(train, trend="add", seasonal="add", seasonal_periods=12, initialization_method="estimated").fit()
     p_hw = np.asarray(m_hw.forecast(h))
 
-    m_sarima = SARIMAX(train, order=(1, 1, 1), seasonal_order=(1, 0, 0, 12), enforce_stationarity=False, enforce_invertibility=False).fit(disp=False)
+    # Orden SARIMA elegido con una regla fijada antes de mirar la prueba (ver 01b_seleccion_aic_e1.py)
+    sel_mod = _seleccion_orden()
+    seleccion = sel_mod.ejecutar(raiz)
+    p_ar, q_ma = seleccion["p_elegido"], seleccion["q_elegido"]
+    clave_sarima = f"SARIMA_{p_ar}1{q_ma}_100_12"
+    m_sarima = SARIMAX(train, order=(p_ar, 1, q_ma), seasonal_order=(1, 0, 0, 12), enforce_stationarity=False, enforce_invertibility=False).fit(disp=False)
     p_sarima = np.asarray(m_sarima.forecast(h))
 
     comparativa = {
         "Suavizamiento_Simple": _metricas(test.values, p_ses),
         "Holt_Tendencia": _metricas(test.values, p_holt),
         "Holt_Winters_Estacional": _metricas(test.values, p_hw),
-        "SARIMA_111_100_12": _metricas(test.values, p_sarima) | {"AIC": round(float(m_sarima.aic), 2)},
+        clave_sarima: _metricas(test.values, p_sarima) | {"AIC": round(float(m_sarima.aic), 2)},
     }
     ganador = min(comparativa.items(), key=lambda kv: kv[1]["RMSE"])[0]
 
@@ -102,9 +116,10 @@ def ejecutar(raiz: Path = RAIZ) -> dict:
         pasos = np.sqrt(np.arange(1, h + 1))
         fc_low = fc_mean - z * sigma * pasos
         fc_high = fc_mean + z * sigma * pasos
-    elif ganador == "SARIMA_111_100_12":
-        fit_full = SARIMAX(y, order=(1, 1, 1), seasonal_order=(1, 0, 0, 12), enforce_stationarity=False, enforce_invertibility=False).fit(disp=False)
-        residuos = pd.Series(fit_full.resid).iloc[1:]
+    elif ganador == clave_sarima:
+        fit_full = SARIMAX(y, order=(p_ar, 1, q_ma), seasonal_order=(1, 0, 0, 12), enforce_stationarity=False, enforce_invertibility=False).fit(disp=False)
+        # Se excluye el periodo de arranque (inicialización difusa), que distorsiona las pruebas
+        residuos = pd.Series(fit_full.resid).iloc[fit_full.loglikelihood_burn:]
         fc_res = fit_full.get_forecast(steps=h)
         fc_mean = fc_res.predicted_mean
         ci = fc_res.conf_int(alpha=0.05)
@@ -124,9 +139,7 @@ def ejecutar(raiz: Path = RAIZ) -> dict:
         pasos = np.sqrt(np.arange(1, h + 1))
         fc_low, fc_high = fc_mean - 1.96 * sigma * pasos, fc_mean + 1.96 * sigma * pasos
 
-    lb = acorr_ljungbox(residuos, lags=[6, 12], return_df=True)
-    lb_p6 = float(lb.loc[6, "lb_pvalue"])
-    lb_p12 = float(lb.loc[12, "lb_pvalue"])
+    diag = sel_mod.diagnostico_residuos(residuos)
 
     # Guardar tabla de serie + pronóstico para el tablero
     hist_out = pd.DataFrame({"periodo": [d.strftime("%Y-%m") for d in y.index], "piezas_dispensadas": y.values, "tipo": "Historico"})
@@ -181,11 +194,20 @@ def ejecutar(raiz: Path = RAIZ) -> dict:
         },
         "comparativa_modelos_prueba_6m": comparativa,
         "modelo_ganador": ganador,
+        "orden_sarima_regla": seleccion["regla"],
         "residuos_ljung_box": {
-            "pvalue_lag6": round(lb_p6, 4),
-            "pvalue_lag12": round(lb_p12, 4),
-            "sin_autocorrelacion_alpha_05": bool(lb_p6 > 0.05 and lb_p12 > 0.05),
+            "pvalue_lag6": diag["ljung_box_p_lag6"],
+            "pvalue_lag12": diag["ljung_box_p_lag12"],
+            "sin_autocorrelacion_alpha_05": bool(min(diag["ljung_box_p_lag6"], diag["ljung_box_p_lag12"]) > 0.05),
         },
+        "residuos_varianza": {
+            "arch_pvalue_lag6": diag["arch_p"],
+            "f_mitades_stat": diag["f_varianza_mitades"],
+            "f_mitades_pvalue": diag["f_varianza_p"],
+            "varianza_estable_alpha_05": bool(min(diag["arch_p"], diag["f_varianza_p"]) > 0.05),
+        },
+        "residuos_normalidad_shapiro_p": diag["shapiro_p"],
+        "residuos_excluidos_arranque": int(len(y) - diag["n_residuos"]),
         "interpretacion_cliente": (
             f"Con base en 47 meses de operación simulada integrada con clima e inflación INEGI, "
             f"el modelo {ganador} (RMSE={comparativa[ganador]['RMSE']}, MAPE={comparativa[ganador]['MAPE_pct']}%) "

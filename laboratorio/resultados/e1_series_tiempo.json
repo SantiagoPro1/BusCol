@@ -43,18 +43,27 @@
       "RMSE": 687.77,
       "MAPE_pct": 1.15
     },
-    "SARIMA_111_100_12": {
-      "MAE": 373.43,
-      "RMSE": 469.84,
-      "MAPE_pct": 0.76,
-      "AIC": 464.61
+    "SARIMA_212_100_12": {
+      "MAE": 515.41,
+      "RMSE": 596.71,
+      "MAPE_pct": 1.06,
+      "AIC": 449.57
     }
   },
-  "modelo_ganador": "SARIMA_111_100_12",
+  "modelo_ganador": "SARIMA_212_100_12",
+  "orden_sarima_regla": "entre los órdenes cuyos residuos pasan Ljung-Box (6 y 12), ARCH y F de varianza (alfa 0.05), gana el de menor AIC; el RMSE en prueba solo se reporta",
   "residuos_ljung_box": {
-    "pvalue_lag6": 0.3323,
-    "pvalue_lag12": 0.1389,
-    "sin_autocorrelacion_alpha_05": true
+    "pvalue_lag6": 0.2653,
+    "pvalue_lag12": 0.0476,
+    "sin_autocorrelacion_alpha_05": false
   },
-  "interpretacion_cliente": "Con base en 47 meses de operación simulada integrada con clima e inflación INEGI, el modelo SARIMA_111_100_12 (RMSE=469.84, MAPE=0.76%) proyecta la demanda mensual de los próximos 6 meses con banda de confianza del 95% para planear licitaciones."
+  "residuos_varianza": {
+    "arch_pvalue_lag6": 0.14,
+    "f_mitades_stat": 1.5017,
+    "f_mitades_pvalue": 0.4402,
+    "varianza_estable_alpha_05": true
+  },
+  "residuos_normalidad_shapiro_p": 0.8075,
+  "residuos_excluidos_arranque": 15,
+  "interpretacion_cliente": "Con base en 47 meses de operación simulada integrada con clima e inflación INEGI, el modelo SARIMA_212_100_12 (RMSE=596.71, MAPE=1.06%) proyecta la demanda mensual de los próximos 6 meses con banda de confianza del 95% para planear licitaciones."
 }

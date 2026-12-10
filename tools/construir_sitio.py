@@ -24,6 +24,7 @@ NOMBRES_MODELO = {
     "Holt_Tendencia": "Holt (tendencia)",
     "Holt_Winters_Estacional": "Holt-Winters (estacional)",
     "SARIMA_111_100_12": "SARIMA(1,1,1)(1,0,0,12)",
+    "SARIMA_212_100_12": "SARIMA(2,1,2)(1,0,0,12)",
 }
 
 
@@ -192,7 +193,7 @@ footer{{max-width:1100px;margin:auto;padding:10px 20px 30px;color:var(--gris);fo
 <div class="lectura">Con {e1['n_periodos_mensuales']} meses de historia, el modelo {esc(NOMBRES_MODELO.get(ganador, ganador))} proyecta la demanda con una banda de 95 %. Si el valor real cae fuera de la banda, conviene revisar la existencia antes de pedir.</div>
 <div class="dos"><div><table><tr><th>Mes</th><th class="n">Piezas</th><th class="n">Banda 95 %</th></tr>{filas_pron}</table></div>
 <div><table><tr><th>Modelo (prueba)</th><th class="n">RMSE</th><th class="n">MAPE</th></tr>{filas_modelos}</table>
-<p style="font-size:13px;color:var(--gris)">Gana el de menor error en datos no vistos, no el más complejo. Residuos sin autocorrelación (Ljung-Box p = {e1['residuos_ljung_box']['pvalue_lag6']}).</p></div></div></section>
+<p style="font-size:13px;color:var(--gris)">Gana el de menor error en datos no vistos, no el más complejo. Residuos: Ljung-Box p = {e1['residuos_ljung_box']['pvalue_lag6']} (rezago 6) y {e1['residuos_ljung_box']['pvalue_lag12']} (rezago 12); varianza estable (ARCH p = {e1['residuos_varianza']['arch_pvalue_lag6']}).</p></div></div></section>
 
 <section id="desabasto"><div class="preg">¿Dónde aprieta el desabasto?</div><h2>Cierres de mes con menor abasto</h2>
 <table><tr><th>Municipio</th><th>Grupo terapéutico</th><th class="n">Abasto medio</th><th class="n">Vales</th></tr>{filas_cierres}</table>

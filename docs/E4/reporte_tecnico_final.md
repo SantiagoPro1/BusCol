@@ -24,7 +24,7 @@ ERP Simulador (simulado=1) ────┘
 3. **Puerta 3 (Supuestos estadísticos):** cada análisis verifica sus supuestos (ADF en E1, Shapiro-Wilk/Levene en E2, Henze-Zirkler + Pillai en E3) antes de publicar hallazgos.
 
 ## 3. Resumen estadístico (verificado en `laboratorio/`)
-- **E1 Series de tiempo (`01_series_tiempo_e1.py`):** 47 meses (`2023-01` a `2026-11`). Ganador por menor RMSE en prueba de 6 meses: **SARIMA(1,1,1)(1,0,0,12)** (`MAE=373.43`, `RMSE=469.84`, `MAPE=0.76%`, `AIC=464.61`; Ljung-Box `p=0.3323` lag 6 y `p=0.1389` lag 12).
+- **E1 Series de tiempo (`01_series_tiempo_e1.py`):** 47 meses (`2023-01` a `2026-11`). Orden SARIMA elegido con regla previa (residuos de entrenamiento que pasan Ljung-Box, ARCH y F de varianza; menor AIC): **SARIMA(2,1,2)(1,0,0,12)** (`MAE=515.41`, `RMSE=596.71`, `MAPE=1.06%`, `AIC=449.57`). Ganó a Holt-Winters (`RMSE=687.77`). Residuos del reajuste completo sin los 15 de arranque: Ljung-Box `p=0.2653` (lag 6) y `p=0.0476` (lag 12, en el límite), ARCH `p=0.14`, F de varianza `p=0.44` y Shapiro `p=0.81`.
 - **E2 Experimento factorial (`02_experimento_factorial_e2.py`):** Diseño 2³ (24 corridas): óptimo **4 hilos + PyArrow** (`59.08 ms`, mejora de `60.49 %`, confirmado en `65.95 ms`; Shapiro-Wilk `p=0.2133`, Levene `p=0.7897`). Diseño 3×3 (18 corridas) y matriz 2⁴ vs 2⁴⁻¹ Resolución IV (50 % ahorro).
 - **E3 Multivariado (`03_multivariado_e3.py`):** 940 obs × 6 variables. Henze-Zirkler `8.1918` (`p=0.0`) → uso robusto de Pillai y PCA sobre matriz estandarizada. CP1+CP2 = `73.62 %` varianza; MANOVA significativo por grupo terapéutico (`Wilks=0.00118`, `Pillai=2.4629`) y municipio (`Wilks=0.0196`, `Pillai=1.8105`).
 

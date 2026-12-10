@@ -167,6 +167,27 @@
       "pillai_trace": 1.810451,
       "pillai_pvalue": 0.0
     },
+    "supuesto_box_m": {
+      "grupo_terapeutico": {
+        "M": 2395.28,
+        "chi2": 2373.25,
+        "gl": 40.0,
+        "pvalue": 0.0,
+        "covarianzas_homogeneas_alpha_001": false,
+        "diseno_balanceado": true,
+        "n_por_grupo": 188
+      },
+      "municipio": {
+        "M": 477.69,
+        "chi2": 474.03,
+        "gl": 30.0,
+        "pvalue": 0.0,
+        "covarianzas_homogeneas_alpha_001": false,
+        "diseno_balanceado": true,
+        "n_por_grupo": 235
+      }
+    },
+    "lectura_supuestos": "La M de Box se evalúa con alfa = 0.001 por ser muy sensible con muestras grandes. Si rechaza la homogeneidad, se interpreta la traza de Pillai, que es el estadístico más robusto a esa violación cuando los grupos tienen el mismo tamaño (diseño balanceado).",
     "por_que_manova_vs_anovas": "MANOVA evalúa el vector de 4 respuestas correlacionadas a la vez controlando la inflación del error Tipo I y capturando combinaciones lineales entre abasto, tiempo y vales que ANOVAs separados ignoran."
   }
 }

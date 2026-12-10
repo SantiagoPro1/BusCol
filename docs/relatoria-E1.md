@@ -19,7 +19,7 @@
 ## 3. Qué decidimos y por qué
 1. **Cuarentena en lugar de `dropna()`.** Borrar filas en silencio esconde errores de captura. Con cuarentena cada rechazo queda con su motivo y se puede auditar. *Descartado:* limpiar en el notebook, porque no se puede reproducir ni probar.
 2. **Marcar atípicos en lugar de eliminarlos.** Isolation Forest marcó 29 picos que coinciden con meses de alta demanda estacional. Son señal, no error. *Descartado:* recortar por IQR, que además no marcaba ninguno.
-3. **SARIMA(1,1,1)(1,0,0,12) como modelo publicado.** Fue el de menor RMSE en prueba (470 contra 688 de Holt-Winters). Después, la rejilla de AIC mostró que p = 2 ajusta mejor el entrenamiento (AIC 433) pero falla más en prueba (RMSE 666). Conservamos (1,1,1) y documentamos la diferencia.
+3. **SARIMA(2,1,2)(1,0,0,12) como modelo publicado, elegido con una regla fijada de antemano.** Primero publicamos (1,1,1) porque tenía el menor RMSE (470). Al revisar los residuos sin el periodo de arranque, (1,1,1) falló Ljung-Box (p = 0.013), así que según la puerta 3 no podía publicarse. La regla final: de los órdenes cuyos residuos de entrenamiento pasan Ljung-Box, ARCH y F de varianza, gana el de menor AIC. Resultó (2,1,2), con RMSE 597, que sigue siendo mejor que Holt-Winters (688). *Descartado:* elegir el orden viendo el error en prueba, porque eso es ajustarse a los datos de evaluación.
 
 ## 4. Qué salió mal y cómo lo corregimos
 
@@ -34,7 +34,7 @@ La bitácora heredada de BusCol dio una disponibilidad de **88.5 %**, debajo de 
 ### Ingeniería de Datos
 Una puerta de calidad es código que se prueba. `tests/test_puerta_calidad_e1.py` inyecta filas con `dispensadas > prescritas` y comprueba que lleguen a cuarentena con el motivo `dispensadas_fuera_de_rango`.
 ### Análisis Estadístico
-La serie en nivel no es estacionaria (ADF p = 0.603). Con una diferencia sí lo es (p < 0.001). El componente estacional anual explica por qué Holt-Winters y SARIMA bajan el error de 3,384 a menos de 700 piezas frente a los modelos sin estacionalidad.
+La serie en nivel no es estacionaria (ADF p = 0.603). Con una diferencia sí lo es (p < 0.001). El componente estacional anual explica por qué Holt-Winters y SARIMA bajan el error de 3,384 a menos de 700 piezas frente a los modelos sin estacionalidad. También aprendimos que los primeros residuos de un SARIMA son de arranque y hay que excluirlos antes de cualquier prueba: incluirlos daba un Ljung-Box "aprobado" falso.
 ### Calidad en los Sistemas de Información
 Sin bitácora no hay disponibilidad que demostrar. Medirla con datos reales dio 88.5 %, no el 100 % que habríamos supuesto, y eso cambió el diseño del extractor.
 

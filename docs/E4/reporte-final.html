@@ -74,7 +74,7 @@
 </ul>
 <p><b>Resultados medidos.</b></p>
 <ul>
-  <li>SARIMA pronostica la demanda mensual con <b>MAPE de 0.76 %</b> (RMSE 470 piezas) en 6 meses que el modelo no vio.</li>
+  <li>SARIMA pronostica la demanda mensual con <b>MAPE de 1.06 %</b> (RMSE 597 piezas) en 6 meses que el modelo no vio, con un orden elegido por una regla fijada de antemano.</li>
   <li>El experimento 2³ encontró una configuración del pipeline <b>60.5 % más rápida</b>, confirmada en una corrida aparte.</li>
   <li>Dos componentes principales resumen el <b>73.6 %</b> de la variación, y el MANOVA confirma perfiles distintos por grupo y municipio.</li>
   <li>Pasan las <b>21 pruebas</b> automáticas (cobertura de 67.4 %), y la auditoría quedó con <b>0 hallazgos críticos abiertos</b>.</li>
@@ -132,9 +132,10 @@
   <tr><td>Suavizamiento exponencial simple</td><td class="n">2,740.5</td><td class="n">3,384.0</td><td class="n">5.39 %</td></tr>
   <tr><td>Holt (tendencia)</td><td class="n">2,716.4</td><td class="n">3,325.1</td><td class="n">5.36 %</td></tr>
   <tr><td>Holt-Winters (estacional)</td><td class="n">539.9</td><td class="n">687.8</td><td class="n">1.15 %</td></tr>
-  <tr><td><b>SARIMA(1,1,1)(1,0,0,12)</b></td><td class="n"><b>373.4</b></td><td class="n"><b>469.8</b></td><td class="n"><b>0.76 %</b></td></tr>
+  <tr><td><b>SARIMA(2,1,2)(1,0,0,12)</b></td><td class="n"><b>515.4</b></td><td class="n"><b>596.7</b></td><td class="n"><b>1.06 %</b></td></tr>
 </table>
-<p>Ganó SARIMA por menor error en datos que no vio. Una rejilla de <i>p</i>, <i>q</i> ∈ {0, 1, 2} mostró que el AIC prefiere <i>p</i> = 2 (AIC 433, coherente con la PACF en el rezago 2), pero ese modelo predice peor (RMSE 666). Se conservó (1,1,1) (AIC 464.6). Los residuos del ganador no tienen autocorrelación (Ljung-Box p = 0.33 en el rezago 6 y p = 0.14 en el 12).</p>
+<p><b>Cómo se eligió el orden.</b> Se ajustaron SARIMA(<i>p</i>,1,<i>q</i>)(1,0,0,12) con <i>p</i>, <i>q</i> ∈ {0, 1, 2} solo con el entrenamiento. Se descartaron los órdenes cuyos residuos fallan Ljung-Box (rezagos 6 y 12), ARCH o la prueba F de varianza, y entre los tres que pasan ganó el de menor AIC: (2,1,2), con AIC 449.6. El orden que usábamos antes, (1,1,1), tenía menos error (RMSE 470), pero sus residuos conservan autocorrelación (Ljung-Box p = 0.013) y según la puerta 3 no podía publicarse. Ese hallazgo apareció al excluir los residuos del periodo de arranque del modelo: son enormes por la inicialización difusa, y al incluirlos daban un Ljung-Box aprobado falso.</p>
+<p><b>Residuos del modelo publicado</b> (reajuste con toda la serie, sin los 15 de arranque): varianza estable (ARCH p = 0.14 y F entre mitades p = 0.44) y normales (Shapiro p = 0.81). Ljung-Box p = 0.27 en el rezago 6 y 0.048 en el 12. Este último queda en el límite de α = 0.05, así que la banda de 95 % puede ser algo estrecha al final del horizonte.</p>
 <figure><img src="img/e1_pronostico.png" alt="Pronóstico SARIMA"><figcaption>Fig. 1 — Pronóstico mensual de piezas dispensadas a 6 meses con banda de 95 %.</figcaption></figure>
 
 <h3>5.2 Experimento factorial sobre el pipeline (E2)</h3>
@@ -142,7 +143,7 @@
 <ul>
   <li>Los 3 efectos principales y las 4 interacciones son significativos (α = 0.05). La interacción motor × formato (p = 0.0002) indica que PyArrow es mucho más rápido con CSV (72.9 ms) que con Parquet (119.8 ms).</li>
   <li><b>Óptimo: 4 hilos + PyArrow + CSV = 59.1 ms</b> contra 149.5 ms de la peor combinación (−60.5 %). En la confirmación se midieron 71.0, 62.9 y 63.9 ms (media 66.0 ms).</li>
-  <li>En el diseño de dos factores 3 × 3, ventana (15/30/60 días) × compresión (none/snappy/zstd) con 18 corridas, solo la ventana es significativa (p &lt; 0.001). La compresión se puede elegir por espacio en disco.</li>
+  <li>En el diseño de dos factores 3 × 3, ventana (15/30/60 días) × compresión (none/snappy/zstd), se hicieron 27 corridas aleatorizadas con datos crudos guardados. Las varianzas son iguales (Levene p = 0.42), pero los residuos no son normales (Shapiro p = 0.005, tampoco en escala log). Por eso la conclusión sale de métodos que no dependen de la normalidad: ANOVA sobre rangos (ventana p &lt; 0.001, compresión p = 0.33, interacción p = 0.08) y Kruskal-Wallis (ventana p &lt; 0.001, compresión p = 0.89). La compresión se puede elegir por espacio en disco.</li>
   <li>En el fraccionado 2⁴⁻¹ (generador D = ABC, resolución IV), los efectos principales quedan limpios y AB = CD, AC = BD y AD = BC quedan confundidos. Ahorra el 50 % de las corridas.</li>
 </ul>
 <figure><img src="img/e2_experimento_interaccion.png" alt="Interacción"><figcaption>Fig. 2 — Gráficas de interacción del diseño 2³ (tiempo de procesamiento en ms).</figcaption></figure>
@@ -154,7 +155,7 @@
   <tr><td>CP1</td><td class="n">52.9 %</td><td>vales 0.56 · costo 0.52 · recetas 0.40 · abasto −0.39</td><td>Volumen y valor de dispensación</td></tr>
   <tr><td>CP2</td><td class="n">20.7 %</td><td>recetas 0.55 · abasto 0.52 · tiempo −0.53 · INPC 0.29</td><td>Presión de desabasto y demora</td></tr>
 </table>
-<p>MANOVA con 4 respuestas (recetas, abasto, tiempo y vales): por grupo terapéutico, Wilks Λ = 0.0012 y Pillai = 2.46. Por municipio, Wilks Λ = 0.0196 y Pillai = 1.81 (todos p &lt; 0.001). Cuatro ANOVA separados inflarían el error tipo I y no verían que abasto y vales se mueven en sentido contrario (r = −0.70).</p>
+<p>MANOVA con 4 respuestas (recetas, abasto, tiempo y vales): por grupo terapéutico, Wilks Λ = 0.0012 y Pillai = 2.46. Por municipio, Wilks Λ = 0.0196 y Pillai = 1.81 (todos p &lt; 0.001). Cuatro ANOVA separados inflarían el error tipo I y no verían que abasto y vales se mueven en sentido contrario (r = −0.70). <b>Supuestos:</b> la M de Box rechaza la homogeneidad de las matrices de covarianza (grupo χ² = 2,373 con gl 40; municipio χ² = 474 con gl 30; p &lt; 0.001). Como el diseño está balanceado (188 observaciones por grupo y 235 por municipio), la traza de Pillai sigue siendo válida.</p>
 <figure><img src="img/e3_pca_biplot.png" alt="Biplot PCA"><figcaption>Fig. 3 — Sedimentación y biplot del PCA estandarizado.</figcaption></figure>
 
 <h2>6. Confianza en el sistema</h2>
@@ -207,9 +208,11 @@ python pipeline/e2_geoespacial.py              # cobertura y mapa
 python pipeline/e3_optimizado.py --completo    # incremental (--completo reconstruye)
 python pipeline/publicar_dataset.py            # dataset/ con SHA-256
 python laboratorio/01_series_tiempo_e1.py      # E1
-python laboratorio/01b_seleccion_aic_e1.py     # E1, rejilla AIC
+python laboratorio/01b_seleccion_aic_e1.py     # E1, regla de elección del orden
 python laboratorio/02_experimento_factorial_e2.py
+python laboratorio/02b_supuestos_3x3_e2.py  # 3 × 3 con supuestos
 python laboratorio/03_multivariado_e3.py
+python laboratorio/generar_notebooks.py   # notebooks ejecutados
 python -m pytest tests --cov=extractores --cov=pipeline   # 21 pruebas
 python calidad/sello_tdl.py --strict
 streamlit run tablero/app.py                   # o presentar.bat</pre>

@@ -1,4 +1,6 @@
 [tool.ruff]
+# Los notebooks son documentos de presentación generados por laboratorio/generar_notebooks.py
+extend-exclude = ["*.ipynb"]
 line-length = 120
 
 [tool.ruff.lint]

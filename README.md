@@ -33,7 +33,9 @@ python pipeline/publicar_dataset.py
 python laboratorio/01_series_tiempo_e1.py
 python laboratorio/01b_seleccion_aic_e1.py
 python laboratorio/02_experimento_factorial_e2.py
+python laboratorio/02b_supuestos_3x3_e2.py
 python laboratorio/03_multivariado_e3.py
+python laboratorio/generar_notebooks.py   # notebooks ejecutados con tablas y gráficas
 
 # 4. Calidad (Sello TDL) y Pruebas
 python -m pytest tests -v --cov=extractores --cov=pipeline --cov-report=json:calidad/coverage.json

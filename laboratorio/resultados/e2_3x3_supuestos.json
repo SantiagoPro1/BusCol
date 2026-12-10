@@ -1,0 +1,45 @@
+{
+  "corridas_totales": 27,
+  "replicas": 3,
+  "escala_original": {
+    "anova_pvalues": {
+      "C(dias_ventana)": 0.0,
+      "C(compresion)": 0.23364,
+      "C(dias_ventana):C(compresion)": 0.045273
+    },
+    "shapiro_wilk_pvalue": 0.0047,
+    "levene_pvalue": 0.4169,
+    "supuestos_ok": false
+  },
+  "escala_log": {
+    "anova_pvalues": {
+      "C(dias_ventana)": 0.0,
+      "C(compresion)": 0.102236,
+      "C(dias_ventana):C(compresion)": 0.0638
+    },
+    "shapiro_wilk_pvalue": 0.0436,
+    "levene_pvalue": 0.4543,
+    "supuestos_ok": false
+  },
+  "anova_sobre_rangos_pvalues": {
+    "C(dias_ventana)": 0.0,
+    "C(compresion)": 0.329589,
+    "C(dias_ventana):C(compresion)": 0.078755
+  },
+  "kruskal_wallis_pvalues": {
+    "dias_ventana": 9e-06,
+    "compresion": 0.894839
+  },
+  "escala_reportada": "no paramétrica (rangos)",
+  "medias_ms": {
+    "15d_none": 59.3,
+    "15d_snappy": 58.18,
+    "15d_zstd": 56.47,
+    "30d_none": 137.35,
+    "30d_snappy": 112.93,
+    "30d_zstd": 103.14,
+    "60d_none": 206.14,
+    "60d_snappy": 219.08,
+    "60d_zstd": 213.6
+  }
+}

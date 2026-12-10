@@ -1,72 +1,151 @@
 {
   "tramo_entrenamiento": "2023-01 a 2026-05",
   "meses_prueba": 6,
-  "criterio": "menor AIC en entrenamiento; RMSE en prueba como verificación",
-  "mejor_por_aic": "(2,1,0)(1,0,0,12)",
-  "mejor_por_rmse": "(1,1,0)(1,0,0,12)",
+  "regla": "entre los órdenes cuyos residuos pasan Ljung-Box (6 y 12), ARCH y F de varianza (alfa 0.05), gana el de menor AIC; el RMSE en prueba solo se reporta",
+  "mejor_por_aic_sin_filtro": "(2,1,0)(1,0,0,12)",
+  "ordenes_que_pasan_puerta_3": [
+    "(2,1,2)(1,0,0,12)",
+    "(1,1,2)(1,0,0,12)",
+    "(0,1,1)(1,0,0,12)"
+  ],
+  "orden_elegido": "(2,1,2)(1,0,0,12)",
+  "p_elegido": 2,
+  "q_elegido": 2,
   "rejilla": [
     {
       "orden": "(2,1,0)(1,0,0,12)",
       "p": 2,
       "q": 0,
       "AIC": 433.01,
-      "RMSE_prueba": 666.04
+      "RMSE_prueba": 666.04,
+      "n_residuos": 26,
+      "ljung_box_p_lag6": 0.1404,
+      "ljung_box_p_lag12": 0.0033,
+      "arch_p": 0.7183,
+      "f_varianza_mitades": 1.3623,
+      "f_varianza_p": 0.6007,
+      "shapiro_p": 0.9997,
+      "pasa_puerta_3": false
     },
     {
       "orden": "(2,1,1)(1,0,0,12)",
       "p": 2,
       "q": 1,
       "AIC": 439.86,
-      "RMSE_prueba": 497.69
+      "RMSE_prueba": 497.68,
+      "n_residuos": 26,
+      "ljung_box_p_lag6": 0.1099,
+      "ljung_box_p_lag12": 0.0326,
+      "arch_p": 0.2129,
+      "f_varianza_mitades": 1.1009,
+      "f_varianza_p": 0.8705,
+      "shapiro_p": 0.8568,
+      "pasa_puerta_3": false
     },
     {
       "orden": "(2,1,2)(1,0,0,12)",
       "p": 2,
       "q": 2,
-      "AIC": 448.42,
-      "RMSE_prueba": 655.89
+      "AIC": 449.57,
+      "RMSE_prueba": 596.71,
+      "n_residuos": 26,
+      "ljung_box_p_lag6": 0.459,
+      "ljung_box_p_lag12": 0.2292,
+      "arch_p": 0.4237,
+      "f_varianza_mitades": 1.0842,
+      "f_varianza_p": 0.891,
+      "shapiro_p": 0.3937,
+      "pasa_puerta_3": true
     },
     {
       "orden": "(1,1,2)(1,0,0,12)",
       "p": 1,
       "q": 2,
-      "AIC": 451.89,
-      "RMSE_prueba": 547.16
+      "AIC": 451.88,
+      "RMSE_prueba": 495.39,
+      "n_residuos": 27,
+      "ljung_box_p_lag6": 0.5008,
+      "ljung_box_p_lag12": 0.6225,
+      "arch_p": 0.0968,
+      "f_varianza_mitades": 1.3657,
+      "f_varianza_p": 0.5842,
+      "shapiro_p": 0.9679,
+      "pasa_puerta_3": true
     },
     {
       "orden": "(1,1,0)(1,0,0,12)",
       "p": 1,
       "q": 0,
       "AIC": 463.47,
-      "RMSE_prueba": 449.01
+      "RMSE_prueba": 449.01,
+      "n_residuos": 27,
+      "ljung_box_p_lag6": 0.0314,
+      "ljung_box_p_lag12": 0.0191,
+      "arch_p": 0.1076,
+      "f_varianza_mitades": 1.1106,
+      "f_varianza_p": 0.8499,
+      "shapiro_p": 0.5266,
+      "pasa_puerta_3": false
     },
     {
       "orden": "(1,1,1)(1,0,0,12)",
       "p": 1,
       "q": 1,
       "AIC": 464.61,
-      "RMSE_prueba": 469.84
+      "RMSE_prueba": 469.84,
+      "n_residuos": 27,
+      "ljung_box_p_lag6": 0.0132,
+      "ljung_box_p_lag12": 0.0035,
+      "arch_p": 0.2476,
+      "f_varianza_mitades": 1.079,
+      "f_varianza_p": 0.9014,
+      "shapiro_p": 0.5195,
+      "pasa_puerta_3": false
     },
     {
       "orden": "(0,1,0)(1,0,0,12)",
       "p": 0,
       "q": 0,
       "AIC": 483.83,
-      "RMSE_prueba": 699.75
+      "RMSE_prueba": 699.75,
+      "n_residuos": 28,
+      "ljung_box_p_lag6": 0.0421,
+      "ljung_box_p_lag12": 0.0444,
+      "arch_p": 0.2192,
+      "f_varianza_mitades": 1.3056,
+      "f_varianza_p": 0.6377,
+      "shapiro_p": 0.0351,
+      "pasa_puerta_3": false
     },
     {
       "orden": "(0,1,1)(1,0,0,12)",
       "p": 0,
       "q": 1,
       "AIC": 483.88,
-      "RMSE_prueba": 581.98
+      "RMSE_prueba": 581.98,
+      "n_residuos": 28,
+      "ljung_box_p_lag6": 0.0507,
+      "ljung_box_p_lag12": 0.0859,
+      "arch_p": 0.3052,
+      "f_varianza_mitades": 1.3254,
+      "f_varianza_p": 0.6189,
+      "shapiro_p": 0.2477,
+      "pasa_puerta_3": true
     },
     {
       "orden": "(0,1,2)(1,0,0,12)",
       "p": 0,
       "q": 2,
       "AIC": 484.6,
-      "RMSE_prueba": 606.17
+      "RMSE_prueba": 606.16,
+      "n_residuos": 28,
+      "ljung_box_p_lag6": 0.0153,
+      "ljung_box_p_lag12": 0.0284,
+      "arch_p": 0.5412,
+      "f_varianza_mitades": 1.106,
+      "f_varianza_p": 0.8586,
+      "shapiro_p": 0.093,
+      "pasa_puerta_3": false
     }
   ]
 }

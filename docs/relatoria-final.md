@@ -6,14 +6,14 @@
 | Etapa | Qué nos propusimos | Qué logramos (con números) | Qué salió mal |
 |---|---|---|---|
 | **E0 · Arranque** | Pregunta, fuentes y captura automática | 4 fuentes en Bronce, serie de 47 meses (se piden 36), 3 objetivos de calidad con meta | Cambiamos de proyecto al cierre del semestre (de BusCol a FarmaControl). La bitácora propia empezó tarde |
-| **E1 · Confianza y pronóstico** | Bronce → Oro sin intervención y pronóstico elegido por su error | 940 registros validados, Oro de 235 filas. SARIMA con RMSE 470 y MAPE 0.76 %. Plan SQA y CI | La disponibilidad real del extractor OSM fue 88.5 % (meta 95 %) |
+| **E1 · Confianza y pronóstico** | Bronce → Oro sin intervención y pronóstico elegido por su error | 940 registros validados, Oro de 235 filas. SARIMA(2,1,2) con RMSE 597 y MAPE 1.06 %. Plan SQA y CI | La disponibilidad real del extractor OSM fue 88.5 % (meta 95 %) |
 | **E2 · Experimento y auditoría** | Fuente geoespacial y experimento 2³ | 156 establecimientos en el mapa. −60.5 % de tiempo con 4 hilos + PyArrow + CSV | La auditoría encontró un nombre de persona en los datos de OSM (crítico) |
 | **E3 · Mapa y sello** | Perfiles PCA/MANOVA, optimización medida y sello | CP1 + CP2 = 73.6 %. Pillai 2.46. −18.9 % de tiempo diario. 0 críticos abiertos | La optimización empeora 10.4 % con el histórico ampliado |
 | **E4 · Demo Day** | Presentar el observatorio como producto | Tablero con demo de la puerta de calidad, reporte de inteligencia y modelo de negocio | Faltan la URL pública y el video. La entrevista se hizo tarde (9-dic) porque la jefatura no respondió |
 
 ## 2. Decisiones que definieron el proyecto
 1. **Simular la operación en lugar de usar datos institucionales.** El acceso a datos reales de farmacia implica datos personales y permisos que no teníamos. El simulador reproduce las reglas operativas y deja el pipeline listo para cambiarlo por agregados autorizados.
-2. **Medir antes de afirmar.** La disponibilidad de 88.5 %, el empeoramiento de 10.4 % y la rejilla de AIC contradicen lo que habríamos supuesto, y los reportamos.
+2. **Medir antes de afirmar.** La disponibilidad de 88.5 %, el empeoramiento de 10.4 % y el Ljung-Box falso del primer SARIMA contradicen lo que habríamos supuesto, y los reportamos.
 3. **Cero datos personales como regla de código.** Lista blanca de campos, prueba automática y borrado del texto libre de OSM después de la auditoría.
 
 ## 3. Métricas de proceso (PSP)

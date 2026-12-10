@@ -8,8 +8,8 @@
 ---
 
 ## Hallazgo 1: La serie simulada permite demostrar un pronóstico estacional
-- **Evidencia:** Sobre 47 meses de operación integrada con clima e INPC, el modelo **SARIMA(1,1,1)(1,0,0,12)** superó a Suavizamiento Simple (`RMSE=3384`), Holt (`RMSE=3325`) y Holt-Winters (`RMSE=688`), alcanzando **`RMSE=469.84` piezas** y **`MAPE=0.76 %`** en los últimos 6 meses ocultos de prueba (residuos limpios: Ljung-Box `p=0.33` y `p=0.14`).
-- **Incertidumbre honesta:** El pronóstico a 6 meses incluye banda de confianza del 95 % (`±1.96σ` creciente por horizonte) y refleja supuestos del simulador ERP hasta sustituirlo por histórico institucional real autorizado.
+- **Evidencia:** Sobre 47 meses de operación integrada con clima e INPC, el modelo **SARIMA(2,1,2)(1,0,0,12)** superó a Suavizamiento Simple (`RMSE=3384`), Holt (`RMSE=3325`) y Holt-Winters (`RMSE=688`), con **`RMSE=596.7` piezas** y **`MAPE=1.06 %`** en los últimos 6 meses ocultos de prueba. Su orden se eligió con una regla fijada de antemano (residuos sin autocorrelación ni cambios de varianza, y el menor AIC).
+- **Incertidumbre honesta:** El pronóstico a 6 meses incluye banda de confianza del 95 %. Al reajustar con toda la serie, la autocorrelación en el rezago 12 queda en el límite (Ljung-Box `p=0.048`), así que la banda puede ser algo estrecha en los últimos meses del horizonte y refleja supuestos del simulador ERP hasta sustituirlo por histórico institucional real autorizado.
 - **Recomendación:** Validar el modelo con datos reales autorizados antes de usarlo en compras; estos resultados simulados no justifican adquisiciones institucionales.
 
 ---
