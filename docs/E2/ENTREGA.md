@@ -41,4 +41,4 @@
 [`docs/relatoria-E2.md`](../relatoria-E2.md)
 
 ## Issues de la entrega anterior
-Todavía no hay issues: el repositorio aún no tiene remoto en GitHub.
+Sin issues de los docentes al 9 de diciembre de 2026.

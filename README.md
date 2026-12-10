@@ -2,6 +2,8 @@
 
 **Tablero público:** https://santiagopro1.github.io/FarmaControl/ (versión estática que se reconstruye en cada push con `tools/construir_sitio.py`). La demo en vivo de la puerta de calidad corre localmente con `presentar.bat`.
 
+**Video de portafolio (2 min):** https://drive.google.com/file/d/1GeJcO0wluPYqkTFotTV4zrD6sO_E7BM3/view
+
 Observatorio inteligente de **demanda farmacéutica, precios INPC, cobertura territorial y calidad operativa** en Colima, México, construido bajo la arquitectura **Obtener · Demostrar · Certificar** del Proyecto Integrador *Trusted Data Lab*.
 
 **Equipo:** Joel Emiliano Salazar Figueroa (`@EmiSalazarrrr`) · Santiago García García (`@SantiagoPro1`)

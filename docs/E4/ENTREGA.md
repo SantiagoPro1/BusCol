@@ -17,7 +17,7 @@
 | Reporte de inteligencia (2 páginas) | 20 | [`reporte_inteligencia.md`](reporte_inteligencia.md) | Tres hallazgos con su incertidumbre |
 | Reporte técnico final y relatoría final | 20 | [`docs/reporte-final.pdf`](../reporte-final.pdf) (10 págs., fuente [`reporte-final.html`](reporte-final.html)) · [`reporte_tecnico_final.md`](reporte_tecnico_final.md) · [`docs/relatoria-final.md`](../relatoria-final.md) | Un tercero puede reproducirlo con los pasos del §5 |
 | Modelo de negocio | 10 | [`modelo_negocio.md`](modelo_negocio.md) | Cliente, precio y costo de operación |
-| Video de 2 minutos | — | [`guion_pitch_y_video.md` §B](guion_pitch_y_video.md) | **Pendiente de grabar** |
+| Video de 2 minutos | — | [Video en Google Drive](https://drive.google.com/file/d/1GeJcO0wluPYqkTFotTV4zrD6sO_E7BM3/view) · guion en [`guion_pitch_y_video.md` §B](guion_pitch_y_video.md) | Entregado |
 | Bono: Sello TDL | +5 | [`docs/E3/ENTREGA.md`](../E3/ENTREGA.md#solicitud-del-sello-tdl) | Condicionado a 14 días de bitácora |
 | Bono: cliente real | +5 | Carta o video de alguien del sector | **Pendiente.** Puede ser el comprador de FarmaControl (ver el oficio de entrega) |
 
@@ -32,9 +32,10 @@
 | ¿Cómo sabes que es cierto? | Modelos elegidos por su error en datos no vistos, supuestos verificados y corrida de confirmación | [`docs/E1/ENTREGA.md`](../E1/ENTREGA.md) · [`docs/E2/ENTREGA.md`](../E2/ENTREGA.md) · [`docs/E3/ENTREGA.md`](../E3/ENTREGA.md) |
 | ¿Por qué confiar en tu sistema? | Puertas de calidad, CI, auditoría cerrada y métricas medidas, no supuestas | [`calidad/`](../../calidad/) |
 
-## Pendientes antes de presentar
-1. Publicar el repositorio en GitHub, crear las etiquetas `e0`–`e4` e invitar a los docentes.
-2. Grabar el video de 2 minutos y el respaldo del Plan B.
+## Estado de la entrega
+- Repositorio público con etiquetas `e0`–`e4` y docentes invitados como colaboradores.
+- Tablero público: https://santiagopro1.github.io/FarmaControl/
+- Video de portafolio: https://drive.google.com/file/d/1GeJcO0wluPYqkTFotTV4zrD6sO_E7BM3/view
 
 ## Issues de la entrega anterior
-Todavía no hay issues: el repositorio aún no tiene remoto en GitHub.
+Sin issues de los docentes al 9 de diciembre de 2026.

@@ -9,7 +9,7 @@
 | **E1 · Confianza y pronóstico** | Bronce → Oro sin intervención y pronóstico elegido por su error | 940 registros validados, Oro de 235 filas. SARIMA(2,1,2) con RMSE 597 y MAPE 1.06 %. Plan SQA y CI | La disponibilidad real del extractor OSM fue 88.5 % (meta 95 %) |
 | **E2 · Experimento y auditoría** | Fuente geoespacial y experimento 2³ | 156 establecimientos en el mapa. −60.5 % de tiempo con 4 hilos + PyArrow + CSV | La auditoría encontró un nombre de persona en los datos de OSM (crítico) |
 | **E3 · Mapa y sello** | Perfiles PCA/MANOVA, optimización medida y sello | CP1 + CP2 = 73.6 %. Pillai 2.46. −18.9 % de tiempo diario. 0 críticos abiertos | La optimización empeora 10.4 % con el histórico ampliado |
-| **E4 · Demo Day** | Presentar el observatorio como producto | Tablero con demo de la puerta de calidad, reporte de inteligencia y modelo de negocio | Faltan la URL pública y el video. La entrevista se hizo tarde (9-dic) porque la jefatura no respondió |
+| **E4 · Demo Day** | Presentar el observatorio como producto | Tablero con demo de la puerta de calidad, reporte de inteligencia y modelo de negocio | Se entregó tarde: la entrevista (9-dic) se retrasó porque la jefatura no respondió, y el tablero público y el video se publicaron al cierre |
 
 ## 2. Decisiones que definieron el proyecto
 1. **Simular la operación en lugar de usar datos institucionales.** El acceso a datos reales de farmacia implica datos personales y permisos que no teníamos. El simulador reproduce las reglas operativas y deja el pipeline listo para cambiarlo por agregados autorizados.
@@ -51,7 +51,7 @@ Al cierre del semestre cambiamos de proyecto: pasamos de **BusCol** (observatori
 **Impacto en las evidencias.**
 - La bitácora propia empezó tarde; la evidencia de fiabilidad del extractor OSM se toma de la bitácora heredada de BusCol (67 corridas en 23 días, MTBF = 96,2 h, MTTR = 12,5 h, disponibilidad = 88,5 %), declarada explícitamente en `docs/E1/evidencia-fiabilidad-extractor-osm.md`, con copia de la bitácora en `calidad/evidencia/bitacora_buscol.csv`. No es un número inventado ni una disponibilidad del 100 % escrita de memoria.
 - La entrevista se pidió a la jefatura del área de farmacia, que no respondió. Se realizó el 9 de diciembre con personal operativo del área (18 min, `docs/E0/entrevista.md`). Mostró que el valor inmediato está en existencias confiables y en las caducidades por lote, más que en los reportes elaborados.
-- Faltan la URL pública del tablero y el video de portafolio (pendientes de entrega, no bloquean el informe técnico).
+- El tablero público (https://santiagopro1.github.io/FarmaControl/) y el video de portafolio (https://drive.google.com/file/d/1GeJcO0wluPYqkTFotTV4zrD6sO_E7BM3/view) se publicaron al cierre.
 
 **Qué se conservó de BusCol.** El extractor de OpenStreetMap y su bitácora real de captura, con su cadena de custodia (inicio, fuente, estado, registros, segundos, error por corrida), que es la base de la métrica de disponibilidad reportada en E1.
 

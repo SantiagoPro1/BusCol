@@ -220,7 +220,7 @@ footer{{max-width:1100px;margin:auto;padding:10px 20px 30px;color:var(--gris);fo
 <ul class="desc">{filas_desc}</ul>
 <p style="font-size:13px;color:var(--gris)">Licencias: ODbL 1.0 (OpenStreetMap) y CC BY 4.0 (series, clima y simulación). Verifica la integridad con <code>sha256sum -c SHA256SUMS.txt</code>.</p></section>
 </main>
-<footer>FarmaControl Observatorio · Proyecto integrador Trusted Data Lab · Joel Emiliano Salazar Figueroa y Santiago García García · <a href="{REPO}">Código y documentación en GitHub</a> · Página generada el {generado} desde los datos del repositorio.</footer>
+<footer>FarmaControl Observatorio · Proyecto integrador Trusted Data Lab · Joel Emiliano Salazar Figueroa y Santiago García García · <a href="{REPO}">Código y documentación en GitHub</a> · <a href="https://drive.google.com/file/d/1GeJcO0wluPYqkTFotTV4zrD6sO_E7BM3/view">Video del proyecto (2 min)</a> · Página generada el {generado} desde los datos del repositorio.</footer>
 </body></html>"""
     (SALIDA / "index.html").write_text(pagina, encoding="utf-8")
     (SALIDA / ".nojekyll").write_text("", encoding="utf-8")

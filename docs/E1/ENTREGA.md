@@ -45,4 +45,4 @@
 [`docs/relatoria-E1.md`](../relatoria-E1.md)
 
 ## Issues de la entrega anterior
-Todavía no hay issues: el repositorio aún no tiene remoto en GitHub. Cuando se publique, los issues de los docentes se cerrarán con el commit que los atienda.
+Sin issues de los docentes al 9 de diciembre de 2026. Si llegan, se cerrarán con el commit que los atienda.

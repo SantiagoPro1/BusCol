@@ -50,4 +50,4 @@
 Evidencia automática: [`calidad/sello_tdl_evidencia.json`](../../calidad/sello_tdl_evidencia.json), generada por `python calidad/sello_tdl.py --strict`.
 
 ## Issues de la entrega anterior
-Todavía no hay issues: el repositorio aún no tiene remoto en GitHub.
+Sin issues de los docentes al 9 de diciembre de 2026.
