@@ -7,6 +7,9 @@
   2. **Laboratorios / distribuidores farmacéuticos en Colima** (acceso vía API/reporte agregado por municipio y cobertura territorial sin PII).
   3. **Dependencias de salud / auditoría** (consultoría de calidad de datos ISO/IEC 25012 sobre sus propios catálogos y lotes).
 
+### Primer cliente
+No conseguimos un cliente externo para el observatorio por la vía del proyecto. Por su cuenta, Santiago detectó que en IPECOL necesitaban una herramienta así para el control de farmacia; lo platicamos con el C. Dante Magaña Ortiz y aceptó ser nuestro cliente. El 9 de diciembre de 2026 le entregamos FarmaControl (aplicación de escritorio con el observatorio de datos) en versión final y en USB, con el oficio de entrega-recepción FC/DS/001/2026 firmado de conformidad por las tres partes. El oficio firmado se anexa al reporte entregado a los docentes; no se publica en el repositorio porque contiene firmas.
+
 ## 2. Esquema de precios y estructura de costos reales
 
 | Concepto | Monto mensual estimado (MXN) | Notas |

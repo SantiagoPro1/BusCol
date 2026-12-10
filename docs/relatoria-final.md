@@ -55,5 +55,9 @@ Al cierre del semestre cambiamos de proyecto: pasamos de **BusCol** (observatori
 
 **Qué se conservó de BusCol.** El extractor de OpenStreetMap y su bitácora real de captura, con su cadena de custodia (inicio, fuente, estado, registros, segundos, error por corrida), que es la base de la métrica de disponibilidad reportada en E1.
 
-## 6. Uso de IA generativa
+## 6. Cómo conseguimos cliente
+
+No conseguimos un cliente externo para el observatorio por la vía del proyecto. Por su cuenta, Santiago detectó que en IPECOL necesitaban una herramienta así para el control de farmacia; lo platicamos con el C. Dante Magaña Ortiz y aceptó ser nuestro cliente. El 9 de diciembre de 2026 le entregamos FarmaControl (aplicación de escritorio con el observatorio de datos) en versión final y en USB, con el oficio de entrega-recepción FC/DS/001/2026 firmado de conformidad por las tres partes. El oficio se anexa al reporte entregado a los docentes.
+
+## 7. Uso de IA generativa
 Gemini, Codex y Claude ayudaron a escribir código, pruebas y redacción, y Codex hizo de auditor de solo lectura. Todo resultado se ejecutó en el repositorio. Lo que no podemos explicar no lo presentamos.
